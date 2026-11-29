@@ -3015,7 +3015,7 @@ const BOOKS = [
       { art: 'table|grandma,mom|car|·', en: 'Fast and slow. You can say both.', zh: '快的、慢的，你都会说了。' }
     ],
     quiz: [
-      { q: 'car 和 bird 结尾都有哪个音？', opts: ['r 的音', 'l 的音', 'n 的音'], a: 0, kind: 'recall' },
+      { q: 'car 和 bird 都有哪个音？', opts: ['r 的音', 'l 的音', 'n 的音'], a: 0, kind: 'recall' },
       { q: '这一本在练哪个音？', opts: ['「s」的音', '「t」的音', '「r」的音'], a: 2, kind: 'infer' },
       { q: '单词里有 r，你会怎么读？', opts: ['把 r 读得清楚有力', '把 r 念没了', '跳过去'], a: 0, kind: 'transfer' }
     ]
@@ -3476,24 +3476,24 @@ const BOOKS = [
       { w: 'cow', zh: '奶牛' }
     ],
     pages: [
-      { art: 'table|grandma,mom|house|·', en: 'This is a house. It has "ow" at the end.', zh: '这是一座房子。结尾是 ow。' },
-      { art: 'table|grandma,mom|house|♪', en: 'This is a cow. It has "ow" too.', zh: '这是一头牛。也有 ow。' },
+      { art: 'table|grandma,mom|house|·', en: 'This is a house. It has the /aʊ/ sound.', zh: '这是一座房子。里面是 /aʊ/ 的音。' },
+      { art: 'table|grandma,mom|house|♪', en: 'This is a cow. It has the /aʊ/ sound too.', zh: '这是一头牛。也有 /aʊ/ 的音。' },
       { art: 'table|grandma,mom|house|👀', en: 'House and cow. Two short words.', zh: 'house 和 cow。两个短词。' },
-      { art: 'table|grandma,mom|house|?', en: 'Both have the "ow" sound. Listen to the two words, and say them slowly.', zh: '两个词都有 ow 的音。听听这两个词，慢慢说。' },
+      { art: 'table|grandma,mom|house|?', en: 'Both have the /aʊ/ sound. Listen to the two words, and say them slowly.', zh: '两个词都有 /aʊ/ 的音。听听这两个词，慢慢说。' },
       { art: 'table|grandma,mom|house|·', en: 'Say "house". Say it slowly.', zh: '说 house。慢慢说。' },
       { art: 'table|grandma,mom|house|!', en: 'Say "cow". Say it again.', zh: '读 cow。再读一遍。' },
       { art: 'table|grandma,mom|house|♥', en: 'A house is not a cow. They are different things, but the sound is the same.', zh: 'house 不是 cow。两样东西不一样，可声音一样。' },
-      { art: 'table|grandma,mom|house|★', en: 'The "ow" sounds the same. The first sounds are different, so listen carefully.', zh: 'ow 的音一样。开头的音不同，所以要仔细听。' },
-      { art: 'table|grandma,mom|house|…', en: 'You can say both. Say them together, and keep the "ow" the same.', zh: '两个词你都能说。连起来说，ow 的音保持一样。' },
+      { art: 'table|grandma,mom|house|★', en: 'The /aʊ/ sound is the same. The first sounds are different, so listen carefully.', zh: '/aʊ/ 的音一样。开头的音不同，所以要仔细听。' },
+      { art: 'table|grandma,mom|house|…', en: 'You can say both. Say them together, and keep the /aʊ/ the same.', zh: '两个词你都能说。连起来说，/aʊ/ 的音保持一样。' },
       { art: 'table|grandma,mom|house|·', en: 'House, cow, house, cow.', zh: 'house，cow，house，cow。' },
       { art: 'table|grandma,mom|house|♥', en: 'Good!', zh: '真棒！' },
-      { art: 'table|grandma,mom|house|·', en: 'A house and a cow. Now find two more words that have "ow".', zh: '一个 house，一个 cow。再找两个带 ow 的词。' },
-      { art: 'table|grandma,mom|house|…', en: 'Say each one slowly, and check the "ow" sound.', zh: '一个一个慢慢说，看看 ow 的音读得对不对。' }
+      { art: 'table|grandma,mom|house|·', en: 'A house and a cow. Now find two more words with the /aʊ/ sound.', zh: '一个 house，一个 cow。再找两个带 /aʊ/ 音的词。' },
+      { art: 'table|grandma,mom|house|…', en: 'Say each one slowly, and check the /aʊ/ sound.', zh: '一个一个慢慢说，看看 /aʊ/ 的音读得对不对。' }
     ],
     quiz: [
-      { q: 'house 和 cow 都有哪个音？', opts: ['ow 的音', 'ou 的音', 'oo 的音'], a: 0, kind: 'recall' },
-      { q: '这一本在练什么？', opts: ['「ou」的音', '「oi」的音', '「ow」的音'], a: 2, kind: 'infer' },
-      { q: '遇到带 ow 的单词，你会怎么读？', opts: ['分开读两个字母', '把 ow 读成一个音', '跳过去'], a: 1, kind: 'transfer' }
+      { q: 'house 和 cow 都有哪个音？', opts: ['/aʊ/ 的音', '/uː/ 的音', '/ɔː/ 的音'], a: 0, kind: 'recall' },
+      { q: '这一本在练什么？', opts: ['「ou」的音', '「oi」的音', '「/aʊ/」的音'], a: 2, kind: 'infer' },
+      { q: '遇到带 /aʊ/ 音的单词，你会怎么读？', opts: ['分开读两个字母', '把一个音读准', '跳过去'], a: 1, kind: 'transfer' }
     ]
   },
   {
@@ -4378,7 +4378,7 @@ const BOOKS = [
       { art: 'library|ming,grandma|heat|!', en: 'If the tea stands a long time, it gets cold. The heat goes away little by little.', zh: '茶放上很久，就慢慢凉了。热一点一点地跑掉了。' },
       { art: 'library|ming,grandma|heat|♥', en: 'Heat does not stay in one place. It goes out into the air around the cup.', zh: '热不会一直待在一个地方。它跑到杯子周围的空气里去了。' },
       { art: 'library|ming,grandma|heat|★', en: 'In winter the air is cold outside. People wear coats and a scarf to keep warm.', zh: '冬天外面的空气是冷的。人们穿上外套、围上围巾来保暖。' },
-      { art: 'library|ming,grandma|heat|…', en: 'When winter comes, the sun is not so strong. The days are short, and the nights are long.', zh: '冬天一来，太阳就不那么猛了。白天变冷，黑夜变长。' },
+      { art: 'library|ming,grandma|heat|…', en: 'When winter comes, the sun is not so strong. The days are short, and the nights are long.', zh: '冬天一来，太阳就不那么猛了。白天变短，黑夜变长。' },
       { art: 'library|ming,grandma|heat|·', en: 'In summer the sun is strong and high. The air is hot, and people feel it all day.', zh: '夏天的太阳又高又猛。空气热烘烘的，一整天都感觉得到。' },
       { art: 'library|ming,grandma|heat|♥', en: 'Snow is cold, and it comes in winter. When you hold snow, your hand gets cold fast.', zh: '雪是冷的，冬天才有。手一捧雪，很快就冷了。' },
       { art: 'library|ming,grandma|heat|·', en: 'Heat can go from your hand to a cold cup. The cold cup gets a little warm that way.', zh: '热能从你的手传到冷杯子上。冷杯子就这样变得有一点暖。' },
