@@ -38,6 +38,35 @@
   .quiz-q{font-size:.85rem!important;margin-top:10px!important}
 }
 </style>
+<style>
+/* 2026-11-29.59 字母岛详情一屏：例词 3 列 + hero 紧凑化（实测 412x915 下 docH=915） */
+@media (max-width:560px){
+  main{padding:5px 8px 44px!important}
+  main>.section{margin:5px 0!important;padding:6px!important}
+  #stageSection{margin-top:3px!important}
+  #stageSection>.btn.ghost{margin-bottom:4px!important;padding:4px 10px!important;font-size:.7rem!important}
+  .letter-hero{padding:5px 9px!important;border-radius:14px!important}
+  .letter-hero .speak-btn{position:absolute!important;top:4px!important;right:5px!important;width:26px!important;height:26px!important;padding:0!important;font-size:12px!important;min-height:0!important}
+  .letter-hero .glyph{font-size:1.9rem!important;line-height:1!important}
+  .letter-hero .glyph small{font-size:1rem!important}
+  .letter-hero .shape{font-size:.68rem!important}
+  .letter-hero div[style*="opacity:.95"]{display:none!important}
+  .letter-hero .btn{padding:3px 6px!important;font-size:.62rem!important;min-height:0!important}
+  .letter-hero>div:last-child{margin-top:2px!important}
+  .letter-hero>div:last-child .btn{padding:3px 9px!important;font-size:.62rem!important}
+  .letter-more>summary{padding:6px 10px!important;font-size:.76rem!important}
+  .word-mini-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin-top:5px!important}
+  .word-mini{padding:5px 3px!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}
+  .word-mini .we{font-size:20px!important}
+  .word-mini b{font-size:.78rem!important;margin-top:1px!important}
+  .word-mini span{font-size:.58rem!important}
+  .word-mini .dec{font-size:.55rem!important;padding:2px 3px!important;margin-top:2px!important;line-height:1.2!important;
+    display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+  #stageSection>[style*="display:flex"]{margin-top:6px!important;gap:6px!important}
+  #stageSection>[style*="display:flex"] .btn{padding:5px 12px!important;font-size:.7rem!important;min-height:0!important}
+  #learnBtn{padding:5px 12px!important;font-size:.7rem!important;min-height:0!important}
+}
+</style>
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
