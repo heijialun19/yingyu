@@ -385,14 +385,15 @@
   </footer>
 
 <div style="text-align:center;margin-top:20px;font-size:.75rem"><a href="disclaimer.html" style="color:#4A5162">📋 免责声明 · 隐私政策 · 使用条款</a></div>
+<script>
   /* 语音评测引擎选择 */
   var engineCard = document.createElement('div');
   engineCard.className = 'card'; engineCard.style.cssText = 'margin-top:14px';
   engineCard.innerHTML = '<h2>🗣️ 语音评测引擎</h2>'
     + '<p style="color:#3F4658;font-size:.82rem;margin:6px 0">默认本地打分（不需要网络）。开启云评测后发音更准，但需要联网，且录音会发送至讯飞服务器用于即时评分（不存储）。</p>'
     + '<div style="display:flex;gap:8px;margin-top:8px">'
-    + '<button class="btn" id="engLocal" onclick="setEngine('dtw')">🔊 本地打分</button>'
-    + '<button class="btn mint" id="engXfei" onclick="setEngine('xfei')">☁️ 云评测</button>'
+    + '<button class="btn" id="engLocal" onclick="setEngine(\'dtw\')">🔊 本地打分</button>'
+    + '<button class="btn mint" id="engXfei" onclick="setEngine(\'xfei\')">☁️ 云评测</button>'
     + '</div>'
     + '<div id="xfeiCreds" style="display:none;margin-top:10px">'
     + '<p style="font-size:.78rem;color:#8A93A6">讯飞开放平台 APPID / APIKey / APISecret（在 xfyun.cn 控制台复制粘贴）</p>'
@@ -413,7 +414,7 @@
         apiSecret: document.getElementById('xfeiApiSecret').value.trim()
       };
       if (c.appId && c.apiKey && c.apiSecret) {
-        SpeechXfei.setConfig(c); setEngine('xfei');
+        if (typeof SpeechXfei !== 'undefined' && SpeechXfei.setConfig) { SpeechXfei.setConfig(c); setEngine('xfei'); } else { toast('云评测组件未加载，请刷新页面'); return; }
         document.getElementById('xfeiCreds').style.display = 'none';
       }
     };
@@ -424,6 +425,7 @@
       document.getElementById('xfeiCreds').style.display = eng === 'xfei' ? 'block' : 'none';
     }
     refreshEngineUI();
+</script>
 </main>
 
 <script src="js/words-data.js?v=49"></script>
