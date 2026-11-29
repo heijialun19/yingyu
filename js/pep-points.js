@@ -193,7 +193,7 @@ const PBX_NOTE = {
   'igh':'igh 读 /aɪ/，和字母 I 同名（night、light、high）',
   ear:'ear 多读 /ɪə/（hear、near），也读 /eə/（bear）、/ɜː/（learn）',
   ew:'ew 读 /uː/（new）或 /juː/（few、new）',
-  ui:'ui 常读 /uː/（fruit、juice 这里例外读 /ɪ/）',
+  ui:'ui 常读 /uː/（fruit、juice）；build、biscuit 里读 /ɪ/',
   oi:'oi 读 /ɔɪ/（coin、choice）',
   oy:'oy 读 /ɔɪ/（boy、toy），和 oi 同音',
   au:'au 读 /ɔː/（autumn）或 /ɑː/（because 例外）',

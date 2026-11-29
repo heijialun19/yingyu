@@ -121,7 +121,7 @@ const PEP_POINTS = {
       { t: "in、on、at 是三种位置关系", kid: "in 是「装在里面」（in the library），on 是「贴在表面上」（on the desk），at 是「落在某一个点上」（at the bus stop）。介词是英语的关节，先想清楚东西和地点是什么关系，再挑词，比背搭配牢得多。", tip: "里面、表面、一个点", en: "We walk in the park.", zh: "我们在公园里散步。" },
       { t: "favourite 自己就带「最」", kid: "favourite = 最喜欢的，里面已经有「最」的意思，不能再写 most favourite。英语不喜欢把同一个意思说两遍。想说「最喜欢的地方」，My favourite place is the library. 一句就够。", tip: "别把「最」说两遍", en: "My favourite place is the library.", zh: "我最喜欢的地方是图书馆。" },
       { t: "to 是「朝那边去」", kid: "walk to the park、go to the shop——to 像一个箭头，指出动作往哪儿走。但 home 自己就带着「回家」的方向，所以 go home 不加 to。记住：箭头已经画在词里了，就不用再画一次。", tip: "方向已含就不加 to", en: "I walk to school with my friend.", zh: "我和朋友走路去学校。" },
-      { t: "photo、story 变复数怎么加", kid: "一般直接加 s：photos；但 story 是辅音字母 + y 结尾，要变 y 为 i 再加 es：stories；photo 是元音字母 + o 结尾，直接加 s：photos。两条规矩分清楚，笔试题里很常见。", tip: "辅音+y 变 ies", en: "I take photos and tell stories.", zh: "我拍照，也讲故事。" },
+      { t: "photo、story 变复数怎么加", kid: "一般直接加 s：photos；但 story 是辅音字母 + y 结尾，要变 y 为 i 再加 es：stories；photo 是辅音字母 + o 结尾，但属于直接加 s 的例外：photos。两条规矩分清楚，笔试题里很常见。", tip: "辅音+y 变 ies", en: "I take photos and tell stories.", zh: "我拍照，也讲故事。" },
     ],
     u4: [
       { t: "why 问，because 答", kid: "Why do they help us? Because they are cleaners.——英语要求把「原因」这层关系明明白白说出来，不能像中文那样只回半句。why 和 because 是一对，问句用 why，答句开头常常就接 because。作文里想讲理由，先写 because 再写原因。", tip: "问原因，答原因", en: "Why? Because they help us.", zh: "为什么？因为他们帮助我们。" },

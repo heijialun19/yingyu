@@ -5,7 +5,7 @@
    · L4-L6：剑桥官方 Map of the book 逐列对齐（spec_v2）——
      L4/L5 用第二版官方 PDF（cambridgelatamcatalogue.org），
      L6 用官方第一版样章（oxico.sk power_up_6.pdf，两版单元名与语法一致）
-   · words 全部来自站内 1030 词库（音频零缺口），按官方 Vocabulary 话题选取
+   · words 全部来自站内 1029 词库（音频零缺口），按官方 Vocabulary 话题选取
    · 单元新增 vocab/spell/cc/lit/sel/m1/m2/exam 官方列，供页面与卡片使用
    ============================================================ */
 'use strict';
@@ -3567,7 +3567,7 @@ const POWERUP_LEVELS = [
     "zh": "一起工作",
     "page": 68,
     "vocab": "职业 · 职场",
-    "grammar": "反义疑问句（You are a mechanic, are not you? / You cannot fix robots, can you?）；短问句（I have got a problem. — Have you? / I cannot find my mobile phone. — Can not you?）",
+    "grammar": "反义疑问句（You are a mechanic, are not you? / You cannot fix robots, can you?）；短问句（I have got a problem. — Have you? / I cannot find my mobile phone. — Can't you?）",
     "spell": "复合名词的重音",
     "cc": "Inventions and robotics 发明与机器人 · South Korean inventions",
     "lit": "Buddie has fun（科幻故事）",
@@ -5469,7 +5469,7 @@ const POWERUP_LEVELS = [
     "zh": "歌与舞",
     "page": 4,
     "vocab": "音乐 · 描写性格的形容词",
-    "grammar": "形容词 + 介词（I am interested in all kinds of music. / It is perfect for people who are keen on music.）；so 和 nor 的短答（I had lots of fun! So have we! / I don't know. Nor do I.）",
+    "grammar": "形容词 + 介词（I am interested in all kinds of music. / It is perfect for people who are keen on music.）；so 和 nor 的短答（I had lots of fun! So did we! / I don't know. Nor do I.）",
     "spell": "辅音连缀的连读",
     "cc": "Eighteenth-century music 贝多芬与莫扎特",
     "lit": "The Concert（日记）",
@@ -6549,7 +6549,7 @@ const POWERUP_LEVELS = [
     "zh": "倾盆大雨",
     "page": 104,
     "vocab": "天气 · 天气形容词",
-    "grammar": "第一/第二条件句复习（If it is sunny this weekend, I will play football and fly my kite. / If I was delighted if there was no more lightning!）；I wish …（I wish it was snowing today. / I wish I could talk to animals.）",
+    "grammar": "第一/第二条件句复习（If it is sunny this weekend, I will play football and fly my kite. / I would be delighted if there was no more lightning!）；I wish …（I wish it was snowing today. / I wish I could talk to animals.）",
     "spell": "条件句的语调",
     "cc": "Wild weather 飓风的形成",
     "lit": "Lost in the hills（故事）",
@@ -6807,7 +6807,7 @@ const POWERUP_GRAMMAR = {
  "pu4-r1": "复习：might/may、不定代词、ago、too/enough、现在完成时",
  "pu4-u4": "过去进行时（We were waiting at the bus stop when it started to rain. / While we were getting on the bus, I was looking for my ticket.）；现在完成时 + since/for（I have worked in restaurants since I was a teenager.）",
  "pu4-u5": "will/won't（We will not go outside today. / You will stay at home.）；连词 so 和 because（We did not go skiing because it was foggy. / We could not see very well, so it was not safe to ski.）",
- "pu4-u6": "反义疑问句（You are a mechanic, are not you? / You cannot fix robots, can you?）；短问句（I have got a problem. — Have you? / I cannot find my mobile phone. — Can not you?）",
+ "pu4-u6": "反义疑问句（You are a mechanic, are not you? / You cannot fix robots, can you?）；短问句（I have got a problem. — Have you? / I cannot find my mobile phone. — Can't you?）",
  "pu4-r2": "复习：过去进行时、since/for、will/won't、so/because、反义疑问句",
  "pu4-u7": "过去分词 seen/found/driven/ridden/taken/broken/gone/left/tried/forgotten/put/stood/fallen/cut；be used for/to（They were used to bury the Egyptian kings. / They are used for teaching people about the Ancient Egyptians.）",
  "pu4-u8": "will 和 going to（We are going to have a special visitor. / Some people think we will live on Mars.）；过去时态总复习",
@@ -6825,7 +6825,7 @@ const POWERUP_GRAMMAR = {
  "pu5-u8": "间接疑问句（Could you tell us what that big building is, please?）；used to / didn't use to（People didn't use to have running water in their kitchens.）",
  "pu5-u9": "have / get something done（We are having the costumes made.）；第二条件句（If I had €250 million, I would give lots of it to charity.）",
  "pu5-r3": "复习：have to/mustn't、so/such…that、间接疑问句、used to、第二条件句",
- "pu6-u1": "形容词 + 介词（I am interested in all kinds of music. / It is perfect for people who are keen on music.）；so 和 nor 的短答（I had lots of fun! So have we! / I don't know. Nor do I.）",
+ "pu6-u1": "形容词 + 介词（I am interested in all kinds of music. / It is perfect for people who are keen on music.）；so 和 nor 的短答（I had lots of fun! So did we! / I don't know. Nor do I.）",
  "pu6-u2": "关系从句（My cousins who live in Portugal speak Portuguese.）；more … than, fewer … than, less … than, the most, the fewest, the best, the worst（People can drink less water than camels.）",
  "pu6-u3": "动词+动名词、动词+不定式（They need to sleep and play! / Do you fancy buying one?）；动名词作主语和宾语（Shopping is great! / She's keen on learning about tea.）",
  "pu6-r1": "复习：形容词+介词、so/nor 短答、关系从句、比较结构、动词+动名词",
@@ -6835,7 +6835,7 @@ const POWERUP_GRAMMAR = {
  "pu6-r2": "复习：被动语态、短语动词、过去完成时、情态推测、现在完成进行时",
  "pu6-u7": "间接引语（He said she could walk in a circle or go to jail! / He said that the man had to do a bike ride for charity.）；间接引语的疑问句（Luis asked Clara why her hair was wet. / Luis asked Dan if he could tell him the answer.）",
  "pu6-u8": "反身代词（We really enjoyed ourselves! / My mum makes them herself.）；too 和 enough（They are too messy to hold in your hands. / It is not sweet enough for me to want to drink.）",
- "pu6-u9": "第一/第二条件句复习（If it is sunny this weekend, I will play football and fly my kite. / If I was delighted if there was no more lightning!）；I wish …（I wish it was snowing today. / I wish I could talk to animals.）",
+ "pu6-u9": "第一/第二条件句复习（If it is sunny this weekend, I will play football and fly my kite. / I would be delighted if there was no more lightning!）；I wish …（I wish it was snowing today. / I wish I could talk to animals.）",
  "pu6-r3": "复习：间接引语、反身代词、too/enough、第一/第二条件句、I wish"
 };
 

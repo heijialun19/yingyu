@@ -1,7 +1,7 @@
 /* ============================================================
-   小鸟英语乐园 · 小学 1030 词库
+   小鸟英语乐园 · 小学 1029 词库
    覆盖 1-6 年级义务教育英语课程标准必背词汇
-   按年级 → 主题分类，共 62 个主题、1030 词，全局无重复
+   按年级 → 主题分类，共 62 个主题、1029 词，全局无重复
    W(单词, 中文, 图解emoji, 记忆法)
    pos: 主题默认词性（个别词在 data.js 里覆盖）
    ============================================================ */
@@ -47,14 +47,14 @@ const GRADES = [
     W('blue','蓝色','','blue 蓝天 blue sky；blew（吹过）和它同音不同义','n'), W('green','绿色','','green 绿色——想想 green grass 绿草地，画面里记这个词；它不是由 grow 变来的','n'),
     W('white','白色','','white 和 wheat（小麦白面）同根；w 开头常与水有关（wave/wash），水花是白的','n'), W('black','黑色','','bl- 词族带『暗/空』：blind 瞎、blank 空白、bleak 阴沉、blot 污点','n'),
     W('orange','橙色','','orange 橙子——先有橙子这个水果，才有橙色','n'), W('pink','粉色','','pink 原本是一种小花（石竹）的名字，后来成了粉色','n'),
-    W('purple','紫色','','紫色染料古代取自海螺，极珍贵，只有帝王穿得起——帝王紫','n'), W('brown','棕色','','brown 和 bruise（瘀青）同根：瘀青是棕黑色的','n'), W('grey','灰色','','grey 是黑白之间；grizzle（灰白头发）同根','n'),
+    W('purple','紫色','','紫色染料古代取自海螺，极珍贵，只有帝王穿得起——帝王紫','n'), W('brown','棕色','','brown 棕色——来自原始印欧语「亮/棕」，bruise（瘀青）不是同根','n'), W('grey','灰色','','grey 是黑白之间；grizzle（灰白头发）同根','n'),
     /* ★ 2026-11-09.15：colour / color 原来是两条独立词条（释义「颜色(英式)」「颜色(美式)」、
        同一张 🌈），同一个意思占两个词位，看图题里也难分。家长拍板合并成一条：
-       只留 colour，记忆法里说明美式写作 color。词库 1000 → 1030 词。 */
+       只留 colour，记忆法里说明美式写作 color。词库 1000 → 1029 词。 */
     W('colour','颜色','🌈','colour（英式拼写）＝ 美式 color；colourful 多彩的，两种写法读音相同','n') ]},
   { id: 'school', name: '学校文具', emoji: '🏫', color: '#4EC5F1', pos: 'n', words: [
     W('school','学校','🏫','school 学校——来自希腊语「闲暇」：古人只有闲下来才读书'), W('book','书','📖','book 书——原来是「山毛榉树皮」，古人把字写在树皮上'), W('pen','钢笔','🖊️','pen 钢笔——原来是「羽毛」，古人用羽毛蘸墨写字'),
-    W('pencil','铅笔','✏️','pencil 铅笔——来自拉丁「小毛笔」，和 pen 一家'), W('ruler','尺子','📏','ruler 尺子——rule 规则 + -er：画直线的东西'), W('bag','包','🎒','bag 包：a 发 /æ/；schoolbag 书包、handbag 手提包'),
+    W('pencil','铅笔','✏️','pencil 铅笔——来自拉丁 penicillus「小刷子」，和 pen 不是一家'), W('ruler','尺子','📏','ruler 尺子——rule 规则 + -er：画直线的东西'), W('bag','包','🎒','bag 包：a 发 /æ/；schoolbag 书包、handbag 手提包'),
     W('eraser','橡皮','','eraser 橡皮——erase 擦掉 + -r'), W('desk','课桌','','desk 书桌——和 disc/dish 同根：都来自「圆盘」'), W('chair','椅子','💺','chair 椅子——来自拉丁「座」'), W('blackboard','黑板','','black 黑 + board 板：黑色的板 = 黑板'),
     W('crayon','蜡笔','🖍️','crayon 蜡笔——来自法语「粉笔」（craie），蜡笔就是彩色的粉笔'), W('pencil-box','铅笔盒','📦','pencil 铅笔 + box 盒：装铅笔的盒子'), W('card','卡片','🃏','card / chart / cartoon 一家：都来自『纸』'), W('picture','图片','🖼️','picture 和 paint 同根（拉丁『画』）：都是画'),
     W('teacher','老师','👩‍🏫','teacher 老师——teach 教 + -er 人'), W('student','学生','🎓','student 学生——来自拉丁「努力的人」'), W('class','班级','','class 和 classic 同根：class 是班级，classic 是经典'),
@@ -98,7 +98,7 @@ const GRADES = [
     W('twenty','二十','2️⃣0️⃣','tw- 二 + -enty 表十：二乘十 = 二十'), W('hundred','百','💯','hundred 百；century 世纪（一百年）同根（h↔c 音变）'), W('thousand','千','','thousand 千——hundred 百、thousand 千、million 百万，一级一级往上翻') ]},
   { id: 'fruit', name: '水果', emoji: '🍎', color: '#6BCB77', pos: 'n', words: [
     W('apple','苹果','🍎','apple 苹果：pp 只读一个 /p/；an apple'), W('banana','香蕉','🍌','banana 香蕉：三个 a，重音在中间那个音节（ba-NA-na）'),
-    W('pear','梨','🍐','pear 梨——和 pair（一对）同音不同义'), W('peach','桃子','🍑','peach 桃——来自波斯语（Persia）'), W('grape','葡萄','🍇','grape 葡萄——和 grab 同源：一串串「抓」着长'),
+    W('pear','梨','🍐','pear 梨——和 pair（一对）同音不同义'), W('peach','桃子','🍑','peach 桃——来自波斯语（Persia）'), W('grape','葡萄','🍇','grape 葡萄——来自日耳曼语「钩子」：一串 grapes 像小钩子挂着'),
     W('watermelon','西瓜','🍉','water 水 + melon 瓜：水汪汪的瓜 = 西瓜'), W('strawberry','草莓','🍓','straw 稻草 + berry 莓：垫着稻草长的莓 = 草莓'),
     W('pineapple','菠萝','🍍','pine 松树 + apple 果：外形像松果 + 苹果'), W('lemon','柠檬','🍋','lemon 柠檬：e 发 /e/；lemonade 柠檬水'), W('mango','芒果','🥭','mango 芒果：复数加 -es → mangoes'),
     W('cherry','樱桃','🍒','cherry 樱桃；cherries 常成对长（-y→-ies）'), W('kiwi','猕猴桃','🥝','kiwi 猕猴桃，原指新西兰的几维鸟（像毛茸茸的蛋）'), W('coconut','椰子','🥥','coco 椰 + nut 坚果：椰子是坚果'),
@@ -191,7 +191,7 @@ const GRADES = [
     W('below', '在下面', '', 'be + low 低：鱼儿游在水面之下'), W('front', '前面', '⏩', 'front 来自拉丁 frons（前额）——脸的最前面'), W('back', '后面', '⏪', 'back 来自古英语 bæc，就是「脊背」——back 原指后背'), W('left', '左边', '⬅️', 'left 原意是「弱的」——左手是「弱手」（大多数人右手有力）'),
     W('right', '右边', '➡️', 'right 原意是「直的/对的」——右手是「正手」，所以 right 也表示「对」'), W('middle', '中间', '🎯', 'middle 和 mid（中间）同源：mid- 表「中」——midnight 午夜、midway 中途'), W('here', '这里', '📍','here 这里：ere 读 /hɪr/；here and there 到处'), W('there', '那里', '📌','there 那里：there is / there are 表示「有」；和 their 同音') ]},
   { id: 'week', name: '星期', emoji: '📅', color: '#FF9F45', pos: 'n', words: [
-    W('Monday', '星期一', '1️⃣', 'Monday = Moon 月亮 + day：月亮日（北欧月亮神 Mani）'), W('Tuesday', '星期二', '2️⃣', 'Tuesday = Tyr 战神 + day：战神日（北欧战神提尔）'), W('Wednesday', '星期三', '3️⃣', 'Wednesday = Woden 主神 + day：主神日（w 不发音）'),
+    W('Monday', '星期一', '1️⃣', 'Monday = Moon 月亮 + day：月亮日（北欧月亮神 Mani）'), W('Tuesday', '星期二', '2️⃣', 'Tuesday = Tyr 战神 + day：战神日（北欧战神提尔）'), W('Wednesday', '星期三', '3️⃣', 'Wednesday = Woden 主神 + day：主神日（中间的 d 不发音，读 /ˈwenzdeɪ/）'),
     W('Thursday', '星期四', '4️⃣', 'Thursday = Thor 雷神 + day：雷神日（拿锤子的雷神）'), W('Friday', '星期五', '5️⃣', 'Friday = Frigg 爱神 + day：爱神日（周末前最后一天）'), W('Saturday', '星期六', '6️⃣', 'Saturday = Saturn 土星神 + day：土星日'),
     W('Sunday', '星期日', '7️⃣', 'Sunday = Sun 太阳 + day：太阳日'), W('weekend', '周末', '', 'week 周 + end 末：一周的末尾'), W('weekday', '工作日', '💼', 'week 周 + day 日：一周里的工作日'), W('birthday', '生日', '🎂', 'birth 出生 + day 日：出生那天') ]},
   { id: 'adj1', name: '描述一', emoji: '🔍', color: '#9B72FF', pos: 'adj', words: [
