@@ -164,6 +164,24 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
 .hero.compact h1{font-size:.92rem;margin:0}
 .hero.compact .sub{display:none}
 </style>
+<style>
+/* 2026-11-28.51 书内页页头：read.html 此前缺这段定义，标题吃浏览器默认 h2（约27px）
+   导致页头 173px 高、整页超出一屏。这里补上 ph 系列样式并收紧。 */
+.ph-stage-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 4px 4px}
+.ph-stage-head .ph-num{font-size:.95rem;font-weight:800;color:var(--ink)}
+.ph-stage-head h2{margin:0;font-size:1.05rem;line-height:1.3}
+.ph-stage-head .ph-goal{flex:1 1 100%;margin:2px 0 0;color:var(--ink2);font-size:.76rem;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:560px){
+  .bk-back{margin:0 4px 4px}
+  .bk-back .btn{padding:6px 14px;font-size:.8rem;min-height:0}
+  .bk-pretitle{font-size:.95rem;margin:2px 0 8px}
+  .bk-prew{padding:8px 6px}
+  .bk-prew b{font-size:1rem}
+  .bk-prehint{margin:8px 4px 2px;font-size:.78rem;line-height:1.45}
+  .bk-trap{margin:8px 4px 2px;padding:7px 10px;font-size:.78rem}
+}
+</style>
 </head>
 <!-- data-emoji="full"：读前词卡要和单词镇画同一套图，必须取全量表情库 -->
 <body data-emoji="full">
@@ -500,6 +518,7 @@ function openBook(id) {
 }
 
 function paintPage() {
+  try { document.getElementById('bkWordCard').style.display = ''; } catch (e) {}
   const p = SEQ[PAGE];
   if (p && p.__pre) { paintPre(); return; }
   const stage = document.getElementById('bkStage');
@@ -612,6 +631,8 @@ function preArt(p) {
 }
 
 function paintPre() {
+  /* 预览页上方已有整组词卡，下方「本册词卡」列表重复且占 99px → 隐藏，保证一屏 */
+  try { document.getElementById('bkWordCard').style.display = 'none'; } catch (e) {}
   const stage = document.getElementById('bkStage');
   stage.innerHTML = `
     <div class="bk-page bk-prepage">
