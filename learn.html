@@ -77,10 +77,11 @@
 <style>
 /* 2026-11-29.56 学习页 8 入口一屏：压 min-height / 图标 / 行距 */
 @media (max-width:560px){
-  main{padding:6px 9px 52px!important}
+  main{padding:6px 9px 52px!important;overflow-x:hidden!important}
   .ln-hero{margin:0 0 6px!important;padding:0 2px!important}
   .ln-group{margin:8px 0 5px!important;font-size:.68rem!important;letter-spacing:1px!important}
-  .ln-grid{gap:7px!important}
+  .ln-grid{gap:7px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;max-width:100%!important}
+  .ln-card{min-width:0!important;max-width:100%!important;overflow:hidden!important}
   .ln-card{
     padding:8px 9px 7px!important;
     min-height:96px!important;
