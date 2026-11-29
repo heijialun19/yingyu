@@ -65,9 +65,22 @@
   font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer;min-height:42px}
 .mini-grade button.on{border-color:var(--lemon);background:#FFF7DA}
 </style>
+<style>
+/* 2026-11-29.62 家长报告：热力格 + 跟读趋势 */
+.heat-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:420px}
+.heat-grid .heat{display:block;aspect-ratio:1;border-radius:5px;border:0.5px solid var(--border);background:var(--muted)}
+.heat-grid .h1{background:var(--status-info-surface)}
+.heat-grid .h2{background:var(--status-success-surface)}
+.heat-grid .h3{background:var(--viz-series-7);opacity:.55}
+.tr-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.84rem;color:var(--muted-foreground)}
+.tr-row span{min-width:44px}
+.tr-row b{min-width:44px;text-align:right;color:var(--card-foreground);font-weight:500}
+.tr-bar{flex:1;min-width:80px;height:12px;background:var(--muted);border-radius:999px;overflow:hidden}
+.tr-bar i{display:block;height:100%;background:var(--viz-series-2);border-radius:999px}
+</style>
 </head>
-<!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
-<body data-emoji="full">
+<!--：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
+<body>
 <noscript>
   <section class="card" style="margin-top:18px">
     <p style="font-size:1.1rem;font-weight:700;margin:0 0 8px">👨‍👩‍👧 家长中心 · 看什么（不依赖脚本）</p>
@@ -147,7 +160,8 @@
   <section class="section">
     <div class="card">
       <h2>🏅 孩子的徽章墙</h2>
-      <div class="badge-grid" style="margin-top:12px" id="badgeGrid"></div>
+      <div class="badge-grid" style="margin-top:12px" <div id="newReport" class="card" style="margin-top:14px"></div>
+    id="badgeGrid"></div>
     </div>
   </section>
 
@@ -371,27 +385,14 @@
   </footer>
 
 <div style="text-align:center;margin-top:20px;font-size:.75rem"><a href="disclaimer.html" style="color:#4A5162">📋 免责声明 · 隐私政策 · 使用条款</a></div>
-</main>
-
-
-
-<script src="js/words-data.js?v=49"></script>
-<script src="svg/word-svg.js?v=7"></script>
-<script src="js/data.js?v=48"></script>
-<script src="js/shell.js?v=1"></script>
-<script src="js/speech-xfei.js?v=1"></script>
-<script src="js/app.js?v=252"></script>
-<script defer src="js/audio-list.js?v=19"></script>
-<script src="js/sentence.js?v=52"></script>
-<script>
   /* 语音评测引擎选择 */
   var engineCard = document.createElement('div');
   engineCard.className = 'card'; engineCard.style.cssText = 'margin-top:14px';
   engineCard.innerHTML = '<h2>🗣️ 语音评测引擎</h2>'
     + '<p style="color:#3F4658;font-size:.82rem;margin:6px 0">默认本地打分（不需要网络）。开启云评测后发音更准，但需要联网，且录音会发送至讯飞服务器用于即时评分（不存储）。</p>'
     + '<div style="display:flex;gap:8px;margin-top:8px">'
-    + '<button class="btn" id="engLocal" onclick="setEngine(&quot;dtw&quot;)">🔊 本地打分</button>'
-    + '<button class="btn mint" id="engXfei" onclick="setEngine(&quot;xfei&quot;)">☁️ 云评测</button>'
+    + '<button class="btn" id="engLocal" onclick="setEngine('dtw')">🔊 本地打分</button>'
+    + '<button class="btn mint" id="engXfei" onclick="setEngine('xfei')">☁️ 云评测</button>'
     + '</div>'
     + '<div id="xfeiCreds" style="display:none;margin-top:10px">'
     + '<p style="font-size:.78rem;color:#8A93A6">讯飞开放平台 APPID / APIKey / APISecret（在 xfyun.cn 控制台复制粘贴）</p>'
@@ -423,6 +424,16 @@
       document.getElementById('xfeiCreds').style.display = eng === 'xfei' ? 'block' : 'none';
     }
     refreshEngineUI();
+</main>
+
+<script src="js/words-data.js?v=49"></script>
+<script src="svg/word-svg.js?v=7"></script>
+<script src="js/data.js?v=48"></script>
+<script src="js/shell.js?v=1"></script>
+<script src="js/app.js?v=252"></script>
+<script defer src="js/audio-list.js?v=19"></script>
+<script src="js/sentence.js?v=52"></script>
+<script>
 renderNav('parents'); renderDecor();
 /* 「我的」顶部档案卡：名字/头像/年级/连续天数/星星，一眼看到「我是谁」。
    ★ 首次建档也在这里（2026-11-22.2），不再占一个独立首页：
@@ -541,6 +552,44 @@ renderSpeechDiag();
       <span>${wd}<br>${d2.getMonth() + 1}/${d2.getDate()}</span>
     </div>`;
   }).join('');
+})();
+
+/* 近 30 天打卡热力格 + 跟读还原度趋势（2026-11-29.62） */
+(function () {
+  const host = document.getElementById('newReport');
+  if (!host) return;
+  const days = [];
+  for (let i = 29; i >= 0; i--) {
+    const t = todayStr(i);
+    const a = Store.d.activity[t] || {};
+    const n = (a.letters || 0) + (a.words || 0) + (a.games || 0) + (a.grammar || 0) + (a.books || 0);
+    days.push({ t, n });
+  }
+  const active = days.filter(d => d.n > 0).length;
+  const streakNow = (Store.d.streak && Store.d.streak.count) || 0;
+  /* 热力格：颜色只靠 CSS 类区分，不靠颜色单独传达（title 里有数字） */
+  const heat = days.map(d => {
+    const lv = d.n === 0 ? 0 : (d.n >= 12 ? 3 : (d.n >= 5 ? 2 : 1));
+    return '<i class="heat h' + lv + '" title="' + d.t + '：' + d.n + ' 个学习动作"></i>';
+  }).join('');
+  /* 跟读还原度：按天取最新一次 */
+  const sp = Store.d.speak || {};
+  const trend = [];
+  Object.keys(sp).sort().slice(-10).forEach(day => {
+    const arr = sp[day] || [];
+    if (arr.length) trend.push({ day, s: Math.round(arr[arr.length - 1].s || 0) });
+  });
+  const trendHtml = trend.length
+    ? trend.map(x => '<div class="tr-row"><span>' + esc(x.day.slice(5)) + '</span>' +
+        '<div class="tr-bar"><i style="width:' + x.s + '%"></i></div><b>' + x.s + '%</b></div>').join('')
+    : '<p style="color:#8A93A6;font-size:.85rem;margin:6px 0">还没有跟读记录。去读书馆点「🎤 跟读这句」，这里就会长出趋势。</p>';
+  host.innerHTML =
+    '<h2>🗓️ 近 30 天坚持情况</h2>' +
+    '<p style="color:#5A6274;font-size:.86rem;margin:4px 0 10px">30 天里学了 <b>' + active + '</b> 天 · 当前连续 <b>' + streakNow + '</b> 天</p>' +
+    '<div class="heat-grid" aria-label="近30天学习热力图">' + heat + '</div>' +
+    '<h2 style="margin-top:18px">🎤 跟读还原度趋势</h2>' +
+    '<p style="color:#5A6274;font-size:.86rem;margin:4px 0 10px">是「和母语者录音的相似程度」，不是考试发音分</p>' +
+    '<div class="trend">' + trendHtml + '</div>';
 })();
 
 /* 徽章墙 */

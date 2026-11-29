@@ -164,24 +164,6 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
 .hero.compact h1{font-size:.92rem;margin:0}
 .hero.compact .sub{display:none}
 </style>
-<style>
-/* 2026-11-28.51 书内页页头：read.html 此前缺这段定义，标题吃浏览器默认 h2（约27px）
-   导致页头 173px 高、整页超出一屏。这里补上 ph 系列样式并收紧。 */
-.ph-stage-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 4px 4px}
-.ph-stage-head .ph-num{font-size:.95rem;font-weight:800;color:var(--ink)}
-.ph-stage-head h2{margin:0;font-size:1.05rem;line-height:1.3}
-.ph-stage-head .ph-goal{flex:1 1 100%;margin:2px 0 0;color:var(--ink2);font-size:.76rem;line-height:1.45;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media(max-width:560px){
-  .bk-back{margin:0 4px 4px}
-  .bk-back .btn{padding:6px 14px;font-size:.8rem;min-height:0}
-  .bk-pretitle{font-size:.95rem;margin:2px 0 8px}
-  .bk-prew{padding:8px 6px}
-  .bk-prew b{font-size:1rem}
-  .bk-prehint{margin:8px 4px 2px;font-size:.78rem;line-height:1.45}
-  .bk-trap{margin:8px 4px 2px;padding:7px 10px;font-size:.78rem}
-}
-</style>
 </head>
 <!-- data-emoji="full"：读前词卡要和单词镇画同一套图，必须取全量表情库 -->
 <body data-emoji="full">
@@ -204,7 +186,7 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
   <section id="shelf">
     <div class="bk-stations" id="bkStations"></div>
     <div id="bkShelf"></div>
-    <div class="bk-pager" id="bkPager" lang="en"></div>
+    <div class="bk-pager" id="bkPager lang="en"></div>
   </section>
 
   <!-- 阅读器 -->
@@ -241,6 +223,7 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
 <script src="js/books-data.js?v=29"></script>
 <script defer src="js/audio-list.js?v=19"></script>
 <script src="js/sentence.js?v=52"></script>
+<script src="js/speech-dtw.js?v=1"></script>
 <script>
 renderNav('read'); renderDecor();
 
@@ -279,20 +262,82 @@ function retellTask(b) {
        ② 本级读完 → 全局往后第一本未读完（进入下一级）；
        ③ 后面全读完 → 才从头找，但仍排除刚读完的这本。
    仍然不会跳过每站第 12 本的复习册，因为找的是「未读完」而不是线性 i+1。 */
+function __weakWordSet() {
+  /* 孩子需要补的词：答错过(box低/wrong多) + 到期该复习的。
+     只读本机进度，零联网。 */
+  const s = new Set();
+  try {
+    Object.entries(Store.d.words || {}).forEach(([w, r]) => {
+      if (!r) return;
+      if ((r.box || 0) <= 1 || (r.wrong || 0) > 0) s.add(String(w).toLowerCase());
+    });
+    if (typeof dueWords === 'function') dueWords().forEach(x => {
+      const w = (x && (x.w || x.key || x.word)) || (typeof x === 'string' ? x : '');
+      if (w) s.add(String(w).toLowerCase());
+    });
+  } catch (e) {}
+  return s;
+}
+
+function __bookNeedScore(b, weak) {
+  if (!weak.size) return 0;
+  let n = 0;
+  try {
+    (b.pages || []).forEach(p => {
+      const en = String(p.en || '').toLowerCase();
+      weak.forEach(w => { if (w.length > 1 && en.indexOf(w) >= 0) n++; });
+    });
+  } catch (e) {}
+  return n;
+}
+
+function __pickSmart(cands, weak) {
+  /* 在候选里挑「最需要补」的一本；分相同就保持原来的先后顺序。
+     cands 已保证不跳级、不含已读、不含刚读完。 */
+  if (!cands.length) return null;
+  let best = cands[0], bestN = __bookNeedScore(best, weak);
+  for (let i = 1; i < cands.length; i++) {
+    const n = __bookNeedScore(cands[i], weak);
+    if (n > bestN) { best = cands[i]; bestN = n; }
+  }
+  return best;
+}
+
 function nextBookId(id) {
   const prog = bkProg(), done = prog.done || {};
   const i = BOOKS.findIndex(b => b.id === id);
   if (i < 0) return BOOKS.length ? BOOKS[0].id : null;
   const cur = BOOKS[i];
+  const weak = __weakWordSet();
+  /* ① 本级里未读完的：按弱项命中选择 */
+  const sameLv = [];
   for (let j = i + 1; j < BOOKS.length; j++) {
     if (BOOKS[j].lv !== cur.lv) break;
-    if (!done[BOOKS[j].id]) return BOOKS[j].id;
+    if (!done[BOOKS[j].id]) sameLv.push(BOOKS[j]);
   }
-  for (let j = i + 1; j < BOOKS.length; j++) {
-    if (!done[BOOKS[j].id]) return BOOKS[j].id;
-  }
+  const pick1 = __pickSmart(sameLv, weak);
+  if (pick1) return pick1.id;
+  /* ② 本级读完 → 全局往后第一本未读完（进入下一级），同样按弱项挑 */
+  const later = [];
+  for (let j = i + 1; j < BOOKS.length; j++) if (!done[BOOKS[j].id]) later.push(BOOKS[j]);
+  const pick2 = __pickSmart(later, weak);
+  if (pick2) return pick2.id;
+  /* ③ 后面全读完 → 才从头找，但仍排除刚读完的这本 */
   const rest = BOOKS.filter(b => !done[b.id] && b.id !== id);
-  return rest.length ? rest[0].id : null;
+  const pick3 = __pickSmart(rest, weak);
+  return pick3 ? pick3.id : null;
+}
+
+/* 「下一本」按钮上的一句推荐理由（可为空，UI 有就显示） */
+function bookRecReason(id) {
+  try {
+    const b = BOOKS.find(x => x.id === id);
+    if (!b) return '';
+    const n = __bookNeedScore(b, __weakWordSet());
+    if (n >= 3) return '这本里有几个你正在复习的词';
+    if (n === 1 || n === 2) return '这本会碰到你要补的词';
+  } catch (e) {}
+  return '';
 }
 
 let CUR = null;      // 当前书
@@ -518,7 +563,6 @@ function openBook(id) {
 }
 
 function paintPage() {
-  try { document.getElementById('bkWordCard').style.display = ''; } catch (e) {}
   const p = SEQ[PAGE];
   if (p && p.__pre) { paintPre(); return; }
   const stage = document.getElementById('bkStage');
@@ -532,8 +576,10 @@ function paintPage() {
       <div class="bk-sent ${para ? 'para' : (long ? 'long' : '')}" id="bkSent"></div>
       <div class="bk-zh">${esc(p.zh)}</div>
       <div class="bk-zhhint" id="bkZhHint"></div>
+      <div id="bkRepeatBox" style="margin:8px 0 2px"></div>
       <div class="bk-tools">
         <button class="btn coral" id="bkPlay">🔊 听整句</button>
+        <button class="btn mint" id="bkRepeat">🎤 跟读这句</button>
         <button class="btn ghost" id="bkZh">👀 看中文</button>
       </div>
     </div>`;
@@ -558,6 +604,53 @@ function paintPage() {
     speakWord(w.dataset.w); w.classList.add('said'); setTimeout(() => w.classList.remove('said'), 600);
   });
   document.getElementById('bkPlay').onclick = () => speakSentence(p.en, sentEl);
+  /* 🎤 跟读这句：复用离线 DTW 引擎（录音只在内存，算完即弃，零上传）。
+     口径诚实：显示「还原度」，不是考试发音分。 */
+  const repBtn = document.getElementById('bkRepeat');
+  const repBox = document.getElementById('bkRepeatBox');
+  const supported = !!(window.SpeechDTW && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  if (!supported) { repBtn.disabled = true; repBtn.title = '当前环境不支持麦克风，可用「听整句」反复跟'; }
+  repBtn.onclick = async () => {
+    if (repBtn.disabled) return;
+    const ref = (typeof sentenceAudioURL === 'function' && sentenceAudioURL(p.en)) ||
+                (typeof localAudioURL === 'function' && localAudioURL(p.en));
+    if (!ref) { repBox.innerHTML = '<small style="color:#8A93A6">这句暂无标准音频，换一句试试</small>'; return; }
+    repBtn.disabled = true;
+    repBox.innerHTML = '<small style="color:#5A6274">🎙️ 正在听你说…</small>';
+    let r;
+    try {
+      const secs = Math.min(6, Math.max(3, p.en.length * 0.16));
+      r = await SpeechDTW.scoreRepeat({ refUrl: ref, seconds: secs });
+    } catch (e) { r = { ok: false, detail: 'error' }; }
+    repBtn.disabled = false;
+    if (!r || !r.ok) {
+      const v = SpeechDTW.verdict(r || {});
+      repBox.innerHTML = '<small style="color:#8A93A6">' + esc(v.text) + '</small>';
+      return;
+    }
+    const score = Math.round(r.score);
+    const v = SpeechDTW.verdict(r);
+    repBox.innerHTML = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+      '<b style="font-size:1.4rem">' + v.emoji + ' 还原度 ' + score + '%</b>' +
+      '<small style="color:#5A6274">' + esc(v.text) + '</small>' +
+      '<button class="btn ghost" style="padding:4px 10px;font-size:.76rem" id="bkRepAgain">再来一次</button></div>';
+    const again = document.getElementById('bkRepAgain');
+    if (again) again.onclick = () => repBtn.click();
+    /* 记录成绩供家长报告用；只存分数，不存录音 */
+    try {
+      const d = new Date(), p2 = n => String(n).padStart(2, '0');
+      const day = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+      Store.d.speak = Store.d.speak || {};
+      (Store.d.speak[day] = Store.d.speak[day] || []).push({
+        b: CUR.id, p: PAGE, s: score,
+        a: Math.round(r.accuracy || 0), c: Math.round(r.complete || 0), f: Math.round(r.fluent || 0)
+      });
+      if (Store.d.speak[day].length > 60) Store.d.speak[day].shift();
+      if (typeof markActivity === 'function') markActivity('words');
+      Store.save();
+    } catch (e) {}
+    if (score >= 72 && typeof addStars === 'function') addStars(1);
+  };
   const zhEl = stage.querySelector('.bk-zh');
   const zhBtn = document.getElementById('bkZh');
   const hintEl = document.getElementById('bkZhHint');
@@ -631,8 +724,6 @@ function preArt(p) {
 }
 
 function paintPre() {
-  /* 预览页上方已有整组词卡，下方「本册词卡」列表重复且占 99px → 隐藏，保证一屏 */
-  try { document.getElementById('bkWordCard').style.display = 'none'; } catch (e) {}
   const stage = document.getElementById('bkStage');
   stage.innerHTML = `
     <div class="bk-page bk-prepage">
