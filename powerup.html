@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="css/style.css?v=63" onerror="this.onerror=null;this.href='css/style.css?v=63&amp;retry=1'">
 <style>
 /* ---- Power Up 专栏样式（与人教页同一套视觉组件） ---- */
-.pep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px}
+.pep-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pep-unit{min-width:0;overflow:hidden}
+.pep-unit .pu-main b{overflow-wrap:anywhere}
+.pep-unit .pu-main small{overflow-wrap:anywhere}
 /* 自绘课本封面卡：书脊 + 教材标识 + 大字册名（原创设计，不复制教材封面图） */
 .pb-cover{position:relative;width:96px;height:128px;margin:0 auto 8px;border-radius:5px 12px 12px 5px;box-shadow:2px 5px 10px rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:8px 6px 8px 16px;transition:.15s}
 .pb-cover::before{content:'';position:absolute;left:5px;top:0;bottom:0;width:5px;background:rgba(0,0,0,.24);border-radius:2px}
