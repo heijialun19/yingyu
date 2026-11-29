@@ -41,13 +41,11 @@
 .parse-note{margin-top:9px;font-size:.78rem;color:#3F4658;line-height:1.7}
 /* 句子工厂：23 关在手机上排 2 列（全局 .level-grid 是 230px 只能 1 列，
    23 关会拉成 3200px）；公式卡也一起压矮。 */
-.level-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.level-card{padding:6px 4px;min-width:0;overflow:hidden}
-.level-card .le{font-size:20px;line-height:1.1}
-.level-card b{font-size:.66rem;margin:2px 0 1px;line-height:1.2;overflow-wrap:anywhere;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.level-card .formula{font-size:.56rem;padding:2px 4px;border-radius:6px;line-height:1.3;
-  overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.level-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.level-card{padding:12px 10px}
+.level-card .le{font-size:30px;line-height:1.2}
+.level-card b{font-size:.86rem;margin:4px 0 3px}
+.level-card .formula{font-size:.72rem;padding:5px 8px;border-radius:10px;line-height:1.5}
 .gs-how>summary{cursor:pointer;list-style:none;font-weight:800;font-size:1rem;min-height:44px;display:flex;align-items:center}
 .gs-how>summary::-webkit-details-marker{display:none}
 .gs-how>summary::after{content:'▾';margin-left:auto;color:#8A93A6}
@@ -121,6 +119,37 @@
 .gs-stage .parse-note{margin-top:6px;font-size:.74rem;line-height:1.5}
 .gs-stage .gs-next{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .gs-stage .gs-next .btn{padding:9px 16px;min-height:0;font-size:.86rem}
+</style>
+<style>
+/* 2026-11-28.54 语法页 23 关一屏（最后加载，压过 style.css 与内联） */
+@media (max-width:560px){
+  main{padding:6px 8px 54px!important;overflow-x:hidden!important}
+  main>.section, main section{padding:6px!important;margin:5px 0!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important}
+  .level-grid{
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:5px!important;width:100%!important;max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  .level-card{
+    padding:5px 3px!important;min-width:0!important;max-width:100%!important;
+    overflow:hidden!important;box-sizing:border-box!important;
+    word-break:break-word!important;
+  }
+  .level-card .le{font-size:18px!important;line-height:1.05!important}
+  .level-card b{
+    font-size:.62rem!important;margin:1px 0!important;line-height:1.15!important;
+    display:-webkit-box!important;-webkit-line-clamp:2!important;
+    -webkit-box-orient:vertical!important;overflow:hidden!important;
+    overflow-wrap:anywhere!important;
+  }
+  .level-card .formula{
+    font-size:.54rem!important;padding:2px 3px!important;line-height:1.25!important;
+    overflow-wrap:anywhere!important;
+    display:-webkit-box!important;-webkit-line-clamp:2!important;
+    -webkit-box-orient:vertical!important;overflow:hidden!important;
+  }
+}
 </style>
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->

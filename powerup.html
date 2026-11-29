@@ -20,10 +20,7 @@
 <link rel="stylesheet" href="css/style.css?v=63" onerror="this.onerror=null;this.href='css/style.css?v=63&amp;retry=1'">
 <style>
 /* ---- Power Up 专栏样式（与人教页同一套视觉组件） ---- */
-.pep-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pep-unit{min-width:0;overflow:hidden}
-.pep-unit .pu-main b{overflow-wrap:anywhere}
-.pep-unit .pu-main small{overflow-wrap:anywhere}
+.pep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 /* 自绘课本封面卡：书脊 + 教材标识 + 大字册名（原创设计，不复制教材封面图） */
 .pb-cover{position:relative;width:96px;height:128px;margin:0 auto 8px;border-radius:5px 12px 12px 5px;box-shadow:2px 5px 10px rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:8px 6px 8px 16px;transition:.15s}
 .pb-cover::before{content:'';position:absolute;left:5px;top:0;bottom:0;width:5px;background:rgba(0,0,0,.24);border-radius:2px}
@@ -49,7 +46,7 @@
 .pep-unit .pu-main small{color:#4A5162;font-size:.74rem;display:block;margin-top:2px;line-height:1.45;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pu-acts{display:flex;gap:6px;flex:none}
-.pu-act{width:34px;height:34px;border-radius:10px;border:1px solid #E4EBF5;background:#fff;
+.pu-act{width:44px;height:44px;border-radius:12px;border:1px solid #E4EBF5;background:#fff;
   font-size:19px;line-height:1;cursor:pointer;transition:.12s;padding:0}
 .pu-act:active{transform:scale(.94)}
 .pep-note{margin-top:6px;border:1px solid #E9EEF6;border-radius:12px;background:#FBFDFF;overflow:hidden}
@@ -147,12 +144,24 @@
 .btn-sm{padding:7px 12px;font-size:.8rem;min-height:38px}
 </style>
 <style>
-@media(max-width:560px){
-  .pep-unit{padding:8px!important}
-  .pep-unit .pu-main b{font-size:.82rem!important}
-  .pep-unit .pu-main small{font-size:.66rem!important}
-  main{padding:8px 10px 60px!important}
-  .section{margin:8px 0!important;padding:8px!important}
+/* 2026-11-28.54 Power Up 6 级一屏（最后加载） */
+@media (max-width:560px){
+  main{padding:6px 8px 54px!important;overflow-x:hidden!important}
+  main>.section, main section{padding:6px!important;margin:5px 0!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important}
+  .pep-grid{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:6px!important;width:100%!important;max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  .pep-unit, .pep-unit *{min-width:0!important;box-sizing:border-box!important}
+  .pep-unit{padding:6px!important;overflow:hidden!important;max-width:100%!important}
+  .pep-unit img{max-width:100%!important;height:auto!important}
+  .pep-unit .pu-main b{font-size:.7rem!important;line-height:1.2!important;overflow-wrap:anywhere!important;
+    display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+  .pep-unit .pu-main small{font-size:.6rem!important;line-height:1.25!important;overflow-wrap:anywhere!important;
+    display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+  .pu-act{width:28px!important;height:28px!important;border-radius:8px!important}
 }
 </style>
 </head>
