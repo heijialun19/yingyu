@@ -142,14 +142,26 @@ function __gsSnap(extra) {
 /* ================= 教材总览（六册选书） ================= */
 function renderLevels() {
   view = 'levels'; stopAllSpeech(); __lessonToken++; __gsSnap({ lv: null, u: null });
+  /* 2026-11-29.55：未开始时「今天学什么」三步全是空的（没落下的课、没到期复习），
+     对刚上手的人等于没用。改为直接给「从第一课开始」，有进度后才走三步任务。 */
+  const __st0 = gsFlowState();
+  const __lv0 = GS_LEVELS[0];
+  const __u0 = (__lv0 && __lv0.units) ? __lv0.units.find(u => u.kind === 'unit') : null;
+  const __fresh = !__st0.started || !__st0.gap;
+  const __todayBtn = (__fresh && __u0)
+    ? `<button class="btn grape big" onclick="startFirst('${__lv0.id}','${__u0.id}')">🚀 从第一课开始 ▶</button>`
+    : `<button class="btn grape big" onclick="renderTodayFlow()">🚀 今天学什么？一键任务 ▶</button>`;
+  const __intro = __fresh
+    ? `和学校的 <b>Get Smart 课本</b> 一课一课对应：每个格子就是一个单元，<b>点开就能学，一课约 3 分钟</b>。
+       先选一册开始，之后「正在学」会跟着每个小伙伴的档案走，兄妹俩各学各的互不打扰。`
+    : `和学校的 <b>Get Smart 课本</b> 一课一课对应：每个格子就是课本里的一个单元（或复习课）。
+       点开就能学——不用怕请假落下，<b>落下的课会排在最前面等你补上</b>。
+       <b>「正在学」跟着每个小伙伴的档案走</b>，兄妹俩各学各的互不打扰。`;
   $('#app').innerHTML = `
     <div class="card" style="border-color:var(--lemon)">
       <h2>🎒 学哪一册？</h2>
-      <p style="margin:6px 0 0;color:#3F4658;font-size:.88rem;line-height:1.8">
-        和学校的 <b>Get Smart 课本</b> 一课一课对应：每个格子就是课本里的一个单元（或复习课）。
-        点开就能学——不用怕请假落下，<b>落下的课会排在最前面等你补上</b>。
-        <b>「正在学」跟着每个小伙伴的档案走</b>，兄妹俩各学各的互不打扰。</p>
-      <div style="margin-top:12px"><button class="btn grape big" onclick="renderTodayFlow()">🚀 今天学什么？一键任务 ▶</button></div>
+      <p style="margin:6px 0 0;color:#3F4658;font-size:.88rem;line-height:1.8">${__intro}</p>
+      <div style="margin-top:12px">${__todayBtn}</div>
     </div>
     <div class="gs-levels" style="margin-top:14px">
       ${GS_LEVELS.map(lv => {
@@ -165,6 +177,16 @@ function renderLevels() {
         </div>`;
       }).join('')}
     </div>`;
+}
+
+function startFirst(lid, uid) {
+  /* 新手一键开课：切到该册 → 直接把第一课跑起来 */
+  try {
+    curLevel = GS_LEVELS.find(l => l.id === lid) || curLevel;
+    if (typeof gsSetActiveLevel === 'function') gsSetActiveLevel(lid);
+    view = 'level'; stopAllSpeech(); __lessonToken++; __gsSnap({ u: null });
+    startUnitFlow(uid);
+  } catch (e) { toast('打开失败，请点下面的册子选一册'); }
 }
 
 function openLevel(lid) {
@@ -737,6 +759,12 @@ function renderTodayFlow() {
   view = 'flow'; stopAllSpeech(); __lessonToken++; gsEnsure();
   __gsSnap({ flow: true });
   const st = gsFlowState();
+  /* 完全没开始过：三步全是空的，直接把孩子送到第一课 */
+  if (!st.started || !st.gap) {
+    const lv0 = GS_LEVELS[0];
+    const u0 = (lv0 && lv0.units) ? lv0.units.find(u => u.kind === 'unit') : null;
+    if (u0) { startFirst(lv0.id, u0.id); return; }
+  }
   const bonusGot = Store.d.flowBonus === st.today;
   const steps = [
     { n: 1, icon: '📖', title: '补上落下的课', desc: st.gap ? st.gap.title : '没有落下的课，太棒了！', done: !st.gap, act: st.gap ? `startUnitFlow('${st.gap.id}')` : null },
