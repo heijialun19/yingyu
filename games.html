@@ -190,7 +190,7 @@ function poolPicker(title, emoji, onStart) {
         <button class="btn coral big" ${canReview ? '' : 'disabled'} onclick="_poolStart('learned')">
           📚 复习我学过的词${canReview ? `（${learned.length} 个）` : '（先去单词镇学几个词吧）'}
         </button>
-        <button class="btn orange big" onclick="_poolStart('random')">🎲 1030 词库随机挑战</button>
+        <button class="btn orange big" onclick="_poolStart('random')">🎲 1029 词库随机挑战</button>
       </div>
       <details style="margin-top:14px">
         <summary style="cursor:pointer;font-size:.85rem;color:var(--ink2);font-weight:700">🔁 换个年级玩 →</summary>
@@ -466,7 +466,7 @@ function gScramble(pool) {
         ${w.dec && !decLeaks ? `<div class="explain" style="text-align:left;margin:10px 0">💡 ${w.dec}</div>` : ''}
         <div class="build-word-slots" id="scrSlots">${w.w.split('').map(() => `<span class="slot"></span>`).join('')}</div>
         <div class="scramble-row">
-          ${letters.map((c, i) => `<button class="scramble-tile" data-i="${i}" onclick="scrTap(this,'${c}')">${c.toUpperCase()}</button>`).join('')}
+          ${letters.map((c, i) => `<button class="scramble-tile" data-i="${i}" onclick="scrTap(this,'${c}')">${c.toLowerCase()}</button>`).join('')}
         </div>
         <div class="explain" id="sexp" style="text-align:center"></div>
         <div style="display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap">
@@ -482,7 +482,7 @@ function gScramble(pool) {
     if (c === window._scrWord[pos]) {
       btn.classList.add('used'); sfx.pop();
       window._scrBuilt += c;
-      slots[pos].textContent = c.toUpperCase();
+      slots[pos].textContent = c.toLowerCase();
       slots[pos].classList.add('filled');
       if (window._scrBuilt === window._scrWord) {
         S.score++; sfx.correct(); speak(window._scrWord); flyStar(btn);

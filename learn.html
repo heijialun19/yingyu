@@ -39,8 +39,8 @@
   padding:3px 8px;border-radius:999px;background:#FFF4E5;color:#A65A00;font-size:.66rem;font-weight:800}
 
 .ln-group{margin:14px 0 8px;font-size:.72rem;font-weight:800;color:#6B7385;letter-spacing:2px}
-.ln-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.ln-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:12px 12px 11px;
+.ln-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.ln-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:9px 10px 8px;
   background:#fff;border:1px solid #E9EEF6;border-radius:20px;box-shadow:0 2px 8px rgba(24,39,75,.05);
   cursor:pointer;font:inherit;color:inherit;text-align:left;transition:transform .15s;min-height:132px}
 .ln-card:active{transform:scale(.985)}
@@ -72,6 +72,27 @@
   .ln-card{min-height:0;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
   .ln-card .ce{margin:0}
   .ln-card .cp{width:auto;flex:1 1 100%;padding-top:6px}
+}
+</style>
+<style>
+/* 2026-11-29.56 学习页 8 入口一屏：压 min-height / 图标 / 行距 */
+@media (max-width:560px){
+  main{padding:6px 9px 52px!important}
+  .ln-hero{margin:0 0 6px!important;padding:0 2px!important}
+  .ln-group{margin:8px 0 5px!important;font-size:.68rem!important;letter-spacing:1px!important}
+  .ln-grid{gap:7px!important}
+  .ln-card{
+    padding:8px 9px 7px!important;
+    min-height:96px!important;
+    border-radius:14px!important;
+  }
+  .ln-card .ce{width:26px!important;height:26px!important;font-size:16px!important;margin-bottom:3px!important;border-radius:9px!important}
+  .ln-card .cn{font-size:.9rem!important;line-height:1.2!important}
+  .ln-card .cd{font-size:.66rem!important;line-height:1.3!important;margin-top:1px!important}
+  .ln-card .cp{padding-top:4px!important;font-size:.64rem!important;min-height:16px!important;gap:4px!important}
+  .ln-card .cb{height:5px!important}
+  .ln-card .cgo{font-size:.85rem!important}
+  main > div[style*="margin-top:22px"]{margin-top:8px!important;font-size:.68rem!important}
 }
 </style>
 </head>
