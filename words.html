@@ -1054,18 +1054,26 @@ function renderSpeak() {
     if (!mic) return;                       // 已经换屏了，别再往旧 DOM 里写
     mic.disabled = true;
     status.innerHTML = '🎙️ 正在录音… 跟着念 <b>' + esc(q.sentence) + '</b>';
-    let r;
-    try {
-      const secs = Math.min(4.5, Math.max(2.8, q.sentence.length * 0.14));
-      r = await SpeechDTW.scoreRepeat({ refUrl: q.refUrl, seconds: secs });
-      /* ★ 云评测优先（讯飞 ISE），失败/未开启回退 DTW（audit 7.6 A档#4：得星解耦不回退） */
-      if (window.SpeechXfei && SpeechXfei.enabled() && SpeechXfei.hasCredentials()) {
-        try {
-          const xr = await SpeechXfei.scoreRepeat({ refText: q.word.w, seconds: secs });
-          if (xr) r = { ok: true, score: xr.score, accuracy: xr.accuracy, complete: xr.integrity, fluent: xr.fluency, isXfei: true };
-        } catch (xe) { /* 讯飞异常 → DTW 兜底 */ }
-      }
-    } catch (e) { r = { ok: false, detail: 'error' }; }
+    let r = null;
+    const secs = Math.min(4.5, Math.max(2.8, q.sentence.length * 0.14));
+    /* ★ 方案B优先：讯飞 ISE 云评测（整句 read_sentence）。
+       ★★ 只录一次 ★★ SpeechXfei.scoreRepeat 自己开录音，所以不能再先跑 DTW
+       （那是两次录音，第二遍是静音，分数反而更低）。
+       必须同时传 refUrl + refText（缺 refUrl 会被函数直接判 null，云评测等于没生效）。 */
+    const cloudOk = !!(window.SpeechXfei && SpeechXfei.enabled() && SpeechXfei.hasCredentials());
+    if (cloudOk) {
+      try {
+        const xr = await SpeechXfei.scoreRepeat({ refUrl: q.refUrl, refText: q.sentence, seconds: secs });
+        if (xr && xr.score != null) {
+          r = { ok: true, score: xr.score, accuracy: xr.accuracy,
+                complete: xr.integrity, fluent: xr.fluency, isXfei: true };
+        }
+      } catch (xe) { r = null; }
+    }
+    if (!r) {
+      try { r = await SpeechDTW.scoreRepeat({ refUrl: q.refUrl, seconds: secs }); }
+      catch (e) { r = { ok: false, detail: 'error' }; }
+    }
     if (!document.getElementById('spResult')) return;
     mic.disabled = false;
     status.innerHTML = '';
