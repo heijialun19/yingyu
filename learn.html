@@ -196,6 +196,15 @@ renderNav('learn'); renderDecor();
         : `<span class="cp"><span class="ctip">${esc(c.tip || '')}</span><span class="cgo">›</span></span>`}
     </button>`;
   };
+  /* ★ 2026-11-30：顶部「正在读取进度…」是死占位符，从来没有代码替换它。
+     这里补上——显示当前档案、已掌握词数、连续天数。 */
+  const metaEl = document.getElementById('lnMeta');
+  if (metaEl) {
+    const pf = (typeof Profiles !== 'undefined' && Profiles.active) ? Profiles.active() : null;
+    const wn = typeof wordMasteredCount === 'function' ? wordMasteredCount() : 0;
+    const st = (Store.d.streak && Store.d.streak.count) || 0;
+    metaEl.textContent = ((pf && pf.name) || '小朋友') + ' · 掌握 ' + wn + ' 词 · 🔥 连续 ' + st + ' 天';
+  }
   document.getElementById('lnMain').innerHTML = ['words','phonics','letters','read'].map(card).join('');
   document.getElementById('lnMore').innerHTML = ['pep','getsmart','powerup','grammar'].map(card).join('');
 
