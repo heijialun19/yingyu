@@ -277,6 +277,13 @@ body:not(.ph-report) #phReport{ display:none; }
   .ph-earn{margin:6px 0 0!important;padding-top:5px!important}
 }
 </style>
+<style>
+/* 2026-11-30 通用防溢出：卡片内容一律不许越过卡片边框 */
+@media (max-width:560px){
+  main,[class*="grid"],[class*="row"]{max-width:100%;overflow-x:hidden}
+  .card,section,[class*="card"]{min-width:0;max-width:100%;box-sizing:border-box}
+}
+</style>
 </head>
 <!-- data-emoji="full"：词卡要画全量表情库的图（和游戏乐园同规格） -->
 <body data-emoji="full">

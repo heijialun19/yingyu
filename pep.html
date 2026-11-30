@@ -127,6 +127,17 @@
 .res-row .rk{width:26px;text-align:center}
 .btn-sm{padding:7px 12px;font-size:.8rem;min-height:38px}
 </style>
+<style>
+/* 2026-11-30 视觉修正：封面绝不撑破卡片边框 */
+@media (max-width:560px){
+  .pb-cover,.pep-book .pb-cover{width:88px!important;height:118px!important;max-width:100%!important;box-sizing:border-box!important}
+  .pb-cover .pb-g{font-size:.92rem!important;line-height:1.22!important;overflow-wrap:anywhere!important}
+  .pb-cover .pb-pub{font-size:.5rem!important;letter-spacing:1px!important}
+  .pep-grid,.pb-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+  .pep-book,.pb-item{min-width:0!important;max-width:100%!important;overflow:hidden!important}
+  .pep-book b,.pb-item b{font-size:.86rem!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+}
+</style>
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">

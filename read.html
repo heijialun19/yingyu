@@ -182,6 +182,13 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
   .bk-trap{margin:8px 4px 2px;padding:7px 10px;font-size:.78rem}
 }
 </style>
+<style>
+/* 2026-11-30 通用防溢出：卡片内容一律不许越过卡片边框 */
+@media (max-width:560px){
+  main,[class*="grid"],[class*="row"]{max-width:100%;overflow-x:hidden}
+  .card,section,[class*="card"]{min-width:0;max-width:100%;box-sizing:border-box}
+}
+</style>
 </head>
 <!-- data-emoji="full"：读前词卡要和单词镇画同一套图，必须取全量表情库 -->
 <body data-emoji="full">
