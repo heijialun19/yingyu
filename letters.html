@@ -81,6 +81,20 @@
   .letter-hero>div:last-child .btn{padding:6px 16px!important;font-size:.78rem!important}
 }
 </style>
+<style>
+/* 2026-12-01.71 字母岛：网格按屏幕高度长高，字母跟着放大，底部不再空一大块 */
+@media (max-width:560px) and (min-height:700px){
+  main{display:flex;flex-direction:column;min-height:calc(100vh - 84px);min-height:calc(100dvh - 84px)}
+  .page-title{flex:0 0 auto}
+  #gridSection{flex:1 1 auto;display:flex;min-height:0}
+  #gridSection>.card{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+  #letterGrid{flex:1 1 auto;grid-auto-rows:minmax(min-content,1fr);gap:9px}
+  #letterGrid .letter-card{aspect-ratio:auto!important;height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px}
+  #letterGrid .letter-card .big{font-size:clamp(24px,4.6vh,40px);line-height:1.1}
+  #letterGrid .letter-card .sm{font-size:clamp(9px,1.1vh,11.5px);line-height:1.2}
+  main > div[style*="margin-top:20px"], main > div[style*="margin-top:22px"]{flex:0 0 auto;margin-top:10px!important}
+}
+</style>
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
@@ -132,7 +146,7 @@
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/data.js?v=48"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=252"></script>
+<script src="js/app.js?v=253"></script>
 <script defer src="js/audio-list.js?v=19"></script>
 <script src="js/sentence.js?v=52"></script>
 <script>

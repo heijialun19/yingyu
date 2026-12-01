@@ -82,6 +82,21 @@
 .game-stage .gs-actions .btn{padding:9px 16px;min-height:0;font-size:.86rem}
 </style>
 <style>
+/* 2026-12-01.71 游戏页：卡片按屏幕高度长高，最后那条招牌位保持紧凑 */
+@media (max-width:560px) and (min-height:700px){
+  main{display:flex;flex-direction:column;min-height:calc(100vh - 84px);min-height:calc(100dvh - 84px)}
+  .page-title{flex:0 0 auto}
+  main>#app{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+  .game-grid{flex:1 1 auto;grid-template-rows:repeat(3,minmax(min-content,1fr)) auto;grid-auto-rows:auto;gap:10px!important}
+  .game-grid .island{padding:12px 10px!important;min-height:0!important;justify-content:center}
+  .game-grid .island .isl-emoji{font-size:clamp(30px,4.6vh,44px);margin:0 0 4px}
+  .game-grid .island h3{font-size:1rem}
+  .game-grid .island p{font-size:.72rem;min-height:2.6em}
+  .game-grid .island.isl-wide{align-self:stretch;padding:10px 16px!important}
+  .game-grid .island.isl-wide .isl-emoji{font-size:32px}
+}
+</style>
+<style>
 /* 2026-11-30 通用防溢出：卡片内容一律不许越过卡片边框 */
 @media (max-width:560px){
   main,[class*="grid"],[class*="row"]{max-width:100%;overflow-x:hidden}
@@ -123,7 +138,7 @@
 <script src="js/data.js?v=48"></script>
 <script src="js/build-data.js?v=3"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=252"></script>
+<script src="js/app.js?v=253"></script>
 <script defer src="js/audio-list.js?v=19"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/grammar-engine.js?v=10"></script>

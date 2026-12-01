@@ -66,6 +66,14 @@
 .mini-grade button.on{border-color:var(--lemon);background:#FFF7DA}
 </style>
 <style>
+/* 2026-12-01.71 我的/首页：内容整体垂直居中，避免底部一大块空白（内容超高时自动变回从顶部排） */
+@media (max-width:560px){
+  main{display:flex;flex-direction:column;min-height:calc(100vh - 84px);min-height:calc(100dvh - 84px)}
+  main>*:first-child{margin-top:auto}
+  main>*:last-child{margin-bottom:auto}
+}
+</style>
+<style>
 /* 2026-11-30 通用防溢出：卡片内容一律不许越过卡片边框 */
 @media (max-width:560px){
   main,[class*="grid"],[class*="row"]{max-width:100%;overflow-x:hidden}
@@ -386,7 +394,7 @@
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/data.js?v=48"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=252"></script>
+<script src="js/app.js?v=253"></script>
 <script defer src="js/audio-list.js?v=19"></script>
 <script src="js/sentence.js?v=52"></script>
 <script>
