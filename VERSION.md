@@ -5251,3 +5251,15 @@ site(.33) / assets(.34)」三处基线漂移。site 侧此后以 .34 为准。
 **🟡 其它**：grammar A_WORDS 补 use（冠词 a/an 判定）；2 条登记缺文件的整句音频已用 Kokoro af_kore 0.72 按站内规格补录（i_cant_wait_to_see_the_sea / if_it_costs_too_much_i_wont_buy_it）；Q 注音补「qu 组合」说明；C/G 各补软音一句（city / giraffe）；Z 描述去「滋」（拼音 z 是 /ts/）改蜜蜂嗡嗡；learn.html 补 h1 与 noscript；8 页 noscript 标题层级修正；404 回首页直连 learn 去双跳；learn 页 Power Up 文案改「6 级 54 课 + 复习」对齐实际数据；sentence.js 摘除生产 console.warn；app.js 注释 2452→3137。
 
 **补充（同日）**：跟读再补两道「没说话」防线——① 录音归一前峰值电平 < -36dBFS 判 too-quiet（对着空气/纯底噪不再给星，此前不说话也有 42 分）；② 静音门限加 2e-5 绝对下限 + 有效语音 <0.25s 判 too-quiet。三场景终验：念对+垫底 81 分 / 纯底噪 too-quiet / 数字静音 too-quiet。
+
+## 2026-12-01.71 · 填充式一屏（把「底部大片空白」补上）
+
+· 用户反馈「一屏化还是不好，有的下面有空显得很空旷」——.56~.59 只压缩不填充，844 视口刚好、915 视口多出 200~270px
+· 学习页：`main` 撑满 `100dvh-84px`，两个 `.ln-grid` 各 `flex:1` + `grid-auto-rows:minmax(min-content,1fr)`；卡片内容居中、图标 44px、进度条 7px（原地重写 .56 那段 !important 压缩）
+· 字母岛：删 `aspect-ratio:1` 让格子长高，字母 `clamp(24px,4.6vh,40px)`；详情页红色 hero `flex:1` 吃掉余高、字母 `clamp(54px,11.5vh,104px)`
+· 游戏页：`.game-grid` 行模板 `repeat(3,minmax(min-content,1fr)) auto`，前 3 行均分、末条招牌位保持紧凑
+· 读书馆 / 我的 / parents：`main` 撑满 + 首尾 `margin:auto`（溢出时自动回落，不裁顶）
+· 加 `min-height:700px` 门槛：320×568、360×640 走自然滚动，不挤压/不裁字
+· 实测 412×915 底部空档：学习 271→14、字母岛 219→50、游戏 210→34、读书馆 110→36
+· **顺手修掉一个发版事故**：.68~.70 改了 `js/app.js` 却没升 `?v=`，线上一直命中 .67 旧文件；本版升 `app.js?v=253`
+· BUILD .71 / version.json .71 / CACHE v324 / versionCode 71
