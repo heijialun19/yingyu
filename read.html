@@ -183,18 +183,58 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
 }
 </style>
 <style>
-/* 2026-12-01.71 读书馆：内容整体垂直居中，底部不再留一块空白 */
-@media (max-width:560px){
-  main{display:flex;flex-direction:column;min-height:calc(100vh - 84px);min-height:calc(100dvh - 84px)}
-  main>*:first-child{margin-top:auto}
-  main>*:last-child{margin-bottom:auto}
-}
-</style>
-<style>
 /* 2026-11-30 通用防溢出：卡片内容一律不许越过卡片边框 */
 @media (max-width:560px){
   main,[class*="grid"],[class*="row"]{max-width:100%;overflow-x:hidden}
   .card,section,[class*="card"]{min-width:0;max-width:100%;box-sizing:border-box}
+}
+</style>
+<style>
+/* 2026-12-02 横屏读书模式 v3
+   左栏插画（42%）+ 右栏句子/中文/按钮；隐藏顶部大标题；不设 #reader 为 flex。 */
+@media (orientation:landscape) and (max-height:560px){
+  body{overflow:hidden!important}
+  main.wrap{padding:2px 10px 2px!important;max-width:none!important}
+  header.hero,footer,.bk-zhhint,.page-title{display:none!important}
+  .bk-back{margin:0 0 1px!important;line-height:1!important}
+  .bk-back .btn{padding:2px 8px!important;font-size:.66rem!important;min-height:0!important}
+  .ph-stage-head{margin:0 0 2px!important;padding:0!important;display:flex!important;
+    gap:8px!important;align-items:baseline!important;flex-wrap:nowrap!important;overflow:hidden!important}
+  .ph-stage-head h2{font-size:.86rem!important;margin:0!important;white-space:nowrap!important;
+    overflow:hidden!important;text-overflow:ellipsis!important}
+  .ph-stage-head .ph-goal{display:none!important}
+  .ph-stage-head .ph-num{font-size:.64rem!important;white-space:nowrap!important}
+  .bk-nav,.bk-pager,#bkWordCard{display:none!important}
+  .bk-stage{margin:0!important;padding:0!important}
+  .bk-page{display:grid!important;
+    grid-template-columns:minmax(0,42%) minmax(0,1fr)!important;
+    grid-template-rows:1fr auto auto!important;
+    grid-template-areas:"art sent" "art zh" "art tools"!important;
+    gap:4px 16px!important;padding:0!important;margin:0!important;
+    height:calc(100vh - 64px)!important;max-height:calc(100vh - 64px)!important;
+    align-content:start!important;align-items:start!important}
+  .bk-art{grid-area:art!important;height:100%!important;min-height:0!important;
+    max-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;
+    display:flex!important;align-items:center!important;justify-content:center!important}
+  .bk-art img,.bk-art svg,.bk-art canvas{max-height:100%!important;max-width:100%!important;
+    width:auto!important;height:auto!important;object-fit:contain!important}
+  .bk-sent{grid-area:sent!important;align-self:center!important;
+    font-size:1.05rem!important;line-height:1.5!important;margin:0!important;
+    text-align:left!important;max-height:none!important;overflow:visible!important}
+  .bk-zh{grid-area:zh!important;align-self:end!important;
+    font-size:.8rem!important;margin:2px 0 0!important;text-align:left!important}
+  .bk-tools{grid-area:tools!important;align-self:start!important;
+    margin:8px 0 0!important;display:flex!important;gap:8px!important;flex-wrap:wrap!important;
+    justify-content:flex-start!important}
+  .bk-tools .btn{padding:4px 12px!important;font-size:.74rem!important;min-height:0!important}
+  .bk-prepage{display:block!important;height:auto!important;max-height:none!important}
+  .bk-pregrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+  .bk-pretitle{font-size:.8rem!important;margin:0 0 4px!important}
+  .bk-prew{padding:6px!important}
+  .bk-prew b{font-size:.8rem!important}
+  .bk-prew small{font-size:.64rem!important}
+  .bk-map{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important}
+  .bk-stations{overflow-x:auto!important;flex-wrap:nowrap!important}
 }
 </style>
 </head>
@@ -252,7 +292,7 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
 <script src="js/data.js?v=48"></script>
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=253"></script>
+<script src="js/app.js?v=252"></script>
 <script src="js/books-data.js?v=29"></script>
 <script defer src="js/audio-list.js?v=19"></script>
 <script src="js/sentence.js?v=52"></script>
@@ -817,6 +857,27 @@ renderShelf();
 (function () {
   const m = (location.hash || '').match(/^#(b\d+)$/);
   if (m && BOOKS.some(b => b.id === m[1])) openBook(m[1]);
+})();
+</script>
+<script>
+/* 横屏读：进全屏并尝试锁横屏 */
+(function(){
+  function add(){
+    var host=document.querySelector('.bk-tools');
+    if(!host||document.getElementById('bkFull'))return;
+    var b=document.createElement('button');
+    b.className='btn ghost';b.id='bkFull';b.type='button';b.textContent='🔄 横屏读';
+    b.onclick=function(){
+      var el=document.documentElement;
+      var lock=function(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});}catch(e){}};
+      var req=el.requestFullscreen||el.webkitRequestFullscreen||el.msRequestFullscreen;
+      if(req){try{var p=req.call(el);if(p&&p.then)p.then(lock).catch(lock);else lock();}catch(e){lock();}}
+      else lock();
+    };
+    host.appendChild(b);
+  }
+  function boot(){add();var r=document.getElementById('bkStage');if(r&&window.MutationObserver)new MutationObserver(add).observe(r,{childList:true,subtree:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
 </body>
