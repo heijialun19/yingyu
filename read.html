@@ -183,6 +183,14 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
 }
 </style>
 <style>
+/* 2026-12-01.71 读书馆：内容整体垂直居中，底部不再留一块空白 */
+@media (max-width:560px){
+  main{display:flex;flex-direction:column;min-height:calc(100vh - 84px);min-height:calc(100dvh - 84px)}
+  main>*:first-child{margin-top:auto}
+  main>*:last-child{margin-bottom:auto}
+}
+</style>
+<style>
 /* 2026-11-30 通用防溢出：卡片内容一律不许越过卡片边框 */
 @media (max-width:560px){
   main,[class*="grid"],[class*="row"]{max-width:100%;overflow-x:hidden}
@@ -269,8 +277,12 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
   .bk-card .bk-badge,.bk-card [class*="tag"]{font-size:.5rem!important;padding:0 3px!important}
   .bk-pager{margin-top:2px!important;font-size:.7rem!important}
   /* 答题页横屏：题干 + 选项 3 列横排，一屏答完 */
-  #quiz{margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;
-    align-items:stretch!important;justify-content:center!important;min-height:calc(100vh - 56px)!important}
+  /* ★ 不能无条件 display:flex —— 会把「答题区默认隐藏」的内联 display:none 一起覆盖掉，
+     导致阅读时答题卡在下面撑高整页（实测 docH 717）。所以显式保留隐藏态。 */
+  #quiz{margin:0!important;padding:0!important;min-height:calc(100vh - 56px)!important}
+  #quiz[style*="display:none"],#quiz[style*="display: none"]{display:none!important}
+  #quiz:not([style*="display:none"]):not([style*="display: none"]){display:flex!important;
+    flex-direction:column!important;align-items:stretch!important;justify-content:center!important}
   #quiz .card,#qBox{margin:0!important;padding:8px 10px!important;max-width:none!important}
   #qBox h3{font-size:.82rem!important;margin:0 0 4px!important}
   .bk-q{font-size:.86rem!important;margin:2px 0 6px!important;line-height:1.35!important}
@@ -340,7 +352,7 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
 <script src="js/data.js?v=48"></script>
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=252"></script>
+<script src="js/app.js?v=253"></script>
 <script src="js/books-data.js?v=29"></script>
 <script defer src="js/audio-list.js?v=19"></script>
 <script src="js/sentence.js?v=52"></script>
