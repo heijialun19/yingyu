@@ -224,7 +224,8 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
   /* ---- 正文两栏 ---- */
   #bkWordCard{display:none!important}
   /* 弹性高度：reader 撑满视口，正文自动填充剩余空间（硬算 calc 曾多出 47px） */
-  #reader{height:100vh!important;display:flex!important;flex-direction:column!important;
+  #reader{box-sizing:border-box!important;height:100vh!important;max-height:100vh!important;
+    display:flex!important;flex-direction:column!important;
     padding:0 0 52px!important;margin:0!important;overflow:hidden!important}
   .ph-stage-head{flex:0 0 auto!important}
   .bk-stage{flex:1 1 auto!important;min-height:0!important;margin:0!important;padding:0!important;
@@ -234,7 +235,7 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
     grid-template-rows:1fr auto auto 1fr!important;
     grid-template-areas:"art ." "art sent" "art zh" "art ."!important;
     gap:2px 16px!important;padding:0!important;margin:0!important;
-    height:100%!important;max-height:100%!important;flex:1 1 auto!important;
+    height:100%!important;max-height:100%!important;min-height:0!important;flex:1 1 auto!important;overflow:hidden!important;
     align-content:stretch!important}
   .bk-art{grid-area:art!important;height:100%!important;min-height:0!important;
     max-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;
