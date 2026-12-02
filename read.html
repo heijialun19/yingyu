@@ -206,6 +206,8 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
    ============================================================ */
 @media (orientation:landscape) and (max-height:560px){
   body{overflow:hidden!important}
+  /* ★ 读书状态隐藏顶部导航（底部已有回书架），把 44px 还给正文；书架状态保留导航 */
+  body.is-reading header.nav{display:none!important}
   main.wrap{padding:0 10px!important;max-width:none!important}
   header.hero,footer,.bk-zhhint,.page-title{display:none!important}
 
@@ -237,7 +239,7 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
     gap:2px 16px!important;padding:0!important;margin:0!important;
     height:100%!important;max-height:100%!important;min-height:0!important;flex:1 1 auto!important;overflow:hidden!important;
     align-content:stretch!important}
-  .bk-art{grid-area:art!important;height:100%!important;min-height:0!important;
+  .bk-art{grid-area:art!important;background:transparent!important;height:100%!important;min-height:0!important;
     max-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;
     display:flex!important;align-items:center!important;justify-content:center!important}
   .bk-art img,.bk-art svg,.bk-art canvas{max-height:100%!important;max-width:100%!important;
@@ -958,6 +960,22 @@ renderShelf();
     host.appendChild(b);
   }
   function boot(){add();var r=document.getElementById('bkStage');if(r&&window.MutationObserver)new MutationObserver(add).observe(r,{childList:true,subtree:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+<script>
+/* 横屏读书态标记：给 body 加/去 is-reading（兼容老 WebView，不用 :has） */
+(function(){
+  function sync(){
+    var r=document.getElementById('reader');
+    var on=!!(r&&getComputedStyle(r).display!=='none');
+    document.body.classList.toggle('is-reading',on);
+  }
+  function boot(){
+    sync();
+    var r=document.getElementById('reader');
+    if(r&&window.MutationObserver) new MutationObserver(sync).observe(r,{attributes:true,attributeFilter:['style']});
+  }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
