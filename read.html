@@ -239,11 +239,13 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
     gap:2px 16px!important;padding:0!important;margin:0!important;
     height:100%!important;max-height:100%!important;min-height:0!important;flex:1 1 auto!important;overflow:hidden!important;
     align-content:stretch!important}
-  .bk-art{grid-area:art!important;background:transparent!important;height:100%!important;min-height:0!important;
-    max-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;
+  .bk-art{grid-area:art!important;background:transparent!important;height:calc(100vh - 72px)!important;min-height:0!important;
+    max-height:calc(100vh - 72px)!important;margin:0!important;padding:0!important;overflow:hidden!important;
     display:flex!important;align-items:center!important;justify-content:center!important}
-  .bk-art img,.bk-art svg,.bk-art canvas{max-height:100%!important;max-width:100%!important;
-    width:auto!important;height:auto!important;object-fit:contain!important}
+  /* ★ 不能用 max-height:100%：在 grid 单元里百分比链断裂会让 img 变 0x0。
+     直接用视口高度（减去书名行与控制栏）作为上限。 */
+  .bk-art img,.bk-art svg,.bk-art canvas{max-height:calc(100vh - 72px)!important;
+    max-width:100%!important;width:auto!important;height:auto!important;object-fit:contain!important}
   .bk-sent{grid-area:sent!important;align-self:end!important;
     font-size:1.15rem!important;line-height:1.55!important;margin:0!important;
     text-align:left!important;max-height:none!important;overflow:visible!important}
