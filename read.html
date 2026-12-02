@@ -198,57 +198,75 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
 }
 </style>
 <style>
-/* 2026-12-02 横屏读书模式 v3
-   左栏插画（42%）+ 右栏句子/中文/按钮；隐藏顶部大标题；不设 #reader 为 flex。 */
+/* ============================================================
+   2026-12-02 横屏读书界面（整体设计）
+   底部一条统一控制栏：回书架(左) · 听整句/看中文/横屏读(中) · 上一页/下一页(右)
+   正文：左插画 + 右栏句子与中文整组垂直居中
+   ★ 教训：翻页控件绝不能 display:none（曾导致横屏没有「下一页」）
+   ============================================================ */
 @media (orientation:landscape) and (max-height:560px){
   body{overflow:hidden!important}
-  main.wrap{padding:2px 10px 2px!important;max-width:none!important}
+  main.wrap{padding:0 10px!important;max-width:none!important}
   header.hero,footer,.bk-zhhint,.page-title{display:none!important}
-  .bk-back{margin:0 0 1px!important;line-height:1!important}
-  .bk-back .btn{padding:2px 8px!important;font-size:.66rem!important;min-height:0!important}
-  .ph-stage-head{margin:0 0 2px!important;padding:0!important;display:flex!important;
+
+  /* ---- 顶部：只留书名行 ---- */
+  .bk-back{position:fixed!important;left:10px!important;bottom:9px!important;z-index:61!important;
+    margin:0!important;line-height:1!important}
+  .bk-back .btn{padding:7px 14px!important;font-size:.8rem!important;min-height:0!important;
+    border-radius:999px!important;box-shadow:0 3px 10px rgba(0,0,0,.16)!important}
+  .ph-stage-head{margin:2px 0 2px!important;padding:0!important;display:flex!important;
     gap:8px!important;align-items:baseline!important;flex-wrap:nowrap!important;overflow:hidden!important}
-  .ph-stage-head h2{font-size:.86rem!important;margin:0!important;white-space:nowrap!important;
+  .ph-stage-head h2{font-size:.88rem!important;margin:0!important;white-space:nowrap!important;
     overflow:hidden!important;text-overflow:ellipsis!important}
   .ph-stage-head .ph-goal{display:none!important}
-  .ph-stage-head .ph-num{font-size:.64rem!important;white-space:nowrap!important}
-  .bk-nav,.bk-pager,#bkWordCard{display:none!important}
+  .ph-stage-head .ph-num{font-size:.66rem!important;white-space:nowrap!important}
+
+  /* ---- 正文两栏 ---- */
+  #bkWordCard{display:none!important}
   .bk-stage{margin:0!important;padding:0!important}
   .bk-page{display:grid!important;
     grid-template-columns:minmax(0,42%) minmax(0,1fr)!important;
-    grid-template-rows:1fr auto auto!important;
-    grid-template-areas:"art sent" "art zh" "art tools"!important;
-    gap:4px 16px!important;padding:0!important;margin:0!important;
-    height:calc(100vh - 102px)!important;max-height:calc(100vh - 102px)!important;
-    align-content:start!important;align-items:start!important}
+    grid-template-rows:1fr auto auto 1fr!important;
+    grid-template-areas:"art ." "art sent" "art zh" "art ."!important;
+    gap:2px 16px!important;padding:0!important;margin:0!important;
+    height:calc(100vh - 58px)!important;max-height:calc(100vh - 58px)!important;
+    align-content:stretch!important}
   .bk-art{grid-area:art!important;height:100%!important;min-height:0!important;
     max-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;
     display:flex!important;align-items:center!important;justify-content:center!important}
   .bk-art img,.bk-art svg,.bk-art canvas{max-height:100%!important;max-width:100%!important;
     width:auto!important;height:auto!important;object-fit:contain!important}
-  .bk-sent{grid-area:sent!important;align-self:center!important;
-    font-size:1.05rem!important;line-height:1.5!important;margin:0!important;
+  .bk-sent{grid-area:sent!important;align-self:end!important;
+    font-size:1.15rem!important;line-height:1.55!important;margin:0!important;
     text-align:left!important;max-height:none!important;overflow:visible!important}
-  .bk-zh{grid-area:zh!important;align-self:end!important;
-    font-size:.8rem!important;margin:2px 0 0!important;text-align:left!important}
-  .bk-tools{grid-area:tools!important;align-self:start!important;
-    margin:8px 0 0!important;display:flex!important;gap:8px!important;flex-wrap:wrap!important;
-    justify-content:flex-start!important}
-  .bk-tools .btn{padding:4px 12px!important;font-size:.74rem!important;min-height:0!important}
+  .bk-zh{grid-area:zh!important;align-self:start!important;
+    font-size:.86rem!important;margin:4px 0 0!important;text-align:left!important}
+
+  /* ---- 底部统一控制栏 ---- */
+  .bk-tools{position:fixed!important;left:50%!important;bottom:8px!important;
+    transform:translateX(-50%)!important;z-index:60!important;margin:0!important;padding:0!important;
+    display:flex!important;gap:8px!important;flex-wrap:nowrap!important;
+    justify-content:center!important;background:transparent!important;border:0!important}
+  .bk-tools .btn{padding:7px 14px!important;font-size:.8rem!important;min-height:0!important;
+    border-radius:999px!important;box-shadow:0 3px 10px rgba(0,0,0,.16)!important;white-space:nowrap!important}
+  .bk-nav{display:flex!important;position:fixed!important;right:10px!important;bottom:8px!important;
+    left:auto!important;z-index:61!important;gap:8px!important;margin:0!important;padding:0!important;
+    background:transparent!important;border:0!important;flex-wrap:nowrap!important}
+  .bk-nav .btn{padding:7px 15px!important;font-size:.8rem!important;min-height:0!important;
+    border-radius:999px!important;box-shadow:0 3px 10px rgba(0,0,0,.16)!important;white-space:nowrap!important}
+  .bk-pager{display:block!important;position:fixed!important;left:50%!important;bottom:52px!important;
+    transform:translateX(-50%)!important;margin:0!important;font-size:.72rem!important;
+    opacity:.75!important;z-index:59!important;pointer-events:none!important}
+
+  /* ---- 预页（先看词卡）：4 列 ---- */
   .bk-prepage{display:block!important;height:auto!important;max-height:none!important}
   .bk-pregrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
   .bk-pretitle{font-size:.8rem!important;margin:0 0 4px!important}
-  .bk-prew{padding:6px!important}
-  .bk-prew b{font-size:.8rem!important}
-  .bk-prew small{font-size:.64rem!important}
-  .bk-map{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important}
-  .bk-stations{overflow-x:auto!important;flex-wrap:nowrap!important}
-}
-</style>
-<style>
-/* 2026-12-02 横屏书架紧凑：实测导航栏占 172px（logo+9项+档案条三行），
-   压成一行 44px；书卡改 8 列，一屏看得到 12 本。 */
-@media (orientation:landscape) and (max-height:560px){
+  .bk-prew{padding:7px!important}
+  .bk-prew b{font-size:.86rem!important}
+  .bk-prew small{font-size:.68rem!important}
+
+  /* ---- 书架：6 列大卡，导航压成一行 ---- */
   header.nav{height:44px!important;min-height:0!important;max-height:44px!important;
     padding:2px 10px!important;display:flex!important;align-items:center!important;
     gap:6px!important;overflow:hidden!important}
@@ -257,28 +275,29 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
   header.nav .brand-txt{display:none!important}
   header.nav .nav-links{gap:1px!important;flex:1 1 auto!important;justify-content:center!important;
     overflow:hidden!important;flex-wrap:nowrap!important}
-  header.nav .nav-link{padding:3px 5px!important;font-size:.58rem!important;min-height:0!important;
-    line-height:1!important;border-radius:8px!important;gap:0!important}
-  header.nav .nav-emoji{font-size:1rem!important}
-  header.nav .nav-txt{display:none!important}
+  header.nav .nav-link{padding:4px 6px!important;min-height:0!important;line-height:1!important;
+    border-radius:8px!important;display:inline-flex!important;align-items:center!important;gap:2px!important;
+    white-space:nowrap!important}
+  header.nav .nav-emoji{font-size:.9rem!important;line-height:1!important}
+  header.nav .nav-txt{display:inline!important;font-size:.54rem!important;font-weight:700!important;
+    line-height:1!important;max-width:2.6em!important;overflow:hidden!important;
+    text-overflow:ellipsis!important;white-space:nowrap!important}
   header.nav .nav-stats{flex:0 0 auto!important;gap:4px!important;padding:0!important;font-size:.6rem!important}
-  header.nav .nav-stats .pill,header.nav .nav-stats>*{padding:2px 6px!important;min-height:0!important;font-size:.6rem!important}
-  /* 书架区 */
+  header.nav .nav-stats>*{padding:2px 6px!important;min-height:0!important;font-size:.6rem!important}
   #shelf{margin-top:2px!important}
-  .bk-stations{gap:3px!important;margin:0 0 2px!important;padding:0!important;height:26px!important}
+  .bk-stations{gap:3px!important;margin:0 0 2px!important;padding:0!important;height:26px!important;
+    overflow-x:auto!important;flex-wrap:nowrap!important}
   .bk-stations>*{padding:1px 0!important;font-size:.62rem!important;min-height:22px!important;line-height:1!important}
-  #shelf .bk-level-label,.bk-station-title,#bkShelfTitle{font-size:.72rem!important;margin:0 2px 2px!important;line-height:1.2!important}
+  #shelf .bk-level-label,.bk-station-title{font-size:.72rem!important;margin:0 2px 2px!important;line-height:1.2!important}
   .bk-map{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:7px!important;margin-top:2px!important}
   .bk-card{min-height:0!important;padding:3px 3px 4px!important;border-radius:10px!important}
   .bk-card img{height:88px!important;width:100%!important;object-fit:cover!important;border-radius:8px!important}
-  .bk-card b{font-size:.72rem!important;line-height:1.2!important;margin-top:3px!important;
-    display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+  .bk-card b{font-size:.74rem!important;line-height:1.2!important;margin-top:3px!important;
+    display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
   .bk-card small,.bk-card .bk-sub{font-size:.56rem!important;line-height:1.1!important}
-  .bk-card .bk-badge,.bk-card [class*="tag"]{font-size:.5rem!important;padding:0 3px!important}
-  .bk-pager{margin-top:2px!important;font-size:.7rem!important}
-  /* 答题页横屏：题干 + 选项 3 列横排，一屏答完 */
-  /* ★ 不能无条件 display:flex —— 会把「答题区默认隐藏」的内联 display:none 一起覆盖掉，
-     导致阅读时答题卡在下面撑高整页（实测 docH 717）。所以显式保留隐藏态。 */
+  footer,main>div[style*="text-align:center"]{display:none!important}
+
+  /* ---- 答题：3 列横排 + 隐藏态保护（曾因 display:flex!important 覆盖 display:none，撑高 305px） ---- */
   #quiz{margin:0!important;padding:0!important;min-height:calc(100vh - 56px)!important}
   #quiz[style*="display:none"],#quiz[style*="display: none"]{display:none!important}
   #quiz:not([style*="display:none"]):not([style*="display: none"]){display:flex!important;
@@ -289,12 +308,7 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
   .bk-opts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
   .bk-opt{padding:9px 8px!important;font-size:.78rem!important;line-height:1.3!important;min-height:0!important}
   #qFeed{min-height:18px!important;margin:4px 2px 0!important;font-size:.76rem!important}
-  .bk-kind{font-size:.66rem!important}
-  #quizEnd,#qBox .bk-summary{font-size:.78rem!important}
-  #qBox>div[style*="text-align:center"]{padding:4px 2px!important}
   #qBox>div[style*="font-size:64px"]{font-size:36px!important}
-
-  footer,.disclaimer,main>div[style*="text-align:center"]{display:none!important}
 }
 </style>
 </head>
