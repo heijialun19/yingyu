@@ -211,7 +211,7 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
     grid-template-rows:1fr auto auto!important;
     grid-template-areas:"art sent" "art zh" "art tools"!important;
     gap:4px 16px!important;padding:0!important;margin:0!important;
-    height:calc(100vh - 64px)!important;max-height:calc(100vh - 64px)!important;
+    height:calc(100vh - 102px)!important;max-height:calc(100vh - 102px)!important;
     align-content:start!important;align-items:start!important}
   .bk-art{grid-area:art!important;height:100%!important;min-height:0!important;
     max-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;
@@ -235,6 +235,54 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
   .bk-prew small{font-size:.64rem!important}
   .bk-map{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important}
   .bk-stations{overflow-x:auto!important;flex-wrap:nowrap!important}
+}
+</style>
+<style>
+/* 2026-12-02 横屏书架紧凑：实测导航栏占 172px（logo+9项+档案条三行），
+   压成一行 44px；书卡改 8 列，一屏看得到 12 本。 */
+@media (orientation:landscape) and (max-height:560px){
+  header.nav{height:44px!important;min-height:0!important;max-height:44px!important;
+    padding:2px 10px!important;display:flex!important;align-items:center!important;
+    gap:6px!important;overflow:hidden!important}
+  header.nav .brand{padding:0!important;gap:4px!important;flex:0 0 auto!important}
+  header.nav .brand-bird{width:22px!important;height:22px!important}
+  header.nav .brand-txt{display:none!important}
+  header.nav .nav-links{gap:1px!important;flex:1 1 auto!important;justify-content:center!important;
+    overflow:hidden!important;flex-wrap:nowrap!important}
+  header.nav .nav-link{padding:3px 5px!important;font-size:.58rem!important;min-height:0!important;
+    line-height:1!important;border-radius:8px!important;gap:0!important}
+  header.nav .nav-emoji{font-size:1rem!important}
+  header.nav .nav-txt{display:none!important}
+  header.nav .nav-stats{flex:0 0 auto!important;gap:4px!important;padding:0!important;font-size:.6rem!important}
+  header.nav .nav-stats .pill,header.nav .nav-stats>*{padding:2px 6px!important;min-height:0!important;font-size:.6rem!important}
+  /* 书架区 */
+  #shelf{margin-top:2px!important}
+  .bk-stations{gap:3px!important;margin:0 0 2px!important;padding:0!important;height:26px!important}
+  .bk-stations>*{padding:1px 0!important;font-size:.62rem!important;min-height:22px!important;line-height:1!important}
+  #shelf .bk-level-label,.bk-station-title,#bkShelfTitle{font-size:.72rem!important;margin:0 2px 2px!important;line-height:1.2!important}
+  .bk-map{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:7px!important;margin-top:2px!important}
+  .bk-card{min-height:0!important;padding:3px 3px 4px!important;border-radius:10px!important}
+  .bk-card img{height:88px!important;width:100%!important;object-fit:cover!important;border-radius:8px!important}
+  .bk-card b{font-size:.72rem!important;line-height:1.2!important;margin-top:3px!important;
+    display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+  .bk-card small,.bk-card .bk-sub{font-size:.56rem!important;line-height:1.1!important}
+  .bk-card .bk-badge,.bk-card [class*="tag"]{font-size:.5rem!important;padding:0 3px!important}
+  .bk-pager{margin-top:2px!important;font-size:.7rem!important}
+  /* 答题页横屏：题干 + 选项 3 列横排，一屏答完 */
+  #quiz{margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;
+    align-items:stretch!important;justify-content:center!important;min-height:calc(100vh - 56px)!important}
+  #quiz .card,#qBox{margin:0!important;padding:8px 10px!important;max-width:none!important}
+  #qBox h3{font-size:.82rem!important;margin:0 0 4px!important}
+  .bk-q{font-size:.86rem!important;margin:2px 0 6px!important;line-height:1.35!important}
+  .bk-opts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+  .bk-opt{padding:9px 8px!important;font-size:.78rem!important;line-height:1.3!important;min-height:0!important}
+  #qFeed{min-height:18px!important;margin:4px 2px 0!important;font-size:.76rem!important}
+  .bk-kind{font-size:.66rem!important}
+  #quizEnd,#qBox .bk-summary{font-size:.78rem!important}
+  #qBox>div[style*="text-align:center"]{padding:4px 2px!important}
+  #qBox>div[style*="font-size:64px"]{font-size:36px!important}
+
+  footer,.disclaimer,main>div[style*="text-align:center"]{display:none!important}
 }
 </style>
 </head>
