@@ -34,6 +34,19 @@
 .home-card.c6{background:#FFECF0}
 @media (min-width:560px){.home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
+<style>
+/* 2026-12-02 首页修正：卡片按视口算宽，避免右侧被裁；增高填满屏幕 */
+@media (max-width:560px){
+  body>main.home-wrap{max-width:100%!important;width:100%!important;
+    box-sizing:border-box!important;overflow-x:hidden!important}
+  .home-grid{width:100%!important;max-width:100%!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .home-card{min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+    min-height:calc((100vh - 250px)/3)!important;padding:10px 6px!important;overflow:hidden!important}
+  .home-card small{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;max-width:100%!important}
+  .home-tip{max-width:100%!important;box-sizing:border-box!important;overflow:hidden!important;line-height:1.45!important}
+}
+</style>
 </head>
 <body data-emoji="full">
 <div id="decor" aria-hidden="true"></div>
