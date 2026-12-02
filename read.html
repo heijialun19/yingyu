@@ -223,13 +223,18 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
 
   /* ---- 正文两栏 ---- */
   #bkWordCard{display:none!important}
-  .bk-stage{margin:0!important;padding:0!important}
+  /* 弹性高度：reader 撑满视口，正文自动填充剩余空间（硬算 calc 曾多出 47px） */
+  #reader{height:100vh!important;display:flex!important;flex-direction:column!important;
+    padding:0 0 52px!important;margin:0!important;overflow:hidden!important}
+  .ph-stage-head{flex:0 0 auto!important}
+  .bk-stage{flex:1 1 auto!important;min-height:0!important;margin:0!important;padding:0!important;
+    display:flex!important;flex-direction:column!important}
   .bk-page{display:grid!important;
     grid-template-columns:minmax(0,42%) minmax(0,1fr)!important;
     grid-template-rows:1fr auto auto 1fr!important;
     grid-template-areas:"art ." "art sent" "art zh" "art ."!important;
     gap:2px 16px!important;padding:0!important;margin:0!important;
-    height:calc(100vh - 58px)!important;max-height:calc(100vh - 58px)!important;
+    height:100%!important;max-height:100%!important;flex:1 1 auto!important;
     align-content:stretch!important}
   .bk-art{grid-area:art!important;height:100%!important;min-height:0!important;
     max-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;
@@ -247,6 +252,7 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
     transform:translateX(-50%)!important;z-index:60!important;margin:0!important;padding:0!important;
     display:flex!important;gap:8px!important;flex-wrap:nowrap!important;
     justify-content:center!important;background:transparent!important;border:0!important}
+  #bkFull{display:none!important}
   .bk-tools .btn{padding:7px 14px!important;font-size:.8rem!important;min-height:0!important;
     border-radius:999px!important;box-shadow:0 3px 10px rgba(0,0,0,.16)!important;white-space:nowrap!important}
   .bk-nav{display:flex!important;position:fixed!important;right:10px!important;bottom:8px!important;
