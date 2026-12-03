@@ -252,6 +252,55 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 .mem-pic,.badge-cell .be,.level-card .le{display:block!important;width:100%!important;height:100%!important}
 
 </style>
+<style>
+/* ============================================================
+   四轮修正（2026-12-03 用户三张截图反馈）
+   ① 学习页方框太大还要下拉 → 取消「拉高填满」，压成紧凑卡
+   ② 读书馆 12 本不是一屏 → 插画降高、卡片收紧
+   ③ 徽章墙图标撑出格子与文字交叉 → ★ 这是我上轮 height:100% 造成的，改回固定图标
+   ============================================================ */
+
+/* ① 学习页：卡片不再拉高，紧凑一屏 */
+#app{flex:0 0 auto!important}
+.ln-grid{flex:0 0 auto!important;grid-auto-rows:auto!important}
+.ln-card{min-height:0!important;height:auto!important;padding:9px 7px 7px!important;
+  justify-content:flex-start!important;gap:0!important}
+.ln-card .ce{width:28px!important;height:28px!important;font-size:16px!important;
+  margin-bottom:2px!important;border-radius:9px!important}
+.ln-card .cn{font-size:.9rem!important;line-height:1.15!important}
+.ln-card .cd{font-size:.66rem!important;line-height:1.28!important;margin-top:1px!important;
+  display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.ln-card .cp{padding-top:3px!important;font-size:.62rem!important}
+.ln-card .cb{height:4px!important}
+.ln-card .ctip{font-size:.6rem!important}
+.ln-card .cgo{font-size:.78rem!important}
+.ln-card .cd-due{top:5px!important;right:5px!important;font-size:.54rem!important;padding:1px 4px!important}
+.ln-group{margin:7px 2px 3px!important;font-size:.7rem!important;letter-spacing:.5px!important}
+
+/* ② 读书馆：12 本一屏 */
+.bk-card{padding:4px 4px 5px!important}
+.bk-card img{height:70px!important;border-radius:9px!important}
+.bk-card b{font-size:.76rem!important;line-height:1.18!important;margin-top:2px!important}
+.bk-card small,.bk-card .bk-sub{font-size:.58rem!important;line-height:1.1!important}
+.bk-map{gap:7px!important;margin-top:3px!important}
+.bk-stations{height:40px!important;margin:1px 0 3px!important}
+.bk-stations>*{min-height:34px!important;font-size:.78rem!important}
+
+/* ③ 徽章墙：图标固定尺寸，绝不撑出格子（上轮 height:100% 是错的） */
+.badge-cell{padding:8px 5px!important;border-radius:14px!important;border-width:2px!important;
+  overflow:hidden!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:flex-start!important;gap:2px!important}
+.badge-cell .be{display:block!important;width:auto!important;height:auto!important;
+  font-size:40px!important;line-height:1!important;margin:0 auto 3px!important;max-width:100%!important}
+.badge-cell .be .emj-img,.badge-cell .be svg{width:40px!important;height:40px!important;
+  display:block!important;margin:0 auto!important}
+.badge-cell b{font-size:.78rem!important;line-height:1.2!important;margin:0!important;
+  max-width:100%!important;overflow-wrap:anywhere!important}
+.badge-cell>span:last-child{font-size:.6rem!important;line-height:1.3!important;
+  margin:0!important;max-width:100%!important;overflow:hidden!important}
+.badge-grid{gap:7px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+
+</style>
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
