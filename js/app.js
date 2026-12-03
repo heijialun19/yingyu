@@ -68,7 +68,7 @@ function __showUpdateBar(v) {
     bar.setAttribute('tabindex', '0');
     /* 只占右下角一小块。原来 left/right 都钉住 = 横贯屏幕底部的全宽浮条，
        会把页面底部的「开始学习 / 下一题」按钮整排盖住，点一下就误触发刷新。 */
-    bar.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:99999;max-width:min(320px,calc(100vw - 24px));' +
+    bar.style.cssText = 'position:fixed;right:12px;bottom:84px;z-index:99999;max-width:min(300px,calc(100vw - 24px));'/* 2026-12-03：原来 bottom:12px 会压在底部导航 / 横屏读书控制栏上（实测重叠 320×56） */ +  +
       'background:#FF8A3D;color:#fff;border-radius:14px;padding:10px 14px;' +
       'font:600 14px/1.3 system-ui,-apple-system,"Microsoft YaHei",sans-serif;' +
       'box-shadow:0 8px 24px rgba(255,110,20,.35);display:flex;align-items:center;gap:8px;cursor:pointer';
@@ -195,12 +195,15 @@ const Profiles = {
   },
   switchTo(id) { if (this.meta.list.find(p => p.id === id)) { this.meta.activeId = id; this.saveMeta(); } },
   remove(id) {
-    if (this.meta.list.length <= 1) return false; // 至少保留一个档案
-    /* 确认框由调用方弹（askConfirm）：window.confirm 在手机 WebView 里常被屏蔽，
-       屏蔽时返回 undefined = 直接当成"取消"，用户看到的是「删不掉」。 */
+    /* 2026-12-03.83：允许删除最后一个档案。
+       删除后重建一个空白「小朋友」档案，避免 Profiles.active() 返回 undefined 让全站崩溃；
+       真实进度数据已被清除，parents 页会显示建档引导，用户可重新起名选年级。 */
     try { localStorage.removeItem(this.dataKey(id)); } catch (e) {}
     this.meta.list = this.meta.list.filter(p => p.id !== id);
-    if (this.meta.activeId === id) this.meta.activeId = this.meta.list[0].id;
+    if (!this.meta.list.length) {
+      this.meta.list.push({ id: 'p_default', name: '小朋友', avatar: '🐤', grade: '', created: Date.now() });
+    }
+    if (!this.meta.list.find(p => p.id === this.meta.activeId)) this.meta.activeId = this.meta.list[0].id;
     this.saveMeta(); return true;
   },
   updateActive(patch) { Object.assign(this.active(), patch); this.saveMeta(); },
@@ -3371,7 +3374,7 @@ function openProfileModal() {
         <small style="display:block;color:#3F4658">${x.grade ? GRADES.find(g => g.id === x.grade) ? GRADES.find(g => g.id === x.grade).name : '' : '未设年级'} · ${x.created ? new Date(x.created).toLocaleDateString() : ''}</small>
       </div>
       ${x.id === p.id ? '' : `<button class="btn mint" style="padding:6px 14px;font-size:.8rem" onclick="switchProfile('${x.id}')">🔄 切换</button>`}
-      ${Profiles.meta.list.length > 1 ? `<button class="btn coral" style="padding:6px 12px;font-size:.8rem" onclick="removeProfile('${x.id}')">🗑️</button>` : ''}
+      <button class="btn coral" style="padding:6px 12px;font-size:.8rem" onclick="removeProfile('${x.id}')">🗑️</button>
     </div>`).join('');
   document.body.insertAdjacentHTML('beforeend', `
     <div class="modal-mask" id="profileMask" onclick="if(event.target===this)closeProfileModal()">
@@ -3528,7 +3531,7 @@ function pickAvatar(btn) { applyAvatar(btn.dataset.a, 'new', btn); }   /* 兼容
 function switchProfile(id) { Profiles.switchTo(id); location.reload(); }
 function removeProfile(id) {
   const p = Profiles.meta.list.find(x => x.id === id);
-  askConfirm(`确定删除档案 <b>${esc(p ? p.name : '')}</b> 吗？<br><small style="color:#4A5162">它的全部学习进度将无法恢复。</small>`, function () {
+  askConfirm(`确定删除档案 <b>${esc(p ? p.name : '')}</b> 吗？<br><small style="color:#4A5162">它的全部学习进度将无法恢复；删除后会回到空白档案，可以重新起名、选年级。</small>`, function () {
     if (Profiles.remove(id)) location.reload();
   });
 }
