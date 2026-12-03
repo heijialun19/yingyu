@@ -765,6 +765,9 @@ function setShelfStation(lv) {
   if (el) window.scrollTo({ top: Math.max(0, el.offsetTop - 10), behavior: 'auto' });
 }
 function renderShelf() {
+  /* 2026-12-03 防御：极端时机（脚本重建 DOM / 直开 #bN）下容器可能还没建好，
+     直接 innerHTML 会抛 TypeError 中断整个启动流程。 */
+  if (!document.getElementById('bkStations') || !document.getElementById('bkShelf')) return;
   const prog = bkProg();
   const done = prog.done || {};
   const cur = shelfStation();
