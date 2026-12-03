@@ -68,7 +68,8 @@ function __showUpdateBar(v) {
     bar.setAttribute('tabindex', '0');
     /* 只占右下角一小块。原来 left/right 都钉住 = 横贯屏幕底部的全宽浮条，
        会把页面底部的「开始学习 / 下一题」按钮整排盖住，点一下就误触发刷新。 */
-    bar.style.cssText = 'position:fixed;right:12px;bottom:84px;z-index:99999;max-width:min(300px,calc(100vw - 24px));'/* 2026-12-03：原来 bottom:12px 会压在底部导航 / 横屏读书控制栏上（实测重叠 320×56） */ +  +
+    bar.style.cssText = /* 2026-12-03.88：bottom:84px 避开底部导航（竖屏 78px / 横屏读书控制栏 54px），原来 bottom:12px 实测重叠 320×56 */
+    'position:fixed;right:12px;bottom:84px;z-index:99999;max-width:min(300px,calc(100vw - 24px));' +
       'background:#FF8A3D;color:#fff;border-radius:14px;padding:10px 14px;' +
       'font:600 14px/1.3 system-ui,-apple-system,"Microsoft YaHei",sans-serif;' +
       'box-shadow:0 8px 24px rgba(255,110,20,.35);display:flex;align-items:center;gap:8px;cursor:pointer';
