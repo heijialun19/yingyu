@@ -555,15 +555,40 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 
 /* ① 横屏答题铺满视口（原来被 min-height 顶到 y=412 视口外） */
 @media (orientation:landscape) and (max-height:560px){
+  /* ★ 2026-12-03.86 横屏答题：整组上移到视口中央，题干+选项一屏 */
   #quiz{position:fixed!important;inset:0!important;z-index:70!important;
-    margin:0!important;padding:6px 12px 54px!important;min-height:0!important;
-    height:100vh!important;overflow-y:auto!important;background:#F4FAFF!important}
-  #quiz .bk-back{display:block!important;position:static!important;bottom:auto!important;
-    right:auto!important;margin:0 0 4px!important;padding:0!important}
-  #quiz .bk-back .btn{padding:2px 8px!important;font-size:.68rem!important;
+    margin:0!important;padding:6px 12px 10px!important;min-height:0!important;
+    height:100vh!important;overflow-y:auto!important;background:#F4FAFF!important;
+    display:flex!important;flex-direction:column!important;justify-content:center!important}
+  #quizBack{display:block!important;position:absolute!important;left:10px!important;top:4px!important;
+    margin:0!important;z-index:2!important}
+  #quiz .bk-back{display:inline-flex!important;position:static!important;bottom:auto!important;
+    right:auto!important;margin:0!important;padding:0!important}
+  #quiz .bk-back .btn{padding:2px 8px!important;font-size:.66rem!important;
     min-height:0!important;box-shadow:none!important}
-  /* 整本听书按钮：横屏下小一点 */
+  #qBox{max-width:100%!important;width:100%!important;margin:0 auto!important;padding:0!important}
+  #qBox h3{font-size:.9rem!important;margin:0 0 4px!important}
+  .bk-q{font-size:1.02rem!important;margin:2px 0 8px!important;line-height:1.35!important}
+  .bk-opts{gap:8px!important}
+  .bk-opt{padding:10px 8px!important;font-size:.86rem!important;min-height:52px!important}
+  #qFeed{min-height:20px!important;margin:6px 2px 0!important;font-size:.78rem!important}
+  /* 结算页：图标缩小、正文压行、按钮固定底部 */
+  #qBox>div[style*="text-align:center"]{padding:2px 4px!important}
+  #qBox .bk-summary{font-size:.76rem!important;line-height:1.4!important;margin:5px 0!important;
+    padding:6px 10px!important;max-height:72px!important;overflow-y:auto!important}
+  #qBox>div[style*="text-align:center"]>div[style*="font-size:64px"]{font-size:34px!important;line-height:1.1!important}
+  #qBox h3{font-size:1rem!important;margin:2px 0!important}
+  #qBox p{font-size:.74rem!important;line-height:1.4!important;margin:4px 2px!important}
+  #qBox>div[style*="text-align:center"]>div[style*="display:flex"]{
+    position:fixed!important;left:0!important;right:0!important;bottom:6px!important;
+    margin:0!important;padding:0 10px!important;justify-content:center!important;z-index:3!important}
+  #qBox>div[style*="text-align:center"]>div[style*="display:flex"] .btn{
+    padding:7px 14px!important;font-size:.8rem!important;min-height:0!important}
+  /* 整本听书按钮/浮层在横屏下紧凑 */
   #bkReadAll{padding:7px 12px!important;font-size:.76rem!important}
+  #bkRate{padding:7px 8px!important;font-size:.72rem!important;min-width:0!important}
+  #bkListenBar{bottom:52px!important;max-width:calc(100vw - 24px)!important;padding:4px 10px!important}
+  #bkListenBar .lb-txt{font-size:.78rem!important;max-width:60vw!important}
 }
 
 </style>
@@ -970,6 +995,7 @@ function paintPage() {
         <button class="btn coral" id="bkPlay">🔊 听整句</button>
         <button class="btn ghost" id="bkZh">👀 看中文</button>
         <button class="btn ghost" id="bkReadAll">🎧 整本听</button>
+        <button class="btn ghost" id="bkRate" title="点一下切换速度">1×</button>
       </div>
     </div>`;
   /* 插画加载：失败（缺图/断网/未下载）就回落到 SVG 分镜，绝不空着；
@@ -994,24 +1020,64 @@ function paintPage() {
   });
   document.getElementById('bkPlay').onclick = () => speakSentence(p.en, sentEl);
 
-  /* 2026-12-03.84 整本听书：从当前页开始逐句播放到末尾，可再次点击停止 */
-  document.getElementById('bkReadAll').onclick = () => {
-    if (window.__readAllTimer) {
-      clearTimeout(window.__readAllTimer); window.__readAllTimer = null;
-      try { speechSynthesis.cancel(); } catch (e) {}
-      document.getElementById('bkReadAll').textContent = '🎧 整本听'; return;
+  /* ===== 2026-12-03.86 整本听书：倍速 + 进度浮层 + 链式播放 =====
+     用 playDictAudio 的 onEnd 驱动下一句（而不是固定 3200ms 定时），
+     速度切换后立刻生效；浮层显示当前句，孩子可跟读。 */
+  const RATES = [0.5, 0.75, 1, 1.25, 1.5, 2];
+  if (typeof window.__readRate === 'undefined') window.__readRate = 1;
+  const rateBtn = document.getElementById('bkRate');
+  if (rateBtn) {
+    rateBtn.textContent = window.__readRate + '×';
+    rateBtn.onclick = () => {
+      const i = RATES.indexOf(window.__readRate);
+      window.__readRate = RATES[(i + 1) % RATES.length];
+      rateBtn.textContent = window.__readRate + '×';
+      try { toast('播放速度 ' + window.__readRate + '×'); } catch (e) {}
+    };
+  }
+  /* 浮层（全站只建一次） */
+  let bar = document.getElementById('bkListenBar');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'bkListenBar';
+    bar.style.cssText = 'display:none;position:fixed;left:50%;bottom:70px;transform:translateX(-50%);' +
+      'z-index:95;background:rgba(47,110,168,.94);color:#fff;border-radius:999px;' +
+      'padding:6px 14px;font:600 .84rem/1.4 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2);' +
+      'max-width:min(90vw,620px);display:flex;align-items:center;gap:10px;white-space:nowrap';
+    bar.innerHTML = '<b class="lb-prog" style="opacity:.8;font-size:.78rem"></b>' +
+      '<span class="lb-txt" style="overflow:hidden;text-overflow:ellipsis"></span>';
+    (document.body || document.documentElement).appendChild(bar);
+  }
+  const listenBtn = document.getElementById('bkReadAll');
+  if (listenBtn) listenBtn.onclick = () => {
+    if (window.__readAllOn) {
+      window.__readAllOn = false;
+      clearTimeout(window.__readAllTimer);
+      try { stopAllSpeech(); } catch (e) {}
+      bar.style.display = 'none';
+      listenBtn.textContent = '🎧 整本听';
+      return;
     }
-    document.getElementById('bkReadAll').textContent = '⏹ 停止';
-    const playFrom = i => {
+    window.__readAllOn = true;
+    listenBtn.textContent = '⏹ 停止';
+    bar.style.display = 'flex';
+    const step = i => {
+      if (!window.__readAllOn) return;
       if (i >= SEQ.length) {
-        window.__readAllTimer = null;
-        document.getElementById('bkReadAll').textContent = '🎧 整本听'; return;
+        window.__readAllOn = false; bar.style.display = 'none';
+        listenBtn.textContent = '🎧 整本听'; return;
       }
       const one = SEQ[i];
-      try { speakSentence(one.en); } catch (e) {}
-      window.__readAllTimer = setTimeout(() => playFrom(i + 1), 3200);
+      bar.querySelector('.lb-prog').textContent = (i + 1) + '/' + SEQ.length;
+      bar.querySelector('.lb-txt').textContent = one.en || '';
+      const next = () => { if (window.__readAllOn) window.__readAllTimer = setTimeout(() => step(i + 1), 260); };
+      try {
+        if (typeof playDictAudio === 'function') {
+          playDictAudio(one.en, window.__readRate, next, next, false, 15000);
+        } else { speakSentence(one.en); next(); }
+      } catch (e) { next(); }
     };
-    playFrom(0);
+    step(0);
   };
   const zhEl = stage.querySelector('.bk-zh');
   const zhBtn = document.getElementById('bkZh');
