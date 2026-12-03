@@ -543,6 +543,30 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 .badge-grid{gap:7px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
 
 </style>
+<style>
+
+/* 2026-12-03.84 ④ 词卡图标白名单：
+   普通行内 emoji 保持 1em（修行高爆炸）；但 .wsvg 大图位里的 emoji 必须填满 100%，
+   否则单词卡的图标会缩到 1em、跑到左上角。用更高特异性覆盖。 */
+span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1em!important;
+  vertical-align:-0.125em!important;line-height:1!important}
+.wsvg>span.emj-img.emj-img,.wsvg .emj-img{display:block!important;width:100%!important;
+  height:100%!important;vertical-align:middle!important;margin:0!important}
+
+/* ① 横屏答题铺满视口（原来被 min-height 顶到 y=412 视口外） */
+@media (orientation:landscape) and (max-height:560px){
+  #quiz{position:fixed!important;inset:0!important;z-index:70!important;
+    margin:0!important;padding:6px 12px 54px!important;min-height:0!important;
+    height:100vh!important;overflow-y:auto!important;background:#F4FAFF!important}
+  #quiz .bk-back{display:block!important;position:static!important;bottom:auto!important;
+    right:auto!important;margin:0 0 4px!important;padding:0!important}
+  #quiz .bk-back .btn{padding:2px 8px!important;font-size:.68rem!important;
+    min-height:0!important;box-shadow:none!important}
+  /* 整本听书按钮：横屏下小一点 */
+  #bkReadAll{padding:7px 12px!important;font-size:.76rem!important}
+}
+
+</style>
 </head>
 <!-- data-emoji="full"：读前词卡要和单词镇画同一套图，必须取全量表情库 -->
 <body data-emoji="full">
@@ -586,6 +610,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 
   <!-- 读后小测 -->
   <section id="quiz" style="display:none">
+    <div id="quizBack" style="margin-bottom:4px"></div>
     <div class="bk-back"><button class="btn ghost" id="qBack">← 继续读书</button></div>
     <div class="bk-quiz" id="qBox"></div>
   </section>
@@ -941,6 +966,7 @@ function paintPage() {
       <div class="bk-tools">
         <button class="btn coral" id="bkPlay">🔊 听整句</button>
         <button class="btn ghost" id="bkZh">👀 看中文</button>
+        <button class="btn ghost" id="bkReadAll">🎧 整本听</button>
       </div>
     </div>`;
   /* 插画加载：失败（缺图/断网/未下载）就回落到 SVG 分镜，绝不空着；
@@ -964,6 +990,26 @@ function paintPage() {
     speakWord(w.dataset.w); w.classList.add('said'); setTimeout(() => w.classList.remove('said'), 600);
   });
   document.getElementById('bkPlay').onclick = () => speakSentence(p.en, sentEl);
+
+  /* 2026-12-03.84 整本听书：从当前页开始逐句播放到末尾，可再次点击停止 */
+  document.getElementById('bkReadAll').onclick = () => {
+    if (window.__readAllTimer) {
+      clearTimeout(window.__readAllTimer); window.__readAllTimer = null;
+      try { speechSynthesis.cancel(); } catch (e) {}
+      document.getElementById('bkReadAll').textContent = '🎧 整本听'; return;
+    }
+    document.getElementById('bkReadAll').textContent = '⏹ 停止';
+    const playFrom = i => {
+      if (i >= SEQ.length) {
+        window.__readAllTimer = null;
+        document.getElementById('bkReadAll').textContent = '🎧 整本听'; return;
+      }
+      const one = SEQ[i];
+      try { speakSentence(one.en); } catch (e) {}
+      window.__readAllTimer = setTimeout(() => playFrom(i + 1), 3200);
+    };
+    playFrom(0);
+  };
   const zhEl = stage.querySelector('.bk-zh');
   const zhBtn = document.getElementById('bkZh');
   const hintEl = document.getElementById('bkZhHint');
@@ -1070,6 +1116,9 @@ function prewarm() {
 }
 
 /* ============ 读后小测 ============ */
+/* 2026-12-03.84 横屏答题退出：从全屏答题回到正文 */
+function closeQuiz(){ try{ document.getElementById('quiz').style.display='none';document.getElementById('reader').style.display=''; }catch(e){} }
+
 function startQuiz() {
   QUIZI = 0; QUIZ_OK = 0;
   document.getElementById('reader').style.display = 'none';
@@ -1081,6 +1130,8 @@ function startQuiz() {
 function paintQuiz() {
   const q = CUR.quiz[QUIZI];
   const KIND = { recall:'① 找得到', infer:'② 想得通', transfer:'③ 用得上' };
+  const qback = document.getElementById('quizBack');
+  if (qback) qback.innerHTML = '<button class="btn ghost" onclick="closeQuiz()">← 回正文</button>';
   document.getElementById('qBox').innerHTML = `
     <h3>📝 读后小测 · ${QUIZI + 1} / ${CUR.quiz.length}<span class="bk-kind">${KIND[q.kind] || '读一读'}</span></h3>
     <div class="bk-q">${esc(q.q)}</div>

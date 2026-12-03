@@ -359,6 +359,17 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 .badge-grid{gap:7px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
 
 </style>
+<style>
+
+/* 2026-12-03.84 ④ 词卡图标白名单：
+   普通行内 emoji 保持 1em（修行高爆炸）；但 .wsvg 大图位里的 emoji 必须填满 100%，
+   否则单词卡的图标会缩到 1em、跑到左上角。用更高特异性覆盖。 */
+span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1em!important;
+  vertical-align:-0.125em!important;line-height:1!important}
+.wsvg>span.emj-img.emj-img,.wsvg .emj-img{display:block!important;width:100%!important;
+  height:100%!important;vertical-align:middle!important;margin:0!important}
+
+</style>
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
@@ -639,6 +650,12 @@ function renderPoints(uid) {
     <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap">
       <button class="btn grape big" onclick="startLearn('${u.id}')">📖 学会了，去学单词</button>
       <button class="btn spell big" onclick="startSpell('${u.id}')">🚂 直接去拼词</button>
+      ${(() => {
+        const all = (u.lv && u.lv.units) || [];
+        const ix = all.findIndex(x => x.id === u.id);
+        const nx = ix >= 0 ? all[ix + 1] : null;
+        return nx ? `<button class="btn big" style="background:#E9F7FF;color:#2F6EA8" onclick="startPoints('${nx.id}')">➡️ 下一单元：${esc(nx.title)}</button>` : '';
+      })()}
     </div>
     `;
   /* 知识点卡一屏好几张，等于「下几页」：本单元例句先备好，再带上下一单元头两句。 */

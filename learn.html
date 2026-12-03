@@ -349,6 +349,17 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 .badge-grid{gap:7px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
 
 </style>
+<style>
+
+/* 2026-12-03.84 ④ 词卡图标白名单：
+   普通行内 emoji 保持 1em（修行高爆炸）；但 .wsvg 大图位里的 emoji 必须填满 100%，
+   否则单词卡的图标会缩到 1em、跑到左上角。用更高特异性覆盖。 */
+span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1em!important;
+  vertical-align:-0.125em!important;line-height:1!important}
+.wsvg>span.emj-img.emj-img,.wsvg .emj-img{display:block!important;width:100%!important;
+  height:100%!important;vertical-align:middle!important;margin:0!important}
+
+</style>
 </head>
 <noscript><div style="padding:24px;font-size:16px;line-height:1.8"><b>小鸟英语乐园 · 学习中心</b><br>这个页面需要开启 JavaScript 才能学习。<br>全站内容：999 个小学必背词（按 62 个主题）、26 个字母的自然拼读、120 本分级读物、7 个复习游戏，以及人教 PEP / Get Smart / 剑桥 Power Up 三套课本同步。<br>进度只保存在本机，不上传、不注册。</div></noscript>
 <body>

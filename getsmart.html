@@ -290,6 +290,17 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 .badge-grid{gap:7px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
 
 </style>
+<style>
+
+/* 2026-12-03.84 ④ 词卡图标白名单：
+   普通行内 emoji 保持 1em（修行高爆炸）；但 .wsvg 大图位里的 emoji 必须填满 100%，
+   否则单词卡的图标会缩到 1em、跑到左上角。用更高特异性覆盖。 */
+span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1em!important;
+  vertical-align:-0.125em!important;line-height:1!important}
+.wsvg>span.emj-img.emj-img,.wsvg .emj-img{display:block!important;width:100%!important;
+  height:100%!important;vertical-align:middle!important;margin:0!important}
+
+</style>
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
