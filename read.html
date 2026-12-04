@@ -211,24 +211,24 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
   main.wrap{padding:0 10px!important;max-width:none!important}
   header.hero,footer,.bk-zhhint,.page-title{display:none!important}
 
-  /* ---- 顶部：只留书名行 ---- */
-  .bk-back{position:fixed!important;left:10px!important;bottom:9px!important;z-index:61!important;
+  /* ---- 顶部：只留书名行；回书架并入底部栏，不再单独悬浮 ---- */
+  /* 回书架放顶部左侧小按钮，不占底部栏 */
+  .bk-back{position:absolute!important;left:8px!important;top:6px!important;z-index:61!important;
     margin:0!important;line-height:1!important}
-  .bk-back .btn{padding:7px 14px!important;font-size:.8rem!important;min-height:0!important;
-    border-radius:999px!important;box-shadow:0 3px 10px rgba(0,0,0,.16)!important}
-  .ph-stage-head{margin:2px 0 2px!important;padding:0!important;display:flex!important;
+  .bk-back .btn{padding:3px 8px!important;font-size:.68rem!important;min-height:0!important;
+    border-radius:999px!important;box-shadow:none!important;opacity:.75!important}
+  .ph-stage-head{margin:2px 0 2px 62px!important;padding:0!important;display:flex!important;
     gap:8px!important;align-items:baseline!important;flex-wrap:nowrap!important;overflow:hidden!important}
   .ph-stage-head h2{font-size:.88rem!important;margin:0!important;white-space:nowrap!important;
     overflow:hidden!important;text-overflow:ellipsis!important}
   .ph-stage-head .ph-goal{display:none!important}
   .ph-stage-head .ph-num{font-size:.66rem!important;white-space:nowrap!important}
 
-  /* ---- 正文两栏 ---- */
+  /* ---- 正文：给底部栏留 62px，正文 flex 填满，保证一屏 ---- */
   #bkWordCard{display:none!important}
-  /* 弹性高度：reader 撑满视口，正文自动填充剩余空间（硬算 calc 曾多出 47px） */
-  #reader{box-sizing:border-box!important;height:100vh!important;max-height:100vh!important;
+  #reader{box-sizing:border-box!important;height:100dvh!important;max-height:100dvh!important;
     display:flex!important;flex-direction:column!important;
-    padding:0 0 52px!important;margin:0!important;overflow:hidden!important}
+    padding:0 0 66px!important;margin:0!important;overflow:hidden!important}
   .ph-stage-head{flex:0 0 auto!important}
   .bk-stage{flex:1 1 auto!important;min-height:0!important;margin:0!important;padding:0!important;
     display:flex!important;flex-direction:column!important}
@@ -238,324 +238,46 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
     grid-template-areas:"art ." "art sent" "art zh" "art ."!important;
     gap:2px 16px!important;padding:0!important;margin:0!important;
     height:100%!important;max-height:100%!important;min-height:0!important;flex:1 1 auto!important;overflow:hidden!important;
-    align-content:stretch!important}
-  .bk-art{grid-area:art!important;background:transparent!important;height:calc(100vh - 72px)!important;min-height:0!important;
-    max-height:calc(100vh - 72px)!important;margin:0!important;padding:0!important;overflow:hidden!important;
-    display:flex!important;align-items:center!important;justify-content:center!important}
-  /* ★ 不能用 max-height:100%：在 grid 单元里百分比链断裂会让 img 变 0x0。
-     直接用视口高度（减去书名行与控制栏）作为上限。 */
-  .bk-art img,.bk-art svg,.bk-art canvas{max-height:calc(100vh - 72px)!important;
-    max-width:100%!important;width:auto!important;height:auto!important;object-fit:contain!important}
-  .bk-sent{grid-area:sent!important;align-self:end!important;
-    font-size:1.15rem!important;line-height:1.55!important;margin:0!important;
-    text-align:left!important;max-height:none!important;overflow:visible!important}
-  .bk-zh{grid-area:zh!important;align-self:start!important;
-    font-size:.86rem!important;margin:4px 0 0!important;text-align:left!important}
+    align-items:stretch!important;justify-items:stretch!important}
+  .bk-art{grid-area:art!important;background:transparent!important;
+    height:100%!important;min-height:0!important;max-height:100%!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+  .bk-art img{max-height:100%!important;max-width:100%!important;width:auto!important;height:auto!important;
+    object-fit:contain!important;display:block!important}
+  .bk-sent{grid-area:sent!important;align-self:center!important;justify-self:center!important;
+    text-align:center!important;width:100%!important;max-width:100%!important;
+    font-size:1.1rem!important;line-height:1.55!important;margin:0!important;padding:0 6px!important;
+    box-sizing:border-box!important;overflow-wrap:anywhere!important}
+  .bk-zh{grid-area:zh!important;align-self:center!important;justify-self:center!important;
+    text-align:center!important;width:100%!important;max-width:100%!important;font-size:.8rem!important;
+    line-height:1.45!important;margin:3px 0 0!important;padding:0 6px!important;color:#6B7385!important;
+    box-sizing:border-box!important;overflow-wrap:anywhere!important}
 
-  /* ---- 底部统一控制栏 ---- */
-  .bk-tools{position:fixed!important;left:50%!important;bottom:8px!important;
-    transform:translateX(-50%)!important;z-index:60!important;margin:0!important;padding:0!important;
-    display:flex!important;gap:8px!important;flex-wrap:nowrap!important;
-    justify-content:center!important;background:transparent!important;border:0!important}
-  #bkFull{display:none!important}
-  .bk-tools .btn{padding:7px 14px!important;font-size:.8rem!important;min-height:0!important;
-    border-radius:999px!important;box-shadow:0 3px 10px rgba(0,0,0,.16)!important;white-space:nowrap!important}
-  .bk-nav{display:flex!important;position:fixed!important;right:10px!important;bottom:8px!important;
-    left:auto!important;z-index:61!important;gap:8px!important;margin:0!important;padding:0!important;
-    background:transparent!important;border:0!important;flex-wrap:nowrap!important}
-  .bk-nav .btn{padding:7px 15px!important;font-size:.8rem!important;min-height:0!important;
-    border-radius:999px!important;box-shadow:0 3px 10px rgba(0,0,0,.16)!important;white-space:nowrap!important}
-  .bk-pager{display:block!important;position:fixed!important;left:50%!important;bottom:52px!important;
-    transform:translateX(-50%)!important;margin:0!important;font-size:.72rem!important;
-    opacity:.75!important;z-index:59!important;pointer-events:none!important}
+  /* ★ 2026-12-04.92 底部一条控制栏：回书架 / 上一页 / 圆点 / 下一页 / 听 / 中文 */
+  .bk-tools{position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+    display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center!important;
+    gap:6px!important;margin:0!important;padding:5px 8px calc(4px + env(safe-area-inset-bottom))!important;
+    background:#fff!important;border-top:1px solid #E6EDF5!important;
+    box-shadow:0 -2px 10px rgba(40,90,140,.06)!important;z-index:60!important;width:100%!important}
+  .bk-tools .btn{padding:7px 10px!important;font-size:.76rem!important;min-height:0!important;
+    border-radius:10px!important;white-space:nowrap!important;box-shadow:none!important}
 
-  /* ---- 预页（先看词卡）：4 列 ---- */
-  .bk-prepage{display:block!important;height:auto!important;max-height:none!important}
-  .bk-pregrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
-  .bk-pretitle{font-size:.8rem!important;margin:0 0 4px!important}
-  .bk-prew{padding:7px!important}
-  .bk-prew b{font-size:.86rem!important}
-  .bk-prew small{font-size:.68rem!important}
-
-  /* ---- 书架：6 列大卡，导航压成一行 ---- */
-  header.nav{height:44px!important;min-height:0!important;max-height:44px!important;
-    padding:2px 10px!important;display:flex!important;align-items:center!important;
-    gap:6px!important;overflow:hidden!important}
-  header.nav .brand{padding:0!important;gap:4px!important;flex:0 0 auto!important}
-  header.nav .brand-bird{width:22px!important;height:22px!important}
-  header.nav .brand-txt{display:none!important}
-  header.nav .nav-links{gap:1px!important;flex:1 1 auto!important;justify-content:center!important;
-    overflow:hidden!important;flex-wrap:nowrap!important}
-  header.nav .nav-link{padding:4px 6px!important;min-height:0!important;line-height:1!important;
-    border-radius:8px!important;display:inline-flex!important;align-items:center!important;gap:2px!important;
-    white-space:nowrap!important}
-  header.nav .nav-emoji{font-size:.9rem!important;line-height:1!important}
-  header.nav .nav-txt{display:inline!important;font-size:.54rem!important;font-weight:700!important;
-    line-height:1!important;max-width:2.6em!important;overflow:hidden!important;
-    text-overflow:ellipsis!important;white-space:nowrap!important}
-  header.nav .nav-stats{flex:0 0 auto!important;gap:4px!important;padding:0!important;font-size:.6rem!important}
-  header.nav .nav-stats>*{padding:2px 6px!important;min-height:0!important;font-size:.6rem!important}
-  #shelf{margin-top:2px!important}
-  .bk-stations{gap:3px!important;margin:0 0 2px!important;padding:0!important;height:26px!important;
-    overflow-x:auto!important;flex-wrap:nowrap!important}
-  .bk-stations>*{padding:1px 0!important;font-size:.62rem!important;min-height:22px!important;line-height:1!important}
-  #shelf .bk-level-label,.bk-station-title{font-size:.72rem!important;margin:0 2px 2px!important;line-height:1.2!important}
-  .bk-map{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:7px!important;margin-top:2px!important}
-  .bk-card{min-height:0!important;padding:3px 3px 4px!important;border-radius:10px!important}
-  .bk-card img{height:88px!important;width:100%!important;object-fit:cover!important;border-radius:8px!important}
-  .bk-card b{font-size:.74rem!important;line-height:1.2!important;margin-top:3px!important;
-    display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
-  .bk-card small,.bk-card .bk-sub{font-size:.56rem!important;line-height:1.1!important}
-  footer,main>div[style*="text-align:center"]{display:none!important}
-
-  /* ---- 答题：3 列横排 + 隐藏态保护（曾因 display:flex!important 覆盖 display:none，撑高 305px） ---- */
-  #quiz{margin:0!important;padding:0!important;min-height:calc(100vh - 56px)!important}
-  #quiz[style*="display:none"],#quiz[style*="display: none"]{display:none!important}
-  #quiz:not([style*="display:none"]):not([style*="display: none"]){display:flex!important;
-    flex-direction:column!important;align-items:stretch!important;justify-content:center!important}
-  #quiz .card,#qBox{margin:0!important;padding:8px 10px!important;max-width:none!important}
-  #qBox h3{font-size:.82rem!important;margin:0 0 4px!important}
-  .bk-q{font-size:.86rem!important;margin:2px 0 6px!important;line-height:1.35!important}
-  .bk-opts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
-  .bk-opt{padding:9px 8px!important;font-size:.78rem!important;line-height:1.3!important;min-height:0!important}
-  #qFeed{min-height:18px!important;margin:4px 2px 0!important;font-size:.76rem!important}
-  #qBox>div[style*="font-size:64px"]{font-size:36px!important}
-}
-</style>
-<style>
-/* ============================================================
-   小鸟英语乐园 · 全站统一皮肤 v1（2026-12-03）
-   目标：把首页那套「柔和彩色大卡片 / 圆角 / 居中 / 粗标题」推到全站
-   ★ 铁律：只改视觉（圆角·阴影·间距·配色·字重·居中），
-     绝不改 display / grid-template-columns / 不删任何 DOM 与知识点。
-   ============================================================ */
-:root{
-  --sk-r:18px;
-  --sk-r-sm:14px;
-  --sk-sh:0 4px 14px rgba(40,90,140,.10);
-  --sk-sh-sm:0 3px 10px rgba(40,90,140,.08);
-  --sk-gap:11px;
-  --sk-c1:#E9F7FF; --sk-c2:#FFF1E6; --sk-c3:#EDF9EF;
-  --sk-c4:#F3EEFF; --sk-c5:#FFF6E0; --sk-c6:#FFECF0;
-}
-
-/* ---------- 通用卡片形状 ---------- */
-.card{border-radius:var(--sk-r)!important}
-
-/* ---------- 学习页 ln-card：轮换柔和色，像首页 ---------- */
-.ln-card{border-radius:var(--sk-r)!important;box-shadow:var(--sk-sh)!important;
-  border:0!important;align-items:center!important;text-align:center!important}
-.ln-card .ce{background:rgba(255,255,255,.72)!important}
-.ln-grid{gap:var(--sk-gap)!important}
-.ln-card:nth-of-type(6n+1){background:var(--sk-c1)!important}
-.ln-card:nth-of-type(6n+2){background:var(--sk-c2)!important}
-.ln-card:nth-of-type(6n+3){background:var(--sk-c3)!important}
-.ln-card:nth-of-type(6n+4){background:var(--sk-c4)!important}
-.ln-card:nth-of-type(6n+5){background:var(--sk-c5)!important}
-.ln-card:nth-of-type(6n+6){background:var(--sk-c6)!important}
-
-/* ---------- 字母岛 letter-card：形状统一（颜色是元音/辅音语义，不动） ---------- */
-.letter-card{border-radius:var(--sk-r-sm)!important;box-shadow:var(--sk-sh-sm)!important}
-
-/* ---------- 拼读关卡 ph-tile / sp-tile：加柔和填充（保持横向布局不变形） ---------- */
-.ph-tile,.sp-tile{border-radius:var(--sk-r-sm)!important;box-shadow:var(--sk-sh-sm)!important;
-  border:0!important;background:var(--sk-c1)!important}
-.ph-grid{gap:var(--sk-gap)!important}
-.ph-grid>*:nth-child(6n+2),.sp-tile:nth-child(6n+2){background:var(--sk-c2)!important}
-.ph-grid>*:nth-child(6n+3),.sp-tile:nth-child(6n+3){background:var(--sk-c3)!important}
-.ph-grid>*:nth-child(6n+4),.sp-tile:nth-child(6n+4){background:var(--sk-c4)!important}
-.ph-grid>*:nth-child(6n+5),.sp-tile:nth-child(6n+5){background:var(--sk-c5)!important}
-.ph-grid>*:nth-child(6n+6),.sp-tile:nth-child(6n+6){background:var(--sk-c6)!important}
-
-/* ---------- 读书馆 bk-card ---------- */
-.bk-card{border-radius:var(--sk-r-sm)!important;box-shadow:var(--sk-sh-sm)!important}
-.bk-map{gap:var(--sk-gap)!important}
-
-/* ---------- 课本 pep / getsmart / powerup 书卡 ---------- */
-.pep-grid{gap:var(--sk-gap)!important}
-.pep-book,.pb-item{border-radius:var(--sk-r)!important;box-shadow:var(--sk-sh)!important}
-.pb-cover{border-radius:6px 14px 14px 6px!important}
-
-/* ---------- 游戏乐园：白底彩边 → 柔和填充（与首页一致） ---------- */
-.game-grid{gap:var(--sk-gap)!important}
-.game-grid>*{border-radius:var(--sk-r)!important;box-shadow:var(--sk-sh)!important;
-  border:0!important;background:var(--sk-c1)!important}
-.game-grid>*:nth-child(6n+2){background:var(--sk-c2)!important}
-.game-grid>*:nth-child(6n+3){background:var(--sk-c3)!important}
-.game-grid>*:nth-child(6n+4){background:var(--sk-c4)!important}
-.game-grid>*:nth-child(6n+5){background:var(--sk-c5)!important}
-.game-grid>*:nth-child(6n+6){background:var(--sk-c6)!important}
-
-/* ---------- 句子工厂关卡：同样柔和填充 ---------- */
-.level-grid{gap:var(--sk-gap)!important}
-.level-grid>*{border-radius:var(--sk-r)!important;box-shadow:var(--sk-sh)!important;
-  border:0!important;background:var(--sk-c1)!important}
-.level-grid>*:nth-child(6n+2){background:var(--sk-c2)!important}
-.level-grid>*:nth-child(6n+3){background:var(--sk-c3)!important}
-.level-grid>*:nth-child(6n+4){background:var(--sk-c4)!important}
-.level-grid>*:nth-child(6n+5){background:var(--sk-c5)!important}
-.level-grid>*:nth-child(6n+6){background:var(--sk-c6)!important}
-
-/* ---------- 我的：统计/徽章/年级 ---------- */
-.stat-grid,.badge-grid,.grade-grid{gap:var(--sk-gap)!important}
-.stat-grid>*,.badge-grid>*,.grade-grid>*{border-radius:var(--sk-r-sm)!important}
-.method-card{border-radius:var(--sk-r)!important}
-
-/* ---------- 单词镇 word-card：只统一形状，不动内部密集信息 ---------- */
-.word-card{border-radius:var(--sk-r-sm)!important}
-.word-grid{gap:var(--sk-gap)!important}
-.pos-item{border-radius:var(--sk-r-sm)!important}
-
-/* ---------- 统一标题字重 ---------- */
-.ln-card .cn,.ph-tile b,.game-grid b,.pep-book b,.level-grid b,
-.word-card .wc-w,.bk-card b{font-weight:800!important}
-
-/* ---------- 「我的」页：紧凑化（用户反馈字太大、太松散） ---------- */
-.intro-card{max-width:100%!important;padding:16px 14px!important}
-.intro-card>span{font-size:34px!important;margin-bottom:0!important;line-height:1.1!important}
-.intro-chick{width:74px!important;height:74px!important;margin:0 auto 2px!important}
-.intro-card h2{font-size:1.04rem!important;margin:4px 0 2px!important}
-.intro-card p{font-size:.76rem!important;line-height:1.5!important;margin:3px 0 9px!important}
-.intro-card input{min-height:38px!important;font-size:.9rem!important;padding:6px 14px!important}
-.avatar-grid{gap:6px!important}
-.avatar-chip{width:38px!important;height:38px!important;font-size:21px!important;border-radius:11px!important}
-.grade-grid{gap:6px!important;margin-top:8px!important}
-.grade-grid>*{min-height:32px!important;font-size:.78rem!important;padding:3px 10px!important}
-.intro-card .btn{min-height:40px!important;font-size:.9rem!important;margin-top:8px!important}
-.mine-hero{padding:11px 13px!important;gap:10px!important}
-.mine-avatar{width:46px!important;height:46px!important;font-size:25px!important;border-radius:14px!important}
-.mine-id b{font-size:1.02rem!important}
-.mine-id span{font-size:.72rem!important;margin-top:1px!important}
-.mine-actions .btn{padding:6px 11px!important;font-size:.76rem!important;min-height:32px!important}
-.mine-fold>summary{padding:10px 13px!important;font-size:.84rem!important;min-height:0!important}
-.mine-fold>summary span{font-size:.68rem!important}
-.stat-grid{gap:6px!important}
-.stat-grid>*{padding:7px 5px!important;border-radius:12px!important}
-.stat-grid b{font-size:.98rem!important;line-height:1.2!important}
-.stat-grid span{font-size:.64rem!important}
-.badge-grid{gap:6px!important}
-.badge-grid>*{border-radius:11px!important}
-.section{padding:12px 13px!important;border-radius:16px!important}
-.section>h2,.section .ph-sec-label{font-size:.9rem!important;margin:0 0 8px!important}
-
-/* 「我的」页二轮紧凑：统计格 + 档案行不再换行 */
-.mine-hero{padding:10px 12px!important;gap:9px!important}
-.mine-id{min-width:0!important;flex:1 1 0!important}
-.mine-id b{font-size:1rem!important;margin-bottom:0!important;line-height:1.25!important}
-.mine-id span{font-size:.66rem!important;margin-top:1px!important;white-space:nowrap!important;
-  overflow:hidden!important;text-overflow:ellipsis!important;display:block!important}
-.mine-avatar{width:42px!important;height:42px!important;font-size:23px!important;border-radius:13px!important}
-.mine-actions{gap:7px!important}
-.mine-actions .btn{min-height:30px!important;font-size:.74rem!important;padding:5px 10px!important}
-.stat-grid{gap:7px!important}
-.stat{min-width:0!important;padding:6px 4px!important;border-radius:11px!important;overflow:hidden!important}
-.stat b{font-size:1.02rem!important;line-height:1.1!important;display:block!important}
-.stat span{font-size:.6rem!important;line-height:1.2!important;display:block!important;
-  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-.section{padding:11px 12px!important;margin:10px 0!important;border-radius:16px!important}
-
-/* 「我的」页三轮：meta 强制单行 + 统计格再压 */
-#mineMeta{display:block!important;font-size:.6rem!important;line-height:1.35!important;
-  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
-  max-width:100%!important;margin-top:1px!important;color:#7A8399!important}
-.mine-hero{min-height:0!important;align-items:center!important}
-.stat-grid .stat,.stat{padding:4px 3px!important;gap:0!important}
-.stat b{font-size:.96rem!important;margin:0!important}
-.stat span{font-size:.56rem!important;margin:0!important}
-.stat-grid{gap:6px!important}
-.section{margin:8px 0!important;padding:10px 11px!important}
-.section h2,.section .ph-sec-label{font-size:.86rem!important;margin-bottom:6px!important}
-#gradeProgress>div{margin:6px 0!important}
-.badge-grid>*{padding:6px 4px!important}
-
-/* ★★ 全站行高修复（2026-12-03）
-   style.css 里 .emj-img 被定义了两次：第二条 width:100%;height:100% 覆盖了第一条的 1em，
-   导致所有「行内 emoji（🔥⭐ 等转成的内联 SVG）」撑满父容器 → 行高被撑到 60-70px，
-   表现为「字太大、太松散、一屏装不下」。这里把行内 emoji 恢复成 1em，
-   大图标场景（徽章格 / 关卡图标 / 记忆图）单独保留撑满。 */
-.emj-img{display:inline-block!important;width:1em!important;height:1em!important;
-  vertical-align:-0.125em!important;line-height:1!important}
-.emj-img svg{width:100%!important;height:100%!important;display:block!important}
-.badge-cell .emj-img,.badge-cell .be,.level-card .emj-img,.level-card .le,
-.mem-pic,.mem-card .emj-img,.badge-grid .emj-img,.avatar-chip .emj-img{width:100%!important;height:100%!important}
-#mineMeta .emj-img{width:.98em!important;height:.98em!important;vertical-align:-.1em!important}
-
-/* ★ 关键：`.mine-id span{display:block}` 特异性(0,1,1) 高过 `.emj-img`(0,1,0)，
-   把行内 emoji 变成了块级 → 每个 emoji 独占一行 → 行高爆炸。
-   用双类 (0,2,0) + !important 强制恢复行内。 */
-span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1em!important;
-  vertical-align:-0.125em!important;line-height:1!important;margin:0!important}
-.mine-id span.emj-img,.stat span.emj-img,.bk-card span.emj-img,.ln-card span.emj-img,
-.ph-tile span.emj-img,.game-grid span.emj-img,.badge-grid span.emj-img{
-  display:inline-block!important;width:1em!important;height:1em!important;
-  vertical-align:-0.125em!important;line-height:1!important}
-/* 大图标场景仍要撑满 */
-.badge-cell span.emj-img,.level-card span.emj-img,.avatar-chip span.emj-img,
-.mem-pic,.badge-cell .be,.level-card .le{display:block!important;width:100%!important;height:100%!important}
-
-</style>
-<style>
-/* ============================================================
-   四轮修正（2026-12-03 用户三张截图反馈）
-   ① 学习页方框太大还要下拉 → 取消「拉高填满」，压成紧凑卡
-   ② 读书馆 12 本不是一屏 → 插画降高、卡片收紧
-   ③ 徽章墙图标撑出格子与文字交叉 → ★ 这是我上轮 height:100% 造成的，改回固定图标
-   ============================================================ */
-
-/* ① 学习页：卡片不再拉高，紧凑一屏 */
-#app{flex:0 0 auto!important}
-.ln-grid{flex:0 0 auto!important;grid-auto-rows:auto!important}
-.ln-card{min-height:0!important;height:auto!important;padding:9px 7px 7px!important;
-  justify-content:flex-start!important;gap:0!important}
-.ln-card .ce{width:28px!important;height:28px!important;font-size:16px!important;
-  margin-bottom:2px!important;border-radius:9px!important}
-.ln-card .cn{font-size:.9rem!important;line-height:1.15!important}
-.ln-card .cd{font-size:.66rem!important;line-height:1.28!important;margin-top:1px!important;
-  display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
-.ln-card .cp{padding-top:3px!important;font-size:.62rem!important}
-.ln-card .cb{height:4px!important}
-.ln-card .ctip{font-size:.6rem!important}
-.ln-card .cgo{font-size:.78rem!important}
-.ln-card .cd-due{top:5px!important;right:5px!important;font-size:.54rem!important;padding:1px 4px!important}
-.ln-group{margin:7px 2px 3px!important;font-size:.7rem!important;letter-spacing:.5px!important}
-
-/* ② 读书馆：12 本一屏 */
-.bk-card{padding:4px 4px 5px!important}
-.bk-card img{height:70px!important;border-radius:9px!important}
-.bk-card b{font-size:.76rem!important;line-height:1.18!important;margin-top:2px!important}
-.bk-card small,.bk-card .bk-sub{font-size:.58rem!important;line-height:1.1!important}
-.bk-map{gap:7px!important;margin-top:3px!important}
-.bk-stations{height:40px!important;margin:1px 0 3px!important}
-.bk-stations>*{min-height:34px!important;font-size:.78rem!important}
-
-/* ③ 徽章墙：图标固定尺寸，绝不撑出格子（上轮 height:100% 是错的） */
-.badge-cell{padding:8px 5px!important;border-radius:14px!important;border-width:2px!important;
-  overflow:hidden!important;display:flex!important;flex-direction:column!important;
-  align-items:center!important;justify-content:flex-start!important;gap:2px!important}
-.badge-cell .be{display:block!important;width:auto!important;height:auto!important;
-  font-size:40px!important;line-height:1!important;margin:0 auto 3px!important;max-width:100%!important}
-.badge-cell .be .emj-img,.badge-cell .be svg{width:40px!important;height:40px!important;
-  display:block!important;margin:0 auto!important}
-.badge-cell b{font-size:.78rem!important;line-height:1.2!important;margin:0!important;
-  max-width:100%!important;overflow-wrap:anywhere!important}
-.badge-cell>span:last-child{font-size:.6rem!important;line-height:1.3!important;
-  margin:0!important;max-width:100%!important;overflow:hidden!important}
-.badge-grid{gap:7px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
-
-</style>
-<style>
-
-/* 2026-12-03.84 ④ 词卡图标白名单：
-   普通行内 emoji 保持 1em（修行高爆炸）；但 .wsvg 大图位里的 emoji 必须填满 100%，
-   否则单词卡的图标会缩到 1em、跑到左上角。用更高特异性覆盖。 */
-span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1em!important;
-  vertical-align:-0.125em!important;line-height:1!important}
-.wsvg>span.emj-img.emj-img,.wsvg .emj-img{display:block!important;width:100%!important;
-  height:100%!important;vertical-align:middle!important;margin:0!important}
-
-/* ① 横屏答题铺满视口（原来被 min-height 顶到 y=412 视口外） */
-@media (orientation:landscape) and (max-height:560px){
-  /* ★ 2026-12-03.86 横屏答题：整组上移到视口中央，题干+选项一屏 */
+  /* 翻页按钮移入底部栏，去掉原来的外边距 */
+  .bk-nav{position:static!important;display:contents!important}
+  .bk-nav #bkPrev,.bk-nav #bkNext{grid-row:1!important}
+  .bk-nav #bkPrev{grid-column:2!important;justify-self:start!important}
+  .bk-nav #bkNext{grid-column:2!important;justify-self:end!important}
+  .bk-nav .bk-dots{grid-column:2!important;grid-row:1!important;justify-self:center!important;
+    margin:0!important;gap:4px!important;padding:0 6px!important}
+  .bk-dot{width:7px!important;height:7px!important;flex:0 0 auto!important}
+  /* 回书架和音频按钮排到两侧 */
+  .bk-nav #bkPrev::before{content:'← '}
+  /* 音频按钮压到第二行小字，避免一行塞6个 */
+  #bkPlay,#bkZh,#bkReadAll,#bkRate{grid-row:2!important}
+  #bkPlay{grid-column:1!important}
+  #bkZh{grid-column:3!important}
+  #bkReadAll{grid-column:2!important;justify-self:center!important}
+  #bkRate{display:none!important}
   #quiz{position:fixed!important;inset:0!important;z-index:70!important;
     margin:0!important;padding:6px 12px 10px!important;min-height:0!important;
     height:100vh!important;overflow-y:auto!important;background:#F4FAFF!important;
@@ -1045,13 +767,22 @@ function paintPage() {
   if (typeof window.__readRate === 'undefined') window.__readRate = 1;
   const rateBtn = document.getElementById('bkRate');
   if (rateBtn) {
-    rateBtn.textContent = window.__readRate + '×';
-    rateBtn.onclick = () => {
+    const changeRate = () => {
       const i = RATES.indexOf(window.__readRate);
       window.__readRate = RATES[(i + 1) % RATES.length];
-      rateBtn.textContent = window.__readRate + '×';
-      try { toast('播放速度 ' + window.__readRate + '×'); } catch (e) {}
+      const label = window.__readRate + '×';
+      rateBtn.textContent = label;
+      const lr = document.getElementById('lbRate'); if (lr) lr.textContent = label;
+      try { toast('播放速度 ' + label); } catch (e) {}
     };
+    rateBtn.textContent = window.__readRate + '×';
+    rateBtn.onclick = changeRate;
+    /* 浮层里的倍速按钮（听书时才出现） */
+    const bindLbRate = () => {
+      const lr = document.getElementById('lbRate');
+      if (lr && !lr.__bound) { lr.onclick = changeRate; lr.__bound = true; }
+    };
+    window.__bindLbRate = bindLbRate;
   }
   /* 浮层（全站只建一次） */
   let bar = document.getElementById('bkListenBar');
@@ -1063,7 +794,9 @@ function paintPage() {
       'padding:6px 14px;font:600 .84rem/1.4 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2);' +
       'max-width:min(90vw,620px);display:flex;align-items:center;gap:10px;white-space:nowrap';
     bar.innerHTML = '<b class="lb-prog" style="opacity:.8;font-size:.78rem"></b>' +
-      '<span class="lb-txt" style="overflow:hidden;text-overflow:ellipsis"></span>';
+      '<span class="lb-txt" style="overflow:hidden;text-overflow:ellipsis"></span>' +
+      '<button id="lbRate" style="background:rgba(255,255,255,.22);color:#fff;border:0;' +
+      'border-radius:999px;padding:2px 8px;font-size:.72rem;font-weight:700;flex:none">1×</button>';
     (document.body || document.documentElement).appendChild(bar);
   }
   const listenBtn = document.getElementById('bkReadAll');
@@ -1079,6 +812,7 @@ function paintPage() {
     window.__readAllOn = true;
     listenBtn.textContent = '⏹ 停止';
     bar.style.display = 'flex';
+    try { window.__bindLbRate(); } catch (e) {}
     const step = i => {
       if (!window.__readAllOn) return;
       if (i >= SEQ.length) {
@@ -1128,6 +862,32 @@ function paintPage() {
     if (PAGE < SEQ.length - 1) { PAGE++; paintPage(); prewarm(); sfx.pop(); }
     else { startQuiz(); }
   };
+
+  /* ===== 2026-12-04.92 App 化：左右滑动翻页 =====
+     在正文区绑 touch，左滑下一页 / 右滑上一页；不拦截纵向滚动，
+     横竖屏都生效。用 passive:true 避免 WebView 警告。 */
+  const stageEl = document.getElementById('bkStage');
+  if (stageEl && !stageEl.__swipeBound) {
+    stageEl.__swipeBound = true;
+    let sx = 0, sy = 0, st = 0;
+    stageEl.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+    }, { passive: true });
+    stageEl.addEventListener('touchend', e => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      const dt = Date.now() - st;
+      /* 水平位移 >55px、明显大于垂直位移、且 800ms 内完成，才算翻页 */
+      if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.5 || dt > 800) return;
+      if (dx < 0) {
+        if (PAGE < SEQ.length - 1) { PAGE++; paintPage(); prewarm(); sfx.pop(); }
+      } else {
+        if (PAGE > 0) { PAGE--; paintPage(); prewarm(); }
+      }
+    }, { passive: true });
+  }
 }
 
 /* ============ 读前看图说词 ============ */
