@@ -242,8 +242,9 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
   .bk-art{grid-area:art!important;background:transparent!important;
     height:100%!important;min-height:0!important;max-height:100%!important;
     display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
-  .bk-art img{width:100%!important;height:100%!important;max-height:100%!important;max-width:100%!important;
-    object-fit:contain!important;display:block!important}
+  /* 插画保持原比例：只用 max 限制，绝不强制宽高（强制会改变构图/裁切） */
+  .bk-art img{max-height:100%!important;max-width:100%!important;
+    width:auto!important;height:auto!important;object-fit:contain!important;display:block!important}
   .bk-sent{grid-area:sent!important;align-self:center!important;justify-self:center!important;
     text-align:center!important;width:100%!important;max-width:100%!important;
     font-size:1.1rem!important;line-height:1.55!important;margin:0!important;padding:0 6px!important;
@@ -363,25 +364,20 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
     overflow:hidden!important;text-overflow:ellipsis!important}
   .ph-stage-head .ph-goal{display:none!important}
   .ph-stage-head .ph-num{font-size:.72rem!important}
-  /* 正文：插画 + 句子，中间留白 */
+  /* ★ 只恢复「布局」：让正文区填满可用高度。
+     插画/句子/中文的视觉样式严格沿用 .91 原版（aspect-ratio:3/2、圆角阴影、
+     clamp 字号），下面绝不覆盖 img / .bk-sent / .bk-zh 的样式。 */
   .bk-stage{display:flex!important;flex:1 1 auto!important;min-height:0!important;margin:0!important;padding:0!important}
-  .bk-page{background:transparent!important;border:0!important;border-radius:0!important;
-    box-shadow:none!important;
-    display:grid!important;grid-template-columns:minmax(0,44%) minmax(0,1fr)!important;
+  .bk-page{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+    display:grid!important;grid-template-columns:minmax(0,42%) minmax(0,1fr)!important;
     grid-template-rows:1fr auto auto 1fr!important;
     grid-template-areas:"art ." "art sent" "art zh" "art ."!important;
-    gap:2px 12px!important;padding:0!important;margin:0!important;height:100%!important;
-    min-height:0!important;overflow:hidden!important}
-  .bk-art{grid-area:art!important;display:flex!important;align-items:center!important;
-    justify-content:center!important;height:100%!important;min-height:0!important;overflow:hidden!important}
-  .bk-art img{width:100%!important;height:100%!important;max-height:100%!important;max-width:100%!important;
-    object-fit:contain!important;display:block!important}
-  .bk-sent{grid-area:sent!important;align-self:center!important;text-align:center!important;
-    width:100%!important;margin:0!important;padding:0 6px!important;font-size:1.35rem!important;
-    line-height:1.55!important;overflow-wrap:anywhere!important}
-  .bk-zh{grid-area:zh!important;align-self:center!important;text-align:center!important;
-    width:100%!important;margin:4px 0 0!important;padding:0 4px!important;font-size:.78rem!important;
-    line-height:1.4!important;color:#6B7385!important;overflow-wrap:anywhere!important}
+    gap:2px 16px!important;padding:0!important;margin:0!important;
+    height:100%!important;min-height:0!important;overflow:hidden!important}
+  .bk-art{grid-area:art!important;display:flex!important;align-items:center!important;justify-content:center!important;
+    height:100%!important;min-height:0!important;overflow:hidden!important}
+  .bk-sent{grid-area:sent!important;align-self:center!important}
+  .bk-zh{grid-area:zh!important;align-self:center!important}
   #bkWordCard{display:none!important}
 
   /* 底部：翻页一行 + 音频按钮一行，各 44px，固定不重叠 */
