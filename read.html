@@ -225,7 +225,7 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
   .ph-stage-head .ph-num{font-size:.66rem!important;white-space:nowrap!important}
 
   /* ---- 正文：给底部栏留 62px，正文 flex 填满，保证一屏 ---- */
-  #bkWordCard{display:none!important}
+  #bkWordCard{display:none!important;margin:0!important;padding:0!important;height:0!important;overflow:hidden!important}
   #reader{box-sizing:border-box!important;height:100dvh!important;max-height:100dvh!important;
     display:flex!important;flex-direction:column!important;
     padding:0 0 66px!important;margin:0!important;overflow:hidden!important}
@@ -242,7 +242,7 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
   .bk-art{grid-area:art!important;background:transparent!important;
     height:100%!important;min-height:0!important;max-height:100%!important;
     display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
-  .bk-art img{max-height:100%!important;max-width:100%!important;width:auto!important;height:auto!important;
+  .bk-art img{width:100%!important;height:100%!important;max-height:100%!important;max-width:100%!important;
     object-fit:contain!important;display:block!important}
   .bk-sent{grid-area:sent!important;align-self:center!important;justify-self:center!important;
     text-align:center!important;width:100%!important;max-width:100%!important;
@@ -333,6 +333,85 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
 }
 
 </style>
+
+<style>
+/* ============================================================
+   2026-12-04.92b 读书页竖屏控制区「最终覆盖层」
+   ★ 前面的 .92 竖屏规则误写进了 @media (orientation:landscape) 块里，
+     竖屏完全没生效。这里独立放在最后，只管竖屏，不碰横屏。
+   ============================================================ */
+@media (max-width:560px) and (orientation:portrait){
+  /* 顶部：只留一条细书名行，回书架缩成小胶囊贴左边 */
+  body.is-reading header.nav{display:none!important}
+  header.hero,footer,.bk-zhhint,.page-title{display:none!important}
+  main.wrap{padding:0!important;max-width:none!important;width:100%!important}
+  #shelf{display:none!important}
+  body.is-reading{overflow:hidden!important}
+  body.is-reading main.wrap{height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+    overflow:hidden!important;padding:0!important;margin:0!important;box-sizing:border-box!important}
+  html,body{height:100dvh!important;overflow:hidden!important;min-height:0!important}
+  #reader{display:flex!important;position:relative!important;box-sizing:border-box!important;
+    height:100dvh!important;max-height:100dvh!important;
+    padding:44px 10px 108px!important;margin:0!important;overflow:hidden!important}
+  .bk-back{position:absolute!important;left:10px!important;top:6px!important;
+    margin:0!important;z-index:5!important;line-height:1!important}
+  .bk-back .btn{padding:3px 9px!important;font-size:.68rem!important;min-height:0!important;
+    border-radius:999px!important;box-shadow:none!important;opacity:.8!important}
+  .ph-stage-head{margin:0 0 4px!important;padding:0!important;display:block!important;
+    font-size:.86rem!important;overflow:hidden!important}
+  .ph-stage-head h2{font-size:.98rem!important;margin:0!important;white-space:nowrap!important;
+    overflow:hidden!important;text-overflow:ellipsis!important}
+  .ph-stage-head .ph-goal{display:none!important}
+  .ph-stage-head .ph-num{font-size:.72rem!important}
+  /* 正文：插画 + 句子，中间留白 */
+  .bk-stage{display:flex!important;flex:1 1 auto!important;min-height:0!important;margin:0!important;padding:0!important}
+  .bk-page{background:transparent!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;
+    display:grid!important;grid-template-columns:minmax(0,44%) minmax(0,1fr)!important;
+    grid-template-rows:1fr auto auto 1fr!important;
+    grid-template-areas:"art ." "art sent" "art zh" "art ."!important;
+    gap:2px 12px!important;padding:0!important;margin:0!important;height:100%!important;
+    min-height:0!important;overflow:hidden!important}
+  .bk-art{grid-area:art!important;display:flex!important;align-items:center!important;
+    justify-content:center!important;height:100%!important;min-height:0!important;overflow:hidden!important}
+  .bk-art img{width:100%!important;height:100%!important;max-height:100%!important;max-width:100%!important;
+    object-fit:contain!important;display:block!important}
+  .bk-sent{grid-area:sent!important;align-self:center!important;text-align:center!important;
+    width:100%!important;margin:0!important;padding:0 6px!important;font-size:1.35rem!important;
+    line-height:1.55!important;overflow-wrap:anywhere!important}
+  .bk-zh{grid-area:zh!important;align-self:center!important;text-align:center!important;
+    width:100%!important;margin:4px 0 0!important;padding:0 4px!important;font-size:.78rem!important;
+    line-height:1.4!important;color:#6B7385!important;overflow-wrap:anywhere!important}
+  #bkWordCard{display:none!important}
+
+  /* 底部：翻页一行 + 音频按钮一行，各 44px，固定不重叠 */
+  .bk-nav{display:flex!important;position:fixed!important;left:8px!important;right:8px!important;
+    bottom:56px!important;height:44px!important;margin:0!important;padding:0!important;
+    align-items:center!important;justify-content:space-between!important;
+    gap:6px!important;z-index:60!important}
+  .bk-nav #bkPrev,.bk-nav #bkNext{flex:0 0 auto!important;padding:8px 12px!important;
+    font-size:.8rem!important;min-height:0!important;box-shadow:none!important}
+  .bk-nav .bk-dots{flex:1 1 auto!important;display:flex!important;justify-content:center!important;
+    gap:5px!important;margin:0!important;padding:0!important}
+  .bk-dot{width:7px!important;height:7px!important;flex:0 0 auto!important}
+  .bk-tools{display:flex!important;position:fixed!important;left:8px!important;right:8px!important;
+    bottom:8px!important;height:44px!important;margin:0!important;padding:0!important;
+    align-items:center!important;justify-content:center!important;gap:8px!important;z-index:60!important}
+  .bk-tools .btn{flex:1 1 0!important;min-width:0!important;padding:8px 4px!important;
+    font-size:.76rem!important;min-height:0!important;box-shadow:none!important;white-space:nowrap!important}
+  /* 倍速和横屏读在竖屏不占常驻栏 */
+  #bkRate{display:none!important}
+  #bkRate,#bkFull{display:none!important}
+  /* 底部全局导航：读书时收起，避免和音频栏叠 */
+  body.is-reading .bottom-nav{display:none!important}
+  /* 听书浮层里的倍速按钮保留 */
+  #bkListenBar{bottom:104px!important}
+  /* 听书浮层默认不显示（只有点整本听才出现） */
+  #bkListenBar{display:none!important}
+  #bkListenBar.on{display:flex!important}
+}
+</style>
+
 </head>
 <!-- data-emoji="full"：读前词卡要和单词镇画同一套图，必须取全量表情库 -->
 <body data-emoji="full">
@@ -811,12 +890,12 @@ function paintPage() {
     }
     window.__readAllOn = true;
     listenBtn.textContent = '⏹ 停止';
-    bar.style.display = 'flex';
+    bar.classList.add('on'); bar.style.display='';
     try { window.__bindLbRate(); } catch (e) {}
     const step = i => {
       if (!window.__readAllOn) return;
       if (i >= SEQ.length) {
-        window.__readAllOn = false; bar.style.display = 'none';
+        window.__readAllOn = false; bar.classList.remove('on'); bar.style.display='none';
         listenBtn.textContent = '🎧 整本听'; return;
       }
       const one = SEQ[i];
