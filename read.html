@@ -599,6 +599,18 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 .bk-dot{width:9px!important;height:9px!important;margin:0 1px!important}
 
 </style>
+<style>
+
+/* 2026-12-04 读书馆书架：取消垂直居中
+   12-01.71 给 main 加了「内容整体垂直居中」（margin-top:auto），书架内容不够高时
+   标题条被推到 y=155，顶部白扔 155px。书架应顶部对齐。 */
+@media (max-width:560px){
+  body>main.wrap{justify-content:flex-start!important}
+  body>main.wrap>*:first-child{margin-top:0!important}
+  body>main.wrap>*:last-child{margin-bottom:0!important}
+}
+
+</style>
 </head>
 <!-- data-emoji="full"：读前词卡要和单词镇画同一套图，必须取全量表情库 -->
 <body data-emoji="full">
