@@ -625,22 +625,29 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   /* 工具条：右下角一排（不含翻页） */
   /* ★ 关键：父容器若有 transform，子元素的 position:fixed 会相对它定位而不是视口。
      实测 v91 残留 transform:translateX(-95px)，正是整本听按钮跑偏的原因。 */
+  /* ★ 2026-12-05 用户反馈「下一页不在最右、翻页不友好」：
+     工具条整体上移到右上角，底部只留翻页条（上一页左 / 圆点中 / 下一页最右），
+     拇指左右一伸就能翻页。 */
   .bk-tools{transform:none!important;
-    position:fixed!important;right:10px!important;bottom:9px!important;
-    left:auto!important;top:auto!important;
+    position:fixed!important;right:10px!important;top:6px!important;
+    left:auto!important;bottom:auto!important;
     display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
     gap:6px!important;margin:0!important;padding:0!important;
     background:transparent!important;border:0!important;box-shadow:none!important;
-    z-index:62!important;max-width:calc(100vw - 20px)!important}
+    z-index:63!important;max-width:calc(100vw - 20px)!important}
   .bk-tools .btn{padding:7px 13px!important;font-size:.78rem!important;min-height:0!important;
     border-radius:999px!important;box-shadow:0 3px 10px rgba(0,0,0,.14)!important;
     white-space:nowrap!important}
   /* 翻页条：左边一排，和工具条各占左右，天然不重叠 */
-  .bk-nav{position:fixed!important;left:10px!important;bottom:9px!important;
-    right:auto!important;top:auto!important;
-    display:flex!important;align-items:center!important;gap:8px!important;
-    margin:0!important;padding:0!important;z-index:61!important;
-    max-width:calc(100vw - 20px)!important}
+  .bk-nav{position:fixed!important;left:10px!important;right:10px!important;bottom:9px!important;
+    top:auto!important;
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:10px!important;margin:0!important;padding:0!important;z-index:62!important}
+  /* 下一页永远贴最右，上一页贴最左（拇指友好） */
+  .bk-nav #bkPrev{flex:0 0 auto!important;order:1!important}
+  .bk-nav #bkNext{flex:0 0 auto!important;order:3!important}
+  .bk-nav .bk-dots{flex:1 1 auto!important;order:2!important;justify-content:center!important;
+    overflow:hidden!important;min-width:0!important}
   .bk-nav .btn{padding:7px 14px!important;font-size:.8rem!important;min-height:0!important;
     border-radius:999px!important;box-shadow:0 3px 10px rgba(0,0,0,.14)!important;
     white-space:nowrap!important}
@@ -660,13 +667,8 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   #bkRate,#bkFull{display:none!important}
   /* ★ 2026-12-05 用户建议：整本听移到右上角（与左上「回书架」对称），
      底部工具条只留「听整句 / 看中文」，更宽松 */
-  #bkReadAll{position:fixed!important;right:10px!important;top:6px!important;
-    left:auto!important;bottom:auto!important;z-index:62!important;
-    padding:4px 11px!important;font-size:.72rem!important;min-height:0!important;
-    border-radius:999px!important;box-shadow:0 2px 8px rgba(0,0,0,.12)!important;
-    opacity:.9!important;white-space:nowrap!important}
-  /* 顶部书名行右侧也给整本听留位，长标题不压按钮 */
-  .ph-stage-head{margin-right:96px!important}
+  /* 工具条整体在右上，整本听跟随即可，不再单独特判 */
+  .ph-stage-head{margin-right:290px!important}
 }
 
 /* ---------- ② 竖屏：工具条一行 3 个，正文占满 ---------- */
@@ -683,11 +685,16 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   /* 翻页条：工具条上一行 */
   .bk-nav{position:fixed!important;left:10px!important;right:10px!important;bottom:64px!important;
     display:flex!important;align-items:center!important;justify-content:space-between!important;
-    gap:8px!important;margin:0!important;padding:0!important;z-index:61!important}
-  .bk-nav .btn{padding:8px 14px!important;font-size:.8rem!important;min-height:0!important;
-    border-radius:999px!important;box-shadow:0 3px 10px rgba(0,0,0,.14)!important}
+    gap:8px!important;margin:0!important;padding:0!important;z-index:61!important;
+    height:40px!important}
+  .bk-nav .btn{padding:8px 12px!important;font-size:.78rem!important;min-height:0!important;
+    border-radius:999px!important;box-shadow:0 3px 10px rgba(0,0,0,.14)!important;
+    flex:0 0 auto!important;white-space:nowrap!important}   /* 不压缩、不换行 */
+  .bk-nav #bkPrev,#bk-nav #bkNext{max-width:38vw!important}
   .bk-nav .bk-dots{flex:1 1 auto!important;display:flex!important;justify-content:center!important;
-    gap:5px!important;margin:0!important;padding:0!important}
+    align-items:center!important;gap:4px!important;margin:0!important;padding:0!important;
+    overflow:hidden!important;min-width:0!important;height:100%!important}
+  .bk-dot{width:6px!important;height:6px!important;flex:0 0 auto!important}
   /* 回书架：移到顶部小胶囊 */
   /* 回书架放右上角小胶囊，不压左侧「读书馆」标签 */
   .bk-back{position:fixed!important;right:10px!important;top:6px!important;
@@ -695,25 +702,65 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
     margin:0!important;z-index:62!important;line-height:1!important}
   .bk-back .btn{padding:3px 9px!important;font-size:.68rem!important;min-height:0!important;
     border-radius:999px!important;box-shadow:none!important;opacity:.75!important}
-  .ph-stage-head{margin-left:74px!important}
-  /* 本册词卡竖屏读书时隐藏（回书架能看到），把空间还给正文 */
-  #bkWordCard{display:none!important}
+  /* ★ 读书时隐藏顶部「读书馆」标签条与页脚，把空间还给正文 */
+  body.is-reading header.hero,body.is-reading header.nav,body.is-reading footer{display:none!important}
+  body.is-reading main.wrap{padding-top:0!important}
+  /* ★ 用户反馈「图片上方的文字显示不全且毫无意义」——隐藏读书目标块 */
+  .ph-stage-head{margin:0 0 2px!important;padding:0!important;display:flex!important;
+    align-items:center!important;gap:6px!important;flex-wrap:nowrap!important;overflow:hidden!important}
+  .ph-stage-head .ph-goal{display:none!important}
+  .ph-stage-head #bkNum{font-size:20px!important;line-height:1!important;flex:0 0 auto!important;
+    margin:0!important}
+  .ph-stage-head h2{font-size:.88rem!important;margin:0!important;white-space:nowrap!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;flex:1 1 auto!important}
+  /* ★ 竖屏下半部太空：把「本册词卡」做成横向滚动条放进正文下方，
+     既填充版面，又是读前预习功能（点词可发音）。不占竖向高度。 */
+  #bkWordCard{display:flex!important;flex-direction:column!important;
+    flex:0 0 auto!important;margin:8px 0 0!important;padding:8px 10px 6px!important;
+    border-radius:16px!important;background:#fff!important;
+    border:1px solid #E6EDF5!important;box-shadow:0 2px 10px rgba(40,90,140,.06)!important;
+    max-height:112px!important;overflow:hidden!important}
+  #bkWordCard .ph-sec-label{font-size:.72rem!important;margin:0 0 4px!important;color:#5A6478!important}
+  #bkWordCard .bk-wordlist{display:flex!important;flex-wrap:nowrap!important;
+    overflow-x:auto!important;overflow-y:hidden!important;gap:7px!important;
+    padding:2px 0 4px!important;margin:0!important;-webkit-overflow-scrolling:touch!important}
+  #bkWordCard .bk-wordlist>*{flex:0 0 auto!important}
+  #bkWordCard .bk-more{display:none!important}   /* 展开项在横条里不适用 */
   /* 底部导航在读书时收起，避免和工具条叠 */
   body.is-reading .bottom-nav{display:none!important}
   /* ★ 正文区撑满到翻页条上方（原 v91 只靠内容高度=385px，下面空了 380px）。
      用 dvh 减去底部两行（翻页 64 + 工具 50），内容在剩余空间里垂直居中。 */
   /* 154 = 底部两行(翻页64+工具50) + main 旧 padding/hero 造成的固定 38px 余量 */
+  /* 标题 + 正文 + 词卡作为一个整体垂直居中，空白均匀落在上下，不在中间断裂 */
   #reader{box-sizing:border-box!important;
     height:calc(100dvh - 154px)!important;max-height:calc(100dvh - 154px)!important;
     display:flex!important;flex-direction:column!important;justify-content:center!important;
-    overflow:hidden!important;padding:0!important;margin:0!important}
+    overflow:hidden!important;padding:0!important;margin:0!important;gap:8px!important}
+  /* ★ 用户反馈「竖屏不如之前好看、布局不行」：
+     原来 justify-content:center 让正文卡缩在中间、上下各一大片空白。
+     改为顶部对齐、卡片撑满整页，插画区吃满剩余空间（像翻开一本书）。 */
   #reader>.ph-stage-head{flex:0 0 auto!important}
+  /* 正文卡整体居中：插画按 3:2 原比例放大到满宽，句子紧跟，上下留白均匀对称，
+     比「卡片撑满但内部大留白」更像一页书。 */
+  /* 正文卡撑满上部剩余空间（stage 弹性），插画吃满、句子在下方 */
+  /* 内容聚拢居中：插画+句子作为一个整体居中，视觉更像「一页书」 */
   .bk-stage{flex:0 1 auto!important;min-height:0!important;margin:0!important;padding:0!important;
     display:flex!important;flex-direction:column!important;justify-content:center!important}
-  .bk-page{height:auto!important;max-height:100%!important;min-height:0!important;
+  .bk-page{flex:0 1 auto!important;height:auto!important;max-height:100%!important;min-height:0!important;
     display:flex!important;flex-direction:column!important;justify-content:center!important}
-  /* 插画尺寸仍由 v91 原规则决定（aspect-ratio:3/2），这里只限制最大高度不溢出 */
-  .bk-art{overflow:hidden!important;min-height:0!important}
+  /* 插画：宽度撑满容器、高度按原比例（不动 aspect-ratio / 圆角 / 阴影） */
+  /* 卡片内边距收紧，插画与文字占更大比例（原 18/16px 挤掉内容面积） */
+  .bk-page{padding:10px 8px 12px!important;border-radius:18px!important}
+  .bk-art{flex:0 0 auto!important;min-height:0!important;overflow:hidden!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    margin:0 0 4px!important;line-height:0!important}
+  .bk-art img,.bk-art svg{width:100%!important;height:auto!important;max-height:none!important;
+    max-width:100%!important;display:block!important;border-radius:14px!important}
+  /* 句子与中文适当加大，一屏更饱满、更好读 */
+  .bk-sent{flex:0 0 auto!important;font-size:1.22rem!important;line-height:1.5!important;
+    margin:10px 2px 4px!important;font-weight:800!important}
+  .bk-zh{flex:0 0 auto!important;font-size:.86rem!important;line-height:1.45!important;
+    margin:2px 2px 0!important}
   /* 听书浮层上移，避开两行按钮 */
   #bkListenBar{bottom:120px!important}
 }
