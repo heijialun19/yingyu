@@ -623,7 +623,10 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 /* ---------- ① 横屏：底部拆两行，互不重叠 ---------- */
 @media (orientation:landscape) and (max-height:560px){
   /* 工具条：右下角一排（不含翻页） */
-  .bk-tools{position:fixed!important;right:10px!important;bottom:9px!important;
+  /* ★ 关键：父容器若有 transform，子元素的 position:fixed 会相对它定位而不是视口。
+     实测 v91 残留 transform:translateX(-95px)，正是整本听按钮跑偏的原因。 */
+  .bk-tools{transform:none!important;
+    position:fixed!important;right:10px!important;bottom:9px!important;
     left:auto!important;top:auto!important;
     display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
     gap:6px!important;margin:0!important;padding:0!important;
@@ -655,6 +658,15 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   #bkWordCard{display:none!important}
   /* 横屏下 1× 与 横屏读 按钮不必常驻（倍速在听书浮层里） */
   #bkRate,#bkFull{display:none!important}
+  /* ★ 2026-12-05 用户建议：整本听移到右上角（与左上「回书架」对称），
+     底部工具条只留「听整句 / 看中文」，更宽松 */
+  #bkReadAll{position:fixed!important;right:10px!important;top:6px!important;
+    left:auto!important;bottom:auto!important;z-index:62!important;
+    padding:4px 11px!important;font-size:.72rem!important;min-height:0!important;
+    border-radius:999px!important;box-shadow:0 2px 8px rgba(0,0,0,.12)!important;
+    opacity:.9!important;white-space:nowrap!important}
+  /* 顶部书名行右侧也给整本听留位，长标题不压按钮 */
+  .ph-stage-head{margin-right:96px!important}
 }
 
 /* ---------- ② 竖屏：工具条一行 3 个，正文占满 ---------- */
