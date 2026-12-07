@@ -154,7 +154,7 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
   function cur(){return Q[i];}
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function slug(w){return String(w).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
-  function optAudio(o){ return (o&&o.w!==undefined)?('audio-opt/'+slug(o.w)+'.wav'):null; }
+  function optAudio(o){ return (o&&o.w!==undefined)?('../audio/'+slug(o.w)+'.mp3'):null; }
 
   /* ---------- 词图与选项内容（和主站 iconOf 同口径：自绘图优先，其次词库 emoji） ---------- */
   function picOf(w){ var k=String(w==null?'':w).toLowerCase();
@@ -207,8 +207,8 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
 
   /* ---------- 音频 ---------- */
   function src(it){
-    var dir = (it.u.lv === 1) ? 'audio-l1all' : ('audio-l'+it.u.lv);
-    return dir+'/'+it.u.id+'_'+(it.trk.id||'t1')+'.mp3?v=12';
+    /* 2026-12-07 修复：交付包把 500 关音轨统一放在 listen/audio/，旧 demo 的 audio-lN/ 目录并不存在 */
+    return 'audio/'+it.u.id+'_'+(it.trk.id||'t1')+'.mp3?v=13';
   }
   function enOf(it){return (it.trk.segs||[]).map(function(s){return s.en||'';}).join(' ').trim();}
   function stopAll(){ try{audio.pause();}catch(e){} try{optA.pause();}catch(e){} clearTimeout(segT); }
