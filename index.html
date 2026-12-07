@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="css/style.css?v=63" onerror="this.onerror=null;this.href='css/style.css?v=63&amp;retry=1'">
 <style>
 /* 2026-12-02 真正的首页：导航「首页」以前和「学习」都指向 learn.html，点了没反应 */
-.home-wrap{max-width:720px;margin:0 auto;padding:10px 12px 90px}
+/* 首页没有底部导航，底部留白不必预留 90px；收紧到 24px 让 7 张卡一屏放下 */
+.home-wrap{max-width:720px;margin:0 auto;padding:10px 12px 24px}
 .home-hero{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;
   background:linear-gradient(135deg,#E8F7FF,#FFF3E4);margin-bottom:14px}
 .home-hero img{width:56px;height:56px;flex:none}
@@ -32,7 +33,14 @@
 .home-card.c4{background:#F3EEFF}
 .home-card.c5{background:#FFF6E0}
 .home-card.c6{background:#FFECF0}
-@media (min-width:560px){.home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 听力馆：底部占满整行的横幅卡，6 宫格 + 1 横条更整齐，也突出这个新馆 */
+.home-card.c7{background:linear-gradient(120deg,#E4F0FF,#DCEBFF);grid-column:1/-1;
+  flex-direction:row;gap:14px;min-height:0;padding:12px 18px;justify-content:flex-start}
+.home-card.c7 .hi{font-size:2rem;margin:0}
+.home-card.c7 b{font-size:1.05rem;margin:0 0 2px}
+.home-card.c7 small{font-size:.76rem}
+@media (min-width:560px){.home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home-card.c7{grid-column:1/-1}}
 </style>
 <style>
 /* 2026-12-02 首页修正：卡片按视口算宽，避免右侧被裁；增高填满屏幕 */
@@ -42,8 +50,12 @@
   .home-grid{width:100%!important;max-width:100%!important;
     grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
   .home-card{min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
-    min-height:calc((100vh - 250px)/3)!important;padding:10px 6px!important;overflow:hidden!important}
+    /* 7 张卡片 2 列 4 行；行高按 4 行均分，整屏刚好放下不用滚 */
+    min-height:calc((100vh - 250px)/4)!important;padding:8px 6px!important;overflow:hidden!important}
+  .home-card .hi{font-size:1.7rem!important;margin-bottom:4px!important}
   .home-card small{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;max-width:100%!important}
+  .home-card.c7{min-height:72px!important;flex-direction:row!important;padding:10px 16px!important}
+  .home-card.c7 .hi{font-size:2rem!important;margin:0!important}
   .home-tip{max-width:100%!important;box-sizing:border-box!important;overflow:hidden!important;line-height:1.45!important}
 }
 </style>
@@ -304,6 +316,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
     <a class="home-card c4" href="read.html"><span class="hi">📚</span><b>读书馆</b><small>120 本分级读物</small></a>
     <a class="home-card c5" href="grammar.html"><span class="hi">🏭</span><b>句子工厂</b><small>把句子造出来</small></a>
     <a class="home-card c6" href="games.html"><span class="hi">🎡</span><b>游戏乐园</b><small>边玩边复习</small></a>
+    <a class="home-card c7" href="listen/"><span class="hi">🎧</span><b>听力馆</b><small>500 关 · 先听后选，练出好耳朵</small></a>
   </div>
 </main>
 

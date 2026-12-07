@@ -227,7 +227,8 @@ main > .hero .sub{margin:3px 0 0;font-size:.72rem;line-height:1.5}
   #bkWordCard{display:none!important}
   /* 弹性高度：reader 撑满视口，正文自动填充剩余空间（硬算 calc 曾多出 47px） */
   #reader{box-sizing:border-box!important;height:100vh!important;max-height:100vh!important;
-    display:flex!important;flex-direction:column!important;
+    /* ★ 2026-12-07：同竖屏，去掉 !important 让内联 display:none 生效（书架/测试态才藏得住） */
+    display:flex;flex-direction:column!important;
     padding:0 0 52px!important;margin:0!important;overflow:hidden!important}
   .ph-stage-head{flex:0 0 auto!important}
   .bk-stage{flex:1 1 auto!important;min-height:0!important;margin:0!important;padding:0!important;
@@ -734,7 +735,10 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   /* 标题 + 正文 + 词卡作为一个整体垂直居中，空白均匀落在上下，不在中间断裂 */
   #reader{box-sizing:border-box!important;
     height:calc(100dvh - 154px)!important;max-height:calc(100dvh - 154px)!important;
-    display:flex!important;flex-direction:column!important;justify-content:center!important;
+    /* ★ 2026-12-07：这里原来是 display:flex!important，会盖掉内联的 style="display:none"，
+       导致书架页 reader 被误判为可见、底栏消失，且读完书测试时正文藏不掉（题目接在下面）。
+       去掉 !important 后内联样式优先，阅读/测试/书架三态都正确。 */
+    display:flex;flex-direction:column!important;justify-content:center!important;
     overflow:hidden!important;padding:0!important;margin:0!important;gap:8px!important}
   /* ★ 用户反馈「竖屏不如之前好看、布局不行」：
      原来 justify-content:center 让正文卡缩在中间、上下各一大片空白。
@@ -764,6 +768,10 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   /* 听书浮层上移，避开两行按钮 */
   #bkListenBar{bottom:120px!important}
 }
+/* ★ 2026-12-07 读完书→独立答题：测试态强制隐藏正文，覆盖竖屏 #reader 的 display:flex!important。
+   没有这条，点「读后小测」后 reader 藏不掉，题目就接在书页下面（V91 无此问题）。 */
+body.quiz-open #reader{display:none!important}
+body.quiz-open .bottom-nav{display:none!important}
 </style>
 
 </head>
@@ -1359,10 +1367,14 @@ function prewarm() {
 
 /* ============ 读后小测 ============ */
 /* 2026-12-03.84 横屏答题退出：从全屏答题回到正文 */
-function closeQuiz(){ try{ document.getElementById('quiz').style.display='none';document.getElementById('reader').style.display=''; }catch(e){} }
+function closeQuiz(){ try{ document.body.classList.remove('quiz-open'); document.getElementById('quiz').style.display='none';document.getElementById('reader').style.display=''; }catch(e){} }
 
 function startQuiz() {
   QUIZI = 0; QUIZ_OK = 0;
+  /* ★ 2026-12-07 修复「测试题接在书页下面」：竖屏 #reader 有 display:flex!important，
+     会盖掉内联的 display:none。改用 body.quiz-open 标记 + 强规则彻底隐藏正文，
+     读完书点「读后小测」才是真正独立的答题页（回到 V91 的阅读→测试流程）。 */
+  document.body.classList.add('quiz-open');
   document.getElementById('reader').style.display = 'none';
   document.getElementById('quiz').style.display = '';
   paintQuiz();
@@ -1436,6 +1448,7 @@ function finishBook() {
 }
 
 function backShelf() {
+  document.body.classList.remove('quiz-open');
   document.querySelector('.hero').classList.remove('compact');
   document.getElementById('shelf').style.display = '';
   document.getElementById('reader').style.display = 'none';
@@ -1483,7 +1496,9 @@ renderShelf();
 (function(){
   function sync(){
     var r=document.getElementById('reader');
-    var on=!!(r&&getComputedStyle(r).display!=='none');
+    /* ★ 2026-12-07：is-reading 只表示「正在读书」。
+       测试态（quiz-open）也不算读书，底栏一样收起。 */
+    var on=!!(r&&getComputedStyle(r).display!=='none')&&!document.body.classList.contains('quiz-open');
     document.body.classList.toggle('is-reading',on);
   }
   function boot(){
