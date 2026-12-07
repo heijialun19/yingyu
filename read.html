@@ -768,10 +768,28 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   /* 听书浮层上移，避开两行按钮 */
   #bkListenBar{bottom:120px!important}
 }
-/* ★ 2026-12-07 读完书→独立答题：测试态强制隐藏正文，覆盖竖屏 #reader 的 display:flex!important。
-   没有这条，点「读后小测」后 reader 藏不掉，题目就接在书页下面（V91 无此问题）。 */
+/* ★ 2026-12-07.97 读完书→独立答题：测试页改成全屏覆盖层，从结构上杜绝「题目接在书页下面」。
+   旧做法只隐藏 reader，但竖屏/横屏 CSS 里的 display:flex!important 会反复盖掉内联 display:none。
+   现在：正文 + 词卡 + 翻页条 + 工具条全部按 body.quiz-open 强隐藏，quiz 自己 fixed 铺满视口。 */
 body.quiz-open #reader{display:none!important}
 body.quiz-open .bottom-nav{display:none!important}
+body.quiz-open header.hero,body.quiz-open header.nav,body.quiz-open footer{display:none!important}
+#quiz{position:fixed!important;inset:0!important;z-index:80!important;margin:0!important;
+  padding:calc(10px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom))!important;
+  height:100dvh!important;min-height:0!important;overflow-y:auto!important;background:#F4FAFF!important;
+  display:none;flex-direction:column;justify-content:center!important;align-items:stretch!important}
+#quiz[style*="display:none"],#quiz[style*="display: none"]{display:none!important}
+#quiz:not([style*="display:none"]):not([style*="display: none"]){display:flex!important}
+#quiz .bk-back{display:inline-flex!important;position:static!important;bottom:auto!important;
+  right:auto!important;left:auto!important;top:auto!important;margin:0 0 8px 2px!important;
+  padding:0!important;align-self:flex-start!important}
+#quiz .bk-back .btn{padding:5px 12px!important;font-size:.78rem!important;min-height:0!important;
+  border-radius:999px!important;box-shadow:none!important}
+#quiz #qBox{width:100%!important;max-width:none!important;margin:0!important}
+body.quiz-open #bkWordCard{display:none!important}
+/* ★ 读前页不显示「本册词卡」横条：内联 style.display=none 会被竖屏 #bkWordCard 的
+   display:flex!important 盖掉，改用 body class + !important 从源头隐藏。 */
+body.pre-reading #bkWordCard{display:none!important}
 </style>
 
 </head>
@@ -1158,6 +1176,7 @@ function openBook(id) {
 }
 
 function paintPage() {
+  try { document.body.classList.remove('pre-reading'); } catch (e) {}
   try { document.getElementById('bkWordCard').style.display = ''; } catch (e) {}
   const p = SEQ[PAGE];
   if (p && p.__pre) { paintPre(); return; }
@@ -1333,7 +1352,8 @@ function preArt(p) {
 }
 
 function paintPre() {
-  /* 预览页上方已有整组词卡，下方「本册词卡」列表重复且占 99px → 隐藏，保证一屏 */
+  /* 预览页上方已有整组词卡，下方「本册词卡」列表重复且占高 → 用 body class 强隐藏（内联 none 会被竖屏 !important 盖掉） */
+  try { document.body.classList.add('pre-reading'); } catch (e) {}
   try { document.getElementById('bkWordCard').style.display = 'none'; } catch (e) {}
   const stage = document.getElementById('bkStage');
   stage.innerHTML = `
@@ -1368,6 +1388,8 @@ function prewarm() {
 /* ============ 读后小测 ============ */
 /* 2026-12-03.84 横屏答题退出：从全屏答题回到正文 */
 function closeQuiz(){ try{ document.body.classList.remove('quiz-open'); document.getElementById('quiz').style.display='none';document.getElementById('reader').style.display=''; }catch(e){} }
+/* ★ 2026-12-07.97：qBack 统一走 closeQuiz，确保移除 quiz-open（旧代码漏掉→正文一直被隐藏） */
+
 
 function startQuiz() {
   QUIZI = 0; QUIZ_OK = 0;
@@ -1458,10 +1480,7 @@ function backShelf() {
 }
 
 document.getElementById('bkBack').onclick = backShelf;
-document.getElementById('qBack').onclick = () => {
-  document.getElementById('reader').style.display = '';
-  document.getElementById('quiz').style.display = 'none';
-};
+document.getElementById('qBack').onclick = closeQuiz;
 
 /* ============ 启动：支持 read.html#bN 直开某本书 ============ */
 renderShelf();

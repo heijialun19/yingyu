@@ -26,8 +26,9 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
 .iconbtn:active{transform:scale(.95)}
 .mid{flex:1;min-width:0}.cnt{font-size:.78rem;color:var(--ink2);font-weight:700;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--mint),var(--lake));transition:width .35s}
-.stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:6px 0;overflow-y:auto}
-.play{flex:0 0 auto;width:104px;height:104px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 50% 35%,#9FE3FF,#4EC5F1);color:#fff;font-size:34px;font-weight:900;display:grid;place-items:center;box-shadow:0 10px 24px rgba(78,197,241,.45),0 4px 0 rgba(45,49,66,.12);transition:transform .12s}
+.stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:4px 0;overflow-y:auto}
+/* 2026-12-07.97 一屏化：播放按钮 104→76px，给长文本选项腾出高度 */
+.play{flex:0 0 auto;width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 50% 35%,#9FE3FF,#4EC5F1);color:#fff;font-size:28px;font-weight:900;display:grid;place-items:center;box-shadow:0 8px 18px rgba(78,197,241,.42),0 4px 0 rgba(45,49,66,.12);transition:transform .12s}
 .play:active{transform:scale(.94)}
 .hint{color:var(--ink2);font-size:.86rem;text-align:center;min-height:1.2em;padding:0 4px}
 .refpic{display:none;place-items:center;width:104px;height:104px;border-radius:24px;background:#fff;border:3px solid var(--sky2);box-shadow:0 5px 0 rgba(45,49,66,.08)}
@@ -44,9 +45,15 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
 .sub .sl.on{color:#136E92;background:#E4F4FF;font-size:1.16rem;font-weight:900;transform:scale(1.02)}
 .sub .sl .cn{display:block;font-size:.8rem;color:#9AA3B2;font-weight:500;margin-top:1px}
 .qq{width:100%;max-width:460px;text-align:center;font-size:1rem;font-weight:800;color:var(--ink);line-height:1.35;min-height:1.3em}
-.qbody{width:100%;max-width:460px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.opts{display:flex;gap:12px;width:100%;justify-content:center;flex-wrap:wrap}
-.opt{position:relative;min-width:100px;min-height:100px;padding:10px 8px;border-radius:22px;border:3px solid var(--sky2);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 5px 0 rgba(45,49,66,.08);transition:.12s;font:inherit;color:var(--ink)}
+.qbody{width:100%;max-width:460px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.opts{display:flex;gap:8px;width:100%;justify-content:center;flex-wrap:wrap}
+.opt{position:relative;min-width:100px;min-height:88px;padding:9px 8px;border-radius:20px;border:3px solid var(--sky2);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 4px 0 rgba(45,49,66,.08);transition:.12s;font:inherit;color:var(--ink)}
+/* 2026-12-07.97 纯文本长选项（六年级阅读题）：改横向整行卡片，一屏放得下、不再截断 */
+.opts.textopts{flex-direction:column;flex-wrap:nowrap;gap:7px}
+.opts.textopts .opt{width:100%;min-height:0;min-width:0;flex-direction:row;justify-content:flex-start;
+  align-items:center;text-align:left;gap:10px;padding:9px 12px 9px 40px;border-radius:14px}
+.opts.textopts .opt .num{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.8rem}
+.opts.textopts .opt .txt{font-size:.9rem;line-height:1.3;text-align:left;flex:1}
 .opt:active{transform:translateY(1px)}
 .opt .pic{width:64px;height:64px;display:grid;place-items:center;font-size:50px;line-height:1}
 .wsvg{display:block;width:100%;height:100%}
@@ -276,15 +283,22 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
     return Math.min(best,segs.length-1);
   }
   function stopAll(){ try{audio.pause();}catch(e){} try{optA.pause();}catch(e){} clearTimeout(segT); }
+  /* 2026-12-07.97 高年级语速：合成音轨已固化 speed，只能在播放端用 playbackRate 降速。
+     L8-L10 统一 0.86（实测 ≈0.78，与 L5 舒适区一致）；低年级保持原速。 */
+  function rateOf(it){ return (it && it.u && it.u.lv>=8) ? 0.86 : 1; }
   function play(){ if(!cur())return; clearTimeout(segT); audio.currentTime=0;
+    try{ audio.playbackRate=rateOf(cur()); }catch(e){}
     if(subOn) highlightSub(0);
     var p=audio.play();
     if(p&&p.catch){ p.catch(function(){ $('hint').textContent='浏览器拦了自动播放，点一下 ▶'; }); }
   }
   function playSeg(idx){ var it=cur(); var c=(it.trk.cues||[])[idx]; if(!c){play();return;}
     if(subOn) highlightSub(idx);
+    var rate=rateOf(it); try{ audio.playbackRate=rate; }catch(e){}
     audio.currentTime=(c[0]||0)/1000; audio.play().catch(function(){});
-    clearTimeout(segT); segT=setTimeout(function(){try{audio.pause();}catch(e){}}, Math.max(300, ((c[1]||c[0])-c[0])+250)); }
+    /* 定时器按「墙钟时间」算：降速后同一段音频实际播得更久，需除以 rate，否则会提前截断 */
+    clearTimeout(segT); segT=setTimeout(function(){try{audio.pause();}catch(e){}},
+      Math.max(300, ((((c[1]||c[0])-c[0])+250)/rate))); }
   function evOf(q){ if(!q) return 0; if(Array.isArray(q.ev)) return q.ev[0]||0; return (typeof q.ev==='number')?q.ev:0; }
   function speakOpt(o){ var so=optAudio(o); if(!so) return;
     try{audio.pause();}catch(e){}
@@ -325,6 +339,11 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
     $('cnt').textContent='第'+it.u.lv+'站 · '+(ST[it.u.lv]||'')+' ｜ 第'+it.u.seq+'关 '+(it.qi+1)+'/'+it.uq;
     $('bar').style.width=Math.round(i/Q.length*100)+'%';
     $('sub').innerHTML=subHTML(it); $('sub').className='sub'+(subOn?' on':'');
+    /* 2026-12-07.97 高年级语速回归舒适区：音轨按 speed 合成（L9=0.91 偏快），
+       数据里的 speed 是合成参数、已固化进 mp3，不能再合成。这里用 playbackRate 在播放端
+       把 L8-L10 的实测语速降到 ≈0.78（与 L5 相近），孩子才听得清、跟得上字幕。
+       注意：cue 时间轴按原音频时长，playbackRate 变慢后字幕高亮会自动跟着 currentTime 对齐。 */
+    try { audio.playbackRate = rateOf(it); } catch(e){}
     audio.src=src(it);
     $('qq').textContent=q.q||'';
     body.innerHTML='';
@@ -346,6 +365,13 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
   /* --- 选择题 --- */
   function renderChoice(it,body){
     var q=it.q, box=document.createElement('div'); box.className='opts';
+    /* 2026-12-07.97 一屏化：选项全是纯文字（无图/无喇叭）且偏长时，用整行卡片布局，
+       避免 3 个大方块竖排把第三项顶出屏幕。图卡题（数字/颜色/方位/人物）保持原样。 */
+    var allText=(q.opts||[]).length>0 && (q.opts||[]).every(function(o){
+      return o && (o.t!==undefined||o.n!==undefined||o.who!==undefined||o.tf!==undefined) &&
+        o.w===undefined && o.ws===undefined && o.clock===undefined && o.color===undefined && o.pos===undefined; });
+    var longest=Math.max.apply(null,(q.opts||[]).map(function(o){return String(o&&(o.t||o.n||o.who)||'').length;}).concat([0]));
+    if(allText && longest>9) box.className='opts textopts';
     (q.opts||[]).forEach(function(o,idx){
       var b=document.createElement('button'); b.className='opt'; b.type='button';
       b.setAttribute('aria-label', optAria(o));
