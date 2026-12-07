@@ -42,6 +42,7 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
 .opt{position:relative;min-width:100px;min-height:100px;padding:10px 8px;border-radius:22px;border:3px solid var(--sky2);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 5px 0 rgba(45,49,66,.08);transition:.12s;font:inherit;color:var(--ink)}
 .opt:active{transform:translateY(1px)}
 .opt .pic{width:64px;height:64px;display:grid;place-items:center;font-size:50px;line-height:1}
+.wsvg{display:block;width:100%;height:100%}
 .opt .pic svg{width:100%;height:100%;display:block}
 .opt .pic img{width:100%;height:100%;object-fit:contain;display:block}
 .opt .txt{font-size:.95rem;font-weight:800;line-height:1.25;text-align:center;padding:0 2px}
@@ -139,6 +140,9 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
 <script src="data-all.js?v=93"></script>
 <script src="optpics.js?v=93"></script>
 <script src="optimg.js?v=93"></script>
+<!-- 主站单词镇同款 emoji 矢量图库（异步，不阻塞首屏）：让数字键帽/词图在任何系统都彩色一致 -->
+<script src="../svg/emoji-core.js?v=3" async></script>
+<script src="../svg/emoji-svg.js?v=6" async></script>
 <script>
 (function(){
   'use strict';
@@ -162,13 +166,26 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
   function slug(w){return String(w).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
   function optAudio(o){ return (o&&o.w!==undefined)?('../audio/'+slug(o.w)+'.mp3'):null; }
 
-  /* ---------- 词图与选项内容（和主站 iconOf 同口径：自绘图优先，其次词库 emoji） ---------- */
+  /* ---------- 词图与选项内容（与主站单词镇 iconOf 完全同口径） ----------
+     ★ 2026-12-07 修复：原来 OPT_IMG（AI 生成的 PNG）优先，数字被画成「1 个苹果、
+       2 个苹果……20 个苹果」要孩子去数，风格也和主站不一致，个别 PNG 还空白/裁切。
+       主站单词镇的数字是自绘数字卡（11-20，直接写数字）和 emoji 数字键帽（1-10），
+       都不用数。这里改回主站口径：OPT_PIC（自绘 SVG + 词库 emoji）优先，
+       AI PNG 只作最后兜底（正常情况下 281 个选项词已被 OPT_PIC 全覆盖）。 */
   function picOf(w){ var k=String(w==null?'':w).toLowerCase();
-    return (window.OPT_IMG&&window.OPT_IMG[k])||(window.OPT_PIC&&window.OPT_PIC[k])||null; }
+    return (window.OPT_PIC&&window.OPT_PIC[k])||(window.OPT_IMG&&window.OPT_IMG[k])||null; }
+  /* emoji → 内置矢量图（和主站 emojiSvgFor 同口径：去 U+FE0F 变体符再查图库）。
+     图库异步加载，晚到不影响：下一次渲染会重新取。没图就退回字体字形。 */
+  function emoSVG(e){
+    var k=String(e||'').replace(/️/g,'');           // 去变体选择符：1️⃣→1⃣、🛏️→🛏
+    if(window.WORD_EMOJI&&window.WORD_EMOJI[k]) return window.WORD_EMOJI[k];
+    return ''; }
   function picHTML(w){ var p=picOf(w);
     if(!p) return '<span class="txt">'+esc(w)+'</span>';
     if(p.indexOf('img/')===0) return '<img alt="" src="'+esc(p)+'">';
     if(p.indexOf('<svg')===0) return p;
+    var sv=emoSVG(p);
+    if(sv) return '<span class="wsvg">'+sv+'</span>';
     return esc(p); }
   function colorHTML(c){ var k=String(c||'').toLowerCase();
     return '<span class="chip" style="background:'+(COL[k]||'#fff')+'"></span>'; }
