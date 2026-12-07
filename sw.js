@@ -6,7 +6,7 @@
      （听过一次就永久零网络；重建音频时换一个缓存名，activate 里删掉旧的那个）
    - 外站请求：v8 起站内不再有任何第三方发音请求，这里也就不再为它留分支。
      历史遗留的 opaque 缓存会在 activate 时随旧缓存一起清掉。 */
-const CACHE = 'birdie-abc-v350';
+const CACHE = 'birdie-abc-v351';
 const AUDIO_CACHE = 'birdie-audio-v7';   // 每次重做音频换新名，旧的在 activate 里删掉
 /* 绘本插画单独一个缓存（2026-11-21.2）：① 图片按同名文件原地重画，改一张不该让全站重下；
    ② 同源静态资源是「缓存优先」，图片留在 CACHE 里就永远刷不到新图 —— 所以重画一批
@@ -134,7 +134,11 @@ self.addEventListener('fetch', e => {
     /* ★ 2026-12-07：听力馆是独立子应用，缓存优先会让老用户一直拿到引用旧音频
        路径的旧 HTML（表现为「点了没声音」），这里对 /listen/ 导航强制回源。 */
     const listenNav = url.pathname.indexOf('/listen/') >= 0;
-    const force = forceNav.has(url.pathname) || listenNav;
+    /* ★ 2026-12-07.97：读书馆同样加入强制回源。read.html 是缓存优先的高频页，
+       老用户会一直拿缓存里的旧 HTML（旧 CSS/JS），反复出现「改动没生效」。
+       强制回源 + 断网回落缓存，既保证正确性又保留离线兜底。 */
+    const readNav = /\/read\.html$/.test(url.pathname);
+    const force = forceNav.has(url.pathname) || listenNav || readNav;
     if (force) forceNav.delete(url.pathname);
     const cacheP = caches.open(CACHE);
     const netP = fetch(e.request).then(res => {
