@@ -40,6 +40,8 @@
 
 .ln-group{margin:14px 0 8px;font-size:.72rem;font-weight:800;color:#6B7385;letter-spacing:2px}
 .ln-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+/* 2026-12-07 听力馆：主区第 5 张（单数）跨两列成横幅，突出新功能 */
+#lnMain>.ln-card:last-child:nth-child(odd){grid-column:1/-1}
 .ln-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:9px 10px 8px;
   background:#fff;border:1px solid #E9EEF6;border-radius:20px;box-shadow:0 2px 8px rgba(24,39,75,.05);
   cursor:pointer;font:inherit;color:inherit;text-align:left;transition:transform .15s;min-height:132px}
@@ -434,6 +436,8 @@ renderNav('learn'); renderDecor();
     letters: { e:'🏝️', n:'字母岛', d:`${lN}/26 个字母`, href:'letters.html', now:lN, all:26 },
     read:    { e:'📚', n:'读书馆', d:'120 本分级读物', href:'read.html',
                now:0, all:0, tip:'从 28 词读到 212 词' },
+    listen:  { e:'🎧', n:'听力馆', d:'500 关 · 10 站', href:'listen/',
+               now:0, all:0, tip:'听音辨物到毕业考 · 听力启蒙 + 考试帮手' },
     pep:     { e:'🏫', n:'人教课本', d:'3-6 年级逐单元同步', href:'pep.html', now:0, all:0, tip:'跟着课本一课一课' },
     getsmart:{ e:'🎓', n:'Get Smart', d:gsLevelProgress(), href:'getsmart.html', now:0, all:0, tip:'外教课本同步' },
     powerup: { e:'🚀', n:'Power Up', d:'剑桥体系 · 6 级 54 课 + 复习', href:'powerup.html',
@@ -462,7 +466,7 @@ renderNav('learn'); renderDecor();
     const st = (Store.d.streak && Store.d.streak.count) || 0;
     metaEl.textContent = ((pf && pf.name) || '小朋友') + ' · 掌握 ' + wn + ' 词 · 🔥 连续 ' + st + ' 天';
   }
-  document.getElementById('lnMain').innerHTML = ['words','phonics','letters','read'].map(card).join('');
+  document.getElementById('lnMain').innerHTML = ['words','phonics','letters','read','listen'].map(card).join('');
   document.getElementById('lnMore').innerHTML = ['pep','getsmart','powerup','grammar'].map(card).join('');
 
   maybeShowInstallHint();
