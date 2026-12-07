@@ -133,7 +133,7 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
 <div id="start"><div class="box">
   <h1>听力馆 · 500 关</h1>
   <p>先听，再选；顶部可以切换 1–10 站。</p>
-  <button class="go" id="go">▶ 开始</button>
+  <button class="go" id="go" disabled style="opacity:.65">正在加载 500 关…</button>
 </div></div>
 
 <script src="data-all.js?v=93"></script>
@@ -143,6 +143,12 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
 (function(){
   'use strict';
   var D = window.LISTEN_ALL ? {units: window.LISTEN_ALL} : (window.LISTEN_DEMO || {units:[]});
+  /* 数据脚本是同步加载的：走到这里说明 1.28MB 的 500 关数据已就位，放行开始按钮。
+     之前按钮一直可点但事件还没绑，用户狂点没反应，误以为「没声音」。 */
+  (function(){ var g=document.getElementById('go');
+    if(g){ g.disabled=false; g.style.opacity=''; g.textContent='▶ 开始'; }
+    var c=document.getElementById('cnt'); if(c) c.textContent='准备就绪 · 500 关';
+  })();
   var ST = {1:'一年级',2:'一~二年级',3:'二~三年级',4:'三年级',5:'三~四年级',6:'四年级',7:'五年级',8:'五~六年级',9:'六年级',10:'六年级·毕业考'};
   var COL = {red:'#FF5252',yellow:'#FFD93D',blue:'#4EC5F1',green:'#6BCB77',black:'#2D3142',white:'#FFFFFF',brown:'#A97142',pink:'#FF9EBB',purple:'#9B6BFF',orange:'#FF9F43',grey:'#9AA3B2',gray:'#9AA3B2'};
   var units = (D.units||[]).slice().sort(function(a,b){return (a.lv-b.lv)||(a.seq-b.seq);});

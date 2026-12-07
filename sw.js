@@ -131,7 +131,10 @@ self.addEventListener('fetch', e => {
   if (e.request.mode === 'navigate') {
     /* 点过「有新版本」后的这一次导航强制回源：缓存里的旧 HTML 引用旧 ?v=，
        不绕开它就永远追不上新 BUILD。缓存条目本身一个都不删（离线兜底留着）。 */
-    const force = forceNav.has(url.pathname);
+    /* ★ 2026-12-07：听力馆是独立子应用，缓存优先会让老用户一直拿到引用旧音频
+       路径的旧 HTML（表现为「点了没声音」），这里对 /listen/ 导航强制回源。 */
+    const listenNav = url.pathname.indexOf('/listen/') >= 0;
+    const force = forceNav.has(url.pathname) || listenNav;
     if (force) forceNav.delete(url.pathname);
     const cacheP = caches.open(CACHE);
     const netP = fetch(e.request).then(res => {
