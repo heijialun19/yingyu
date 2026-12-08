@@ -296,9 +296,11 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
     var box=$('sub'); if(!box) return;
     var lines=box.querySelectorAll('.sl');
     for(var k=0;k<lines.length;k++) lines[k].classList.toggle('on',k===idx);
-    var cur=lines[idx]; if(cur&&box.scrollTop>=0&&idx>0){
-      try{ box.scrollTop=cur.offsetTop-box.offsetTop-4; }catch(e){}
-    }
+    var cur=lines[idx]; if(!cur) return;
+    /* 第一句必须回到顶部：长句关卡字幕会跟随当前句滚动，若不归零，
+       第一句会停在可视区上方（用户看到的「第一句不显示」就是这个）。 */
+    if(idx<=0){ box.scrollTop=0; return; }
+    try{ box.scrollTop=cur.offsetTop-box.offsetTop-4; }catch(e){}
   }
   function curSegByTime(t){
     var it=cur(); if(!it) return -1;
@@ -379,6 +381,9 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
     $('cnt').textContent='第'+it.u.lv+'站 · '+(ST[it.u.lv]||'')+' ｜ 第'+it.u.seq+'关 '+(it.qi+1)+'/'+it.uq;
     $('bar').style.width=Math.round(i/Q.length*100)+'%';
     $('sub').innerHTML=subHTML(it); $('sub').className='sub'+(subOn?' on':'');
+    /* ★ 换题必须把字幕滚回顶部。innerHTML 重建后 scrollTop 不会自动归零，
+       上一题若滚到第 8 句，新题的第一句就落在可视区外 —— 长句关卡尤其明显（用户报的「第一句不显示」）。 */
+    try{ $('sub').scrollTop=0; }catch(e){}
     /* 2026-12-07.97 高年级语速回归舒适区：音轨按 speed 合成（L9=0.91 偏快），
        数据里的 speed 是合成参数、已固化进 mp3，不能再合成。这里用 playbackRate 在播放端
        把 L8-L10 的实测语速降到 ≈0.78（与 L5 相近），孩子才听得清、跟得上字幕。
