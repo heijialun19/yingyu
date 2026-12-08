@@ -150,6 +150,21 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
 .cell.here{border-color:var(--lake);background:#E9F7FF}
 .cell .tick{position:absolute;top:-7px;right:-3px;font-size:.88rem}
 .cell:active{transform:translateY(1px)}
+/* ★ 2026-12-08：桌面端（>560px）原来 #app/#start 都锁死 520px，在 1440px 屏上
+   只占中间一小条（用户报「听力馆启动面铺不满屏幕」）。放宽到 1040px，
+   关卡网格 5→10 列，启动页一眼能看到更多关。移动端规则不变。 */
+@media (min-width:561px){
+  #app,#start{max-width:1040px!important}
+  .grid{grid-template-columns:repeat(10,minmax(0,1fr))!important;max-width:100%!important}
+  .cell{aspect-ratio:auto!important;min-height:74px!important}
+  .cell b{font-size:1.05rem!important}
+  .cell small{font-size:.62rem!important}
+  .pick-hd h1{font-size:1.6rem!important}
+  .lvpick b{font-size:.86rem!important;padding:10px 0!important}
+  .sub,.qq,.qbody{max-width:720px!important}
+  .play{width:88px!important;height:88px!important}
+  .stage{gap:12px!important}
+}
 </style>
 </head>
 <body>

@@ -39,8 +39,18 @@
 .home-card.c7 .hi{font-size:2rem;margin:0}
 .home-card.c7 b{font-size:1.05rem;margin:0 0 2px}
 .home-card.c7 small{font-size:.76rem}
-@media (min-width:560px){.home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .home-card.c7{grid-column:1/-1}}
+/* ★ 2026-12-08：桌面端原来容器 720px + 3 列，在 1440px 屏上只占中间一小条、
+   两侧各留 360px 空白，用户报「电脑端网页整体太小、点不动」（空白处点当然没反应）。
+   放宽到 1120px、改 4 列，卡片更大更铺得开；移动端的 max-width:100% 规则不受影响。 */
+@media (min-width:560px){
+  .home-wrap{max-width:1120px!important}
+  .home-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+  .home-card{min-height:160px!important}
+  .home-card .hi{font-size:2.6rem!important}
+  .home-card b{font-size:1.1rem!important}
+  .home-hero h1{font-size:1.5rem!important}
+  .home-card.c7{grid-column:1/-1}
+}
 </style>
 <style>
 /* 2026-12-02 首页修正：卡片按视口算宽，避免右侧被裁；增高填满屏幕 */
