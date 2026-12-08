@@ -654,7 +654,9 @@ function renderPoints(uid) {
         const all = (u.lv && u.lv.units) || [];
         const ix = all.findIndex(x => x.id === u.id);
         const nx = ix >= 0 ? all[ix + 1] : null;
-        return nx ? `<button class="btn big" style="background:#E9F7FF;color:#2F6EA8" onclick="startPoints('${nx.id}')">➡️ 下一单元：${esc(nx.title)}</button>` : '';
+        /* ★ 2026-12-08 修：这里原来写的是 startPoints() —— 本页从来没有这个函数（只有 renderPoints），
+           点下去抛 ReferenceError，按钮完全没反应。用户报的「下一单元点了没反应」就是它。 */
+        return nx ? `<button class="btn big" style="background:#E9F7FF;color:#2F6EA8" onclick="renderPoints('${nx.id}')">➡️ 下一单元：${esc(nx.title)}</button>` : '';
       })()}
     </div>
     `;

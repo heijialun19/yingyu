@@ -626,9 +626,9 @@ function gMemory(pool) {
       if (seen.has(k)) continue;
       seen.add(k);
       picks.push(w);
-      /* ★ 2026-11-25.18：4 对 8 张在 390×844 上只能占半屏（卡片 73×88），
-         下半屏空 300px。改 6 对 12 张、4 列 3 行，卡片回到正方形、整屏填满。 */
-      if (picks.length >= 6) break;
+      /* ★ 2026-12-08：用户反馈 6 对 12 张对小孩子太难（一次要记住 12 个位置），
+         改回 4 对 8 张、4 列 2 行。留白由 .mem-grid 的 align-content:center 居中消化。 */
+      if (picks.length >= 4) break;
     }
     if (!picks.length) { toast('这一批词没有配图，换一批试试～'); return; }
 

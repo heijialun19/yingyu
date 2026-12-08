@@ -121,44 +121,39 @@
 .gs-stage .gs-next .btn{padding:9px 16px;min-height:0;font-size:.86rem}
 </style>
 <style>
-/* 2026-12-04 语法页关卡布局重做：
-   11-28 那版把 23 关硬压成 4 列×85px、图标 18px、公式 .54rem —— 确实一屏放下了，
-   但挤成一团、图标小到看不清（用户反馈）。改成 2 列可读布局：图标 30px、
-   标题 .86rem、公式 .7rem，宁可纵向滚动也要看得清。
-   同时保留「卡片边界」——原来 border:0 + 浅底色会让相邻卡片糊在一起。 */
+/* 2026-11-28.54 语法页 23 关一屏（最后加载，压过 style.css 与内联） */
 @media (max-width:560px){
-  main{padding:8px 10px 60px!important;overflow-x:hidden!important}
-  main>.section, main section{padding:8px!important;margin:8px 0!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important}
+  main{padding:6px 8px 54px!important;overflow-x:hidden!important}
+  main>.section, main section{padding:6px!important;margin:5px 0!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important}
   .level-grid{
     display:grid!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:10px!important;width:100%!important;max-width:100%!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:5px!important;width:100%!important;max-width:100%!important;
     box-sizing:border-box!important;
   }
   .level-card{
-    padding:10px 9px!important;min-width:0!important;max-width:100%!important;
-    box-sizing:border-box!important;border-radius:16px!important;
-    border:1px solid rgba(120,160,200,.28)!important;
-    display:flex!important;flex-direction:column!important;align-items:flex-start!important;
-    min-height:0!important;word-break:break-word!important;
+    padding:5px 3px!important;min-width:0!important;max-width:100%!important;
+    overflow:hidden!important;box-sizing:border-box!important;
+    word-break:break-word!important;
   }
-  .level-card .le{font-size:30px!important;line-height:1.15!important;margin-bottom:2px!important}
-  .level-card .stars3{top:7px!important;right:8px!important;font-size:.66rem!important}
+  .level-card .le{font-size:18px!important;line-height:1.05!important}
   .level-card b{
-    font-size:.82rem!important;margin:2px 0 3px!important;line-height:1.25!important;
-    display:-webkit-box!important;-webkit-line-clamp:2!important;
+    font-size:.62rem!important;margin:1px 0!important;line-height:1.15!important;
+    /* ★ 2026-12-08：原来是 clamp 2 行 —— 412px 下每张卡只有 85px 宽，
+       「第 1 关 · 火车出发：谁 + 干什么」实测要 35px（3 行）、却被压成 23px（2 行），
+       用户看到的就是「字显示不全」。放到 3 行后卡片按内容自适应高度。 */
+    display:-webkit-box!important;-webkit-line-clamp:3!important;
     -webkit-box-orient:vertical!important;overflow:hidden!important;
     overflow-wrap:anywhere!important;
   }
   .level-card .formula{
-    font-size:.68rem!important;padding:3px 7px!important;line-height:1.35!important;
-    border-radius:8px!important;max-width:100%!important;
-    display:-webkit-box!important;-webkit-line-clamp:2!important;
-    -webkit-box-orient:vertical!important;overflow:hidden!important;
+    font-size:.54rem!important;padding:2px 3px!important;line-height:1.25!important;
     overflow-wrap:anywhere!important;
+    /* ★ 2026-12-08：公式同样 2 行装不下（实测 5 条被裁），放宽到 3 行 */
+    display:-webkit-box!important;-webkit-line-clamp:3!important;
+    -webkit-box-orient:vertical!important;overflow:hidden!important;
   }
-  .level-card>div[style*="font-size:.68rem"]{font-size:.62rem!important;margin-top:2px!important}
-  .level-card>div[style*="font-size:.72rem"]{font-size:.66rem!important;margin-top:3px!important}
+}
 </style>
 <style>
 /* 2026-11-30 通用防溢出：卡片内容一律不许越过卡片边框 */
@@ -233,9 +228,8 @@
 
 /* ---------- 句子工厂关卡：同样柔和填充 ---------- */
 .level-grid{gap:var(--sk-gap)!important}
-/* 2026-12-04：不再 border:0 —— 关卡卡需要细边界，否则相邻卡糊成一片 */
-.level-grid>*{border-radius:16px!important;box-shadow:var(--sk-sh-sm)!important;
-  border:1px solid rgba(120,160,200,.28)!important;background:var(--sk-c1)!important}
+.level-grid>*{border-radius:var(--sk-r)!important;box-shadow:var(--sk-sh)!important;
+  border:0!important;background:var(--sk-c1)!important}
 .level-grid>*:nth-child(6n+2){background:var(--sk-c2)!important}
 .level-grid>*:nth-child(6n+3){background:var(--sk-c3)!important}
 .level-grid>*:nth-child(6n+4){background:var(--sk-c4)!important}

@@ -429,7 +429,7 @@ const GRAMMAR_LEVELS = [
     gen:{ n:4, kinds:['likeChoice','buildLike'], themes:['fruit','food','animal1'] },
     items:[
       {type:'choice', prompt:'「我喜欢香蕉」哪个说法对？', options:['I like bananas.','I like banana.','Like I bananas.'], answer:0, zh:'I like bananas. 我喜欢香蕉。', explain:'喜欢很多东西时，单词加 s（bananas）。'} ]},
-  { id:'L9', stage:'s2', title:'这是我的家人：This is my __', emoji:'👨‍👩‍👧', formula:'This is my + 家人', stars:3,
+  { id:'L9', stage:'s2', title:'这是我的家人', emoji:'👨‍👩‍👧', formula:'This is my + 家人', stars:3,
     intro:'向朋友介绍家人！公式：This is my + 谁。my 的意思是"我的"。',
     chant:'伸出手指介绍忙 👉\nThis is my dad\nThis is my mom\n这是我的爸爸妈妈！',
     gen:{ n:4, kinds:['buildFamily','thisIs'], themes:['family','animal1'] },
@@ -462,14 +462,14 @@ const GRAMMAR_LEVELS = [
     items:[
       {type:'choice', prompt:'「这是一只狗吗？」怎么说？', options:['Is this a dog?','This is a dog?','Is this a dog.'], answer:0, zh:'Is this a dog?', explain:'is 提前 + 问号，才是真正的问句！'},
       {type:'choice', prompt:'「这是一个橙子吗？」怎么说？', options:['Is it an orange?','It is an orange?','Is it a orange?'], answer:0, zh:'Is it an orange?', explain:'orange 的第一个音是元音音，用 an；is 提前变问句。'} ]},
-  { id:'L14', stage:'s3', title:'有什么：There is / There are', emoji:'📦', formula:'There is + 一个 / There are + 多个', stars:3,
+  { id:'L14', stage:'s3', title:'有什么', emoji:'📦', formula:'There is + 一个 / There are + 多个', stars:3,
     intro:'说"某地有某物"！一个东西用 There is，多个东西用 There are。',
     chant:'有一个，There is 📦\n有许多，There are 📦📦\nis 是单数 are 是复\n数一数量再开口！',
     gen:{ n:3, kinds:['thereBe'], themes:['animal1','school','fruit'] },
     items:[
       {type:'choice', prompt:'「桌上有一本书」哪个说法对？', options:['There is a book on the desk.','There are a book on the desk.','There is book on desk.'], answer:0, zh:'There is a book on the desk.', explain:'一本书是单数，用 There is；还要记得 a 和 the。'},
       {type:'choice', prompt:'「包里有两支铅笔」哪个说法对？', options:['There is two pencils in the bag.','There are two pencils in the bag.','There are two pencil in bag.'], answer:1, zh:'There are two pencils in the bag.', explain:'两支是复数：There are + pencils。'} ]},
-  { id:'L15', stage:'s3', title:'正在做：am/is/are + ing', emoji:'🏃', formula:'谁 + is + doing', stars:3,
+  { id:'L15', stage:'s3', title:'正在做', emoji:'🏃', formula:'谁 + is + doing', stars:3,
     intro:'说"正在做"的事！公式：谁 + be动词 + 动词ing。The cat is eating. 小猫正在吃东西。',
     chant:'正在做，看现在 ⏱️\nis 加动词 ing\neat 变 eating 好神奇\n小猫 eating 喵喵喵！',
     gen:{ n:3, kinds:['doing'], themes:['animal1'] },
