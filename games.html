@@ -84,9 +84,11 @@
 <style>
 /* 2026-12-01.71 游戏页：卡片按屏幕高度长高，最后那条招牌位保持紧凑 */
 @media (max-width:560px) and (min-height:700px){
-  main{display:flex;flex-direction:column;min-height:calc(100vh - 84px);min-height:calc(100dvh - 84px)}
+  /* ★ 2026-12-08：原来 min-height 减 84px 给底栏，但底栏是 fixed 不占流内空间，
+     减了 84 就在内容底部凭空留白。改成占满整个视口高度。 */
+  main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;height:100dvh;padding-bottom:76px}
   .page-title{flex:0 0 auto}
-  main>#app{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+  main>#app{flex:1 1 auto!important;display:flex;flex-direction:column;min-height:0!important;height:auto!important}
   .game-grid{flex:1 1 auto;grid-template-rows:repeat(3,minmax(min-content,1fr)) auto;grid-auto-rows:auto;gap:10px!important}
   .game-grid .island{padding:12px 10px!important;min-height:0!important;justify-content:center}
   .game-grid .island .isl-emoji{font-size:clamp(30px,4.6vh,44px);margin:0 0 4px}
@@ -283,10 +285,17 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
    ③ 徽章墙图标撑出格子与文字交叉 → ★ 这是我上轮 height:100% 造成的，改回固定图标
    ============================================================ */
 
-/* ① 学习页：卡片不再拉高，紧凑一屏 */
-#app{flex:0 0 auto!important}
-.ln-grid{flex:0 0 auto!important;grid-auto-rows:auto!important}
-.ln-card{min-height:0!important;height:auto!important;padding:9px 7px 7px!important;
+/* ① 学习页：卡片不再拉高，紧凑一屏。
+   ★ 2026-12-08：原来是 '#app{flex:0 0 auto!important}' 无条件生效，
+     把游戏页的 main>#app{flex:1 1 auto} 也盖掉了 → 游戏卡片撑不满、底部空 168px。
+     限定只在含 .ln-grid 的学习页生效。 */
+/* 学习页卡片不拉伸由 .ln-grid 自己控制即可，不再全局锁定 #app */
+/* ★ 2026-12-08：学习页要在 App 可视区（含状态栏/底栏，比普通视口矮 ~80px）一屏放下，
+   进一步收紧行距与分组间距。 */
+.ln-grid{flex:0 0 auto!important;grid-auto-rows:auto!important;gap:6px!important}
+main>.section,.section{margin:5px 0!important;padding:8px 10px!important}
+.ln-group{margin:4px 2px 2px!important;font-size:.66rem!important}
+.ln-card{min-height:0!important;height:auto!important;padding:7px 6px 6px!important;
   justify-content:flex-start!important;gap:0!important}
 .ln-card .ce{width:28px!important;height:28px!important;font-size:16px!important;
   margin-bottom:2px!important;border-radius:9px!important}
@@ -535,7 +544,7 @@ function gListenStart(mode) {
     Flow.reset();                     // 新一题：作废上一题的自动推进（否则退出后会被拽回来）
     if (S.idx >= total) {
       addStars(S.score); sfx.win(); if (S.score >= 8) confetti();
-      $('#app').innerHTML = endCard('👂', `答对 ${S.score} / ${total}`, S.score);
+      $('#app').innerHTML = endCard('👂', `答对 ${S.score} / ${total}`, S.score, null, 'listen');
       return;
     }
     S.first = true;
@@ -678,7 +687,7 @@ function gMemory(pool) {
           if (st.done === N) {
             const stars = st.misses <= 2 ? 5 : st.misses <= 5 ? 3 : 2;
             addStars(stars); confetti(); sfx.win();
-            $('#app').innerHTML = endCard('🃏', `全部配对成功！翻错 ${st.misses} 次`, stars);
+            $('#app').innerHTML = endCard('🃏', `全部配对成功！翻错 ${st.misses} 次`, stars, function(){ gMemory(pool); });
           }
         });
       } else {
@@ -702,7 +711,7 @@ function gScramble(pool) {
     Flow.reset();                    // 新一题：作废旧回合的自动推进
     if (S.idx >= picks.length) {
       addStars(S.score + 1); sfx.win(); if (S.score === picks.length) confetti();
-      $('#app').innerHTML = endCard('🚂', `拼对 ${S.score} / ${picks.length} 个单词`, S.score + 1);
+      $('#app').innerHTML = endCard('🚂', `拼对 ${S.score} / ${picks.length} 个单词`, S.score + 1, null, 'scramble');
       return;
     }
     const w = picks[S.idx];
@@ -1148,7 +1157,7 @@ function gSentence(pool, level) {
     Flow.reset();                    // 新一题：作废旧回合的自动推进
     if (S.idx >= qs.length) {
       addStars(S.score + 1); sfx.win(); if (S.score === qs.length) confetti();
-      $('#app').innerHTML = endCard('🧑‍🔧', `补对 ${S.score} / ${qs.length} 句`, S.score + 1);
+      $('#app').innerHTML = endCard('🧑‍🔧', `补对 ${S.score} / ${qs.length} 句`, S.score + 1, null, 'sentence');
       return;
     }
     const q = qs[S.idx]; S.first = true; S.answered = false;
@@ -1397,7 +1406,7 @@ function gPhonics() {
     if (S.idx >= picks.length) {
       const stars = S.score + 1; addStars(stars); sfx.win();
       if (S.score === picks.length) confetti();
-      $('#app').innerHTML = endCard('🔤', `拼读闯关 ${S.score} / ${picks.length}`, stars);
+      $('#app').innerHTML = endCard('🔤', `拼读闯关 ${S.score} / ${picks.length}`, stars, null, 'phonics');
       return;
     }
     const w = picks[S.idx];
@@ -1605,7 +1614,7 @@ function gWordPic() {
     Flow.reset();                    // 新一题：作废上一题挂起的自动推进
     if (S.idx >= total) {
       addStars(S.score); sfx.win(); if (S.score >= 8) confetti();
-      $('#app').innerHTML = endCard('🖼️', `答对 ${S.score} / ${total}`, S.score);
+      $('#app').innerHTML = endCard('🖼️', `答对 ${S.score} / ${total}`, S.score, null, 'wordpic');
       return;
     }
     S.first = true; S.answered = false;
@@ -1656,14 +1665,21 @@ function gWordPic() {
 }
 
 /* ---------------- 结束卡片 ---------------- */
-function endCard(emoji, line, stars) {
+/* ★ 2026-12-08：原来所有游戏通关后只有「再玩一个（回游戏首页）」和「回学习页」，
+   没有一个能直接「再玩一次同款」——用户玩完翻翻乐想继续玩，却被赶回首页换游戏，很不友好。
+   增加可选第 4 参数 replayFn（函数）：传了就显示「🔁 再玩一次同款」，直接重开当前游戏。 */
+function endCard(emoji, line, stars, replayFn, replayGameId) {
   gameDone(); // completeDailyTask 幂等，一天多次游戏只记任务一次
+  /* replayFn 优先（同批词直接重开）；否则用 gameId 回到该游戏的选词页 —— 两种都能连续玩同款 */
+  window.__replayGame = typeof replayFn === 'function' ? replayFn
+    : (replayGameId ? function(){ startGame(replayGameId); } : null);
   return `
     <div class="card bounce-in" style="max-width:520px;margin:0 auto;text-align:center;padding:34px 24px">
       <div style="font-size:70px">${emoji}</div>
       <h2 style="justify-content:center">${line}</h2>
       <p style="font-size:1.05rem">获得 ${'⭐'.repeat(Math.min(stars, 10))}（${stars} 颗星星）</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+        ${window.__replayGame ? '<button class="btn grape big" onclick="window.__replayGame && window.__replayGame()">🔁 再玩一次</button>' : ''}
         <button class="btn mint big" onclick="renderHome()">再玩一个</button>
         <button class="btn ghost big" onclick="location.href='learn.html'">回学习页</button>
       </div>
