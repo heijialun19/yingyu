@@ -123,7 +123,13 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
   background:linear-gradient(180deg,#DFF2FF,#F0F9FF);
   padding:calc(10px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom));
   max-width:520px;margin:0 auto;box-sizing:border-box}
-.pick-hd{flex:0 0 auto;display:flex;align-items:baseline;gap:8px;padding:2px 2px 8px}
+.pick-hd{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:2px 2px 8px}
+/* ★ 2026-12-08：选关页原来只有一个左上角 ‹（它在 start 覆盖层下面根本点不到），
+   用户进听力馆后没有「回外面」的按钮。给一个明确的返回首页入口。 */
+.pick-back{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;
+  border-radius:11px;border:2px solid var(--sky2);background:#fff;color:var(--ink);
+  font-size:22px;font-weight:800;text-decoration:none;line-height:1;cursor:pointer}
+.pick-back:active{transform:scale(.94)}
 .pick-hd h1{font-size:1.3rem;margin:0}
 .pick-hd span{color:var(--ink2);font-size:.8rem;font-weight:700}
 .resume{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -191,7 +197,10 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
   </div>
 </div>
 <div id="start">
-  <div class="pick-hd"><h1>听力馆</h1><span id="pickSub">正在加载…</span></div>
+  <div class="pick-hd">
+    <a class="pick-back" href="../index.html" aria-label="返回首页" title="返回首页">‹</a>
+    <h1>听力馆</h1><span id="pickSub">正在加载…</span>
+  </div>
   <button class="resume" id="resume" style="display:none"><b>▶ 继续上次</b><small id="resumeTxt"></small></button>
   <div class="lvpick" id="lvtabs"></div>
   <div class="gridwrap"><div class="grid" id="grid"></div></div>

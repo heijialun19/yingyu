@@ -1133,6 +1133,12 @@ function pageArt(p) {
 
 /* ============ 阅读器 ============ */
 function openBook(id) {
+  /* ★ 2026-12-08：从测试页点「下一本书」时 body 还带着 quiz-open，
+     而 CSS 有 body.quiz-open #reader{display:none!important} —— 正文被强隐藏，白屏假死。
+     必须在打开任何书之前先清掉测试态。 */
+  document.body.classList.remove('quiz-open');
+  try{ document.getElementById('quiz').style.display='none'; }catch(e){}
+  document.querySelector('.hero').classList.remove('compact');
   CUR = BOOKS.find(b => b.id === id);
   if (!CUR) return;
   /* 打开即记下这一站：从「下一本」跨到下一站后，回书架会停在正确的站 */
