@@ -2,6 +2,10 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<!-- ★ 2026-12-09：用户要求「不要启动页，直接用学习页代替启动页」。
+     学习页比首页更全面（有档案、主课、课本与表达、进度），所以启动即进 learn.html。
+     用 replace 而不是 assign：不写历史，按返回键不会又弹回这一页。 -->
+<script>location.replace('learn.html');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#4EC5F1">
 <title>小鸟英语乐园 · 首页</title>

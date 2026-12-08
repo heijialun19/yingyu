@@ -6,7 +6,7 @@
      （听过一次就永久零网络；重建音频时换一个缓存名，activate 里删掉旧的那个）
    - 外站请求：v8 起站内不再有任何第三方发音请求，这里也就不再为它留分支。
      历史遗留的 opaque 缓存会在 activate 时随旧缓存一起清掉。 */
-const CACHE = 'birdie-abc-v358';
+const CACHE = 'birdie-abc-v359';
 const AUDIO_CACHE = 'birdie-audio-v7';   // 每次重做音频换新名，旧的在 activate 里删掉
 /* 绘本插画单独一个缓存（2026-11-21.2）：① 图片按同名文件原地重画，改一张不该让全站重下；
    ② 同源静态资源是「缓存优先」，图片留在 CACHE 里就永远刷不到新图 —— 所以重画一批
@@ -138,7 +138,10 @@ self.addEventListener('fetch', e => {
        老用户会一直拿缓存里的旧 HTML（旧 CSS/JS），反复出现「改动没生效」。
        强制回源 + 断网回落缓存，既保证正确性又保留离线兜底。 */
     const readNav = /\/read\.html$/.test(url.pathname);
-    const force = forceNav.has(url.pathname) || listenNav || readNav;
+    /* ★ 2026-12-09：index.html 现在是跳转页、learn.html 是真正的首页。
+       这两个都是缓存优先的高频入口，必须强制回源，否则老用户永远拿旧首页。 */
+    const homeNav = /\/(index|learn)\.html$/.test(url.pathname) || url.pathname === '/';
+    const force = forceNav.has(url.pathname) || listenNav || readNav || homeNav;
     if (force) forceNav.delete(url.pathname);
     const cacheP = caches.open(CACHE);
     const netP = fetch(e.request).then(res => {

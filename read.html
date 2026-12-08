@@ -787,6 +787,12 @@ body.quiz-open header.hero,body.quiz-open header.nav,body.quiz-open footer{displ
   border-radius:999px!important;box-shadow:none!important}
 #quiz #qBox{width:100%!important;max-width:none!important;margin:0!important}
 body.quiz-open #bkWordCard{display:none!important}
+/* ★ 2026-12-09：底部「蓝色翻书页」条是 position:fixed 的独立元素，不在 #reader 里，
+   上面的隐藏规则盖不到它 → 读完书做题时它还浮在底部。这里一并隐藏。 */
+body.quiz-open #bkPager{display:none!important}
+body.quiz-open .bk-pager{display:none!important}
+body.quiz-open .bk-nav{display:none!important}
+body.quiz-open .bk-tools{display:none!important}
 /* ★ 读前页不显示「本册词卡」横条：内联 style.display=none 会被竖屏 #bkWordCard 的
    display:flex!important 盖掉，改用 body class + !important 从源头隐藏。 */
 body.pre-reading #bkWordCard{display:none!important}
