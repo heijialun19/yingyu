@@ -698,12 +698,16 @@ renderSpeechDiag();
 
 /* 学习总览 */
 (function () {
+  /* ★ 2026-12-09：原来这里算了 seen/mastered 却根本没用 —— 页面只显示「掌握」（box≥2），
+     孩子明明学过的词（box=1）一个都不显示，家长看「掌握 0」以为孩子没学，反馈统计不对。
+     现在把「学过的词」单列出来，并把掌握数写成「掌握/学过」，口径一眼清楚。 */
   const seen = wordSeenCount(), mastered = wordMasteredCount();
   const due = dueWords().length;
   const stats = [
     { b: letterCount() + ' / 26', s: '🉑 学过的字母' },
+    { b: seen + ' 词', s: '📖 学过的词（答过一次就算）' },
     { b: cumMasteredCount() + ' / ' + cumWordCount(), s: '📦 应会词掌握（' + myGrade().name + '及以下累计）' },
-    { b: wordMasteredCount(), s: '🎯 全部词库已掌握' },
+    { b: mastered + ' / ' + seen, s: '🎯 已掌握 / 学过（答对 2 次算掌握）' },
     { b: due, s: '🔔 待复习单词' },
     { b: grammarDoneCount() + ' / ' + GRAMMAR_LEVELS.length, s: '🏭 通过的语法关卡' },
     { b: Store.d.streak.count + ' 天', s: '🔥 连续学习' },

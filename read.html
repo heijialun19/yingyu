@@ -796,6 +796,10 @@ body.quiz-open .bk-tools{display:none!important}
 /* ★ 读前页不显示「本册词卡」横条：内联 style.display=none 会被竖屏 #bkWordCard 的
    display:flex!important 盖掉，改用 body class + !important 从源头隐藏。 */
 body.pre-reading #bkWordCard{display:none!important}
+/* ★ 2026-12-09：真机（OPPO Reno5 / ColorOS）横屏读书时底部导航仍显示，
+   和翻页条/工具条重叠。原规则在媒体查询里，真机上可能被底栏注入时机或皮肤样式盖掉。
+   这里补一条全局最强规则：只要 reader 可见（is-reading），底栏一律隐藏。 */
+body.is-reading .bottom-nav{display:none!important;visibility:hidden!important}
 </style>
 
 </head>

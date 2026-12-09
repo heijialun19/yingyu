@@ -415,7 +415,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   </div>
 
   <div id="app"><div id="bootPlaceholder" class="card" style="max-width:560px;margin:22px auto;text-align:center;padding:26px 18px"><div style="font-size:34px">🐤</div><p style="color:#4A5162;font-size:.9rem;margin:8px 0 0">正在打开，请稍等…</p></div></div>
-<div style="text-align:center;margin-top:20px;font-size:.75rem"><a href="disclaimer.html" style="color:#4A5162">📋 免责声明 · 隐私政策 · 使用条款</a></div>
+
   <!-- ★ 2026-11-11.11（D2）静态摘要：关掉 JS / 爬虫抓取时也能读到目录与词表样本。
        内容由词库现算生成，改词库后需同步重建本段摘要。 -->
   <noscript>
@@ -1512,6 +1512,160 @@ const __m = new URLSearchParams(location.search).get('mode');
 if (__m === 'review') startReview();
 else if (__m === 'plan') showPool('plan');
 else if (__m === 'wrong') showPool('wrong');
+
+/* ★ 壳内百词斩式重排（App 适配，网页版不受影响）：
+   主页只留一个决定——「开始学习」大卡提前；练/听写/跟读/拼写收成一行小入口；
+   年级与词单/错题本收成一行折叠入口；词表保持折叠。 */
+if (window.__isNativeShell) {
+  const st = document.createElement('style');
+  st.textContent = [
+    '.native-words .page-title p { display: none }',
+    '.native-words .review-banner { border-radius: 20px; padding: 16px; box-shadow: 0 6px 18px rgba(45,49,66,.10) }',
+    '.native-words .review-banner .btn { min-height: 50px; padding: 0 20px; font-size: 1.02rem }',
+    '.native-words .review-banner p { font-size: .84rem }',
+    '.native-words #gradeTabs, .native-words #poolTabs { display: none }',
+    '.native-words #gradeTabs.open { display: flex }',
+    '.native-words .words-picker-row { display: flex; gap: 8px; margin: 2px 0 12px }',
+    '.native-words .words-picker-row .btn { flex: 1; min-height: 0; padding: 9px 6px; font-size: .88rem; border-radius: 14px }',
+    '.native-words .today-card { padding: 18px 16px; border-width: 2px }',
+    '.native-words .today-card h2 { margin: 0 0 6px }',
+    '.native-words .today-card .tc-big { width: 100%; min-height: 58px; font-size: 1.12rem; border-radius: 18px; margin-top: 12px }',
+    '.native-words .today-card .tc-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px }',
+    '.native-words .today-card .tc-row .btn { min-height: 0; padding: 11px 2px; font-size: .92rem; border-radius: 14px }',
+    '.native-words .tab-label { font-size: .85rem; margin: 4px 0 6px }',
+    '.native-words .theme-tabs { margin-bottom: 6px }',
+    '.native-words details.card summary { font-size: .95rem }'
+  ].join('\n');
+  document.head.appendChild(st);
+  document.body.classList.add('native-words');
+  const appify = () => {
+    const app = document.getElementById('app');
+    if (!app || app.dataset.appified === '1') return;
+    app.dataset.appified = '1';
+    const card = app.querySelector('.today-card');
+    const poolTabs = app.querySelector('#poolTabs');
+    const gradeTabs = app.querySelector('#gradeTabs');
+    const gradeLabel = Array.from(app.querySelectorAll('.tab-label')).find(x => x.textContent.indexOf('选择年级') >= 0);
+    if (!card || !poolTabs || !gradeTabs) return;
+    poolTabs.parentNode.insertBefore(card, poolTabs);
+    const row = document.createElement('div');
+    row.className = 'words-picker-row';
+    const mk = (label, fn) => { const b = document.createElement('button'); b.className = 'btn ghost'; b.textContent = label; b.addEventListener('click', fn); return b; };
+    row.appendChild(mk('🎯 我的词单', () => showPool('plan')));
+    row.appendChild(mk('📓 错题本', () => showPool('wrong')));
+    const gb = mk('', () => {
+      const open = gradeTabs.classList.toggle('open');
+      if (gradeLabel) gradeLabel.style.display = open ? '' : 'none';
+      gb.textContent = open ? '🏫 收起 ▴' : '🏫 ' + (GRADES.find(x => x.id === curGrade) || {}).name + ' ▾';
+    });
+    gb.textContent = '🏫 ' + (GRADES.find(x => x.id === curGrade) || {}).name + ' ▾';
+    row.appendChild(gb);
+    poolTabs.parentNode.insertBefore(row, poolTabs);
+    if (gradeLabel) gradeLabel.style.display = 'none';
+  };
+  const __rb0 = window.renderBrowse;
+  window.renderBrowse = function() { __rb0(); setTimeout(appify, 0); };
+  setTimeout(appify, 0);
+}
+
+/* ★ 壳内跟读 v2：逐词离线 DTW 还原度评测（2026-11-22 App 适配）
+   维度口径对齐市面产品（讯飞系：音准 60% + 完整度 25% + 流利度 15%，90 分合格）。
+   浏览器 SpeechRecognition 在 WebView 不可用 → 改为「读单词 + 与标准音 DTW 对比」，
+   引擎在 speech.js 的 window.DtwRead（全本地计算，零联网）。
+   逐音节染色 = 驰声式错误定位；网页版不受影响。 */
+if (window.__isNativeShell) {
+  const __NR = new Set(['mr', 'mrs', 'ms', 'miss', 'sir', 'today', 'tomorrow', 'yesterday', 'tonight', 'now', 'late', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'chinese', 'english', 'math', 'pe', 'weekend', 'birthday']);
+  const __startSpeak0 = window.startSpeak;
+  window.startSpeak = function() {
+    let pool, label;
+    if (poolMode === 'plan') { pool = shuffle(planWords()).slice(0, 8); label = '🎯 我的词单'; }
+    else if (poolMode === 'wrong') { pool = shuffle(wrongWords()).slice(0, 8); label = '📓 错题本'; }
+    else { const t = themeById(curTheme); pool = t.words; label = t.emoji + ' ' + t.name; }
+    if (!pool.length) { toast('这个词单是空的，先选些词～'); return; }
+    const qs = shuffle(pool.filter(w => !__NR.has(String(w.w).toLowerCase()))).slice(0, 8).map(w => ({ word: w }));
+    if (!qs.length) { toast('这一组的词不太适合跟读，换一组试试～'); return; }
+    session = { kind: 'speak', qs, idx: 0, score: 0, label, supported: true, tries: 0, best: [], dtw: true };
+    mode = 'speak';
+    renderSpeakDtw();
+  };
+  window.__dtwEnd = function() {
+    const s = session;
+    const scores = (s.best || []).filter(Boolean);
+    const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+    const t = themeById(curTheme);
+    $('#app').innerHTML = `
+      <div class="card bounce-in" style="max-width:560px;margin:0 auto;text-align:center;padding:32px 22px">
+        <div style="font-size:64px">${avg >= 90 ? '🏆' : avg >= 75 ? '🌟' : '💪'}</div>
+        <h2 style="justify-content:center">跟读平均还原度 ${avg} 分</h2>
+        <p style="color:#3F4658;font-size:.95rem">${avg >= 90 ? '读得很标准，保持这个感觉！' : avg >= 75 ? '不错！注意红颜色的音节，再冲 90 分～' : '多听几遍标准音，跟着音节慢慢说～'}</p>
+        <p style="color:#3F4658;font-size:.82rem">评分维度：🎯 音准 60% + 📦 完整度 25% + 🏃 流利度 15%（90 分合格）</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+          <button class="btn grape big" onclick="s.idx = 0; s.best = []; renderSpeakDtw()">🔄 再来一轮</button>
+          <button class="btn ghost big" onclick="renderBrowse()">← 回主题</button>
+        </div>
+      </div>`;
+    if (avg >= 90 && typeof confetti === 'function') confetti();
+  };
+  window.renderSpeakDtw = function() {
+    const s = session;
+    Flow.reset(); stopAllSpeech();
+    if (s.idx >= s.qs.length) return window.__dtwEnd();
+    const q = s.qs[s.idx], w = q.word;
+    const syls = splitSyllables(w.w);
+    $('#app').innerHTML = `
+      <div class="card bounce-in" style="max-width:560px;margin:0 auto;text-align:center;padding:26px 18px">
+        <div class="score-bar"><b>🎤 跟读 · ${esc(s.label)}</b><span>第 ${s.idx + 1} / ${s.qs.length} 词 · ⭐${s.score}</span></div>
+        <div style="font-size:56px;margin:6px 0 0">${wordIcon(w)}</div>
+        <div style="font-size:1.85rem;font-weight:900;color:var(--ink);letter-spacing:.02em" lang="en">${esc(w.w)}</div>
+        <div style="color:#3F4658;margin:2px 0">${esc(w.zh)}${ipaOf(w.w) ? ' · <span lang="en">' + ipaOf(w.w) + '</span>' : ''}</div>
+        <div id="dtwSyls" style="margin:10px 0 2px">${syls.map(x => `<button class="btn ghost" style="min-height:0;padding:7px 13px;font-size:1.12rem" onclick="speakBlock('${jsq(x)}')">${x}</button>`).join(' ')}</div>
+        <div id="dtwPanel" style="margin:12px 0 4px">
+          <button class="btn coral big" id="dtwBtn" onclick="window.__dtwStart()">🎤 开始跟读</button>
+          <div id="dtwMsg" style="color:#3F4658;font-size:.9rem;margin-top:8px">先听标准音 → 大声跟读 → 离线打分（90 分 = 标准 ✓）</div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px">
+          <button class="btn coral" onclick="speakWord('${jsq(w.w)}')">🔊 听标准音</button>
+          <button class="btn ghost" onclick="window.__dtwNext()">下一个 ▶</button>
+          <button class="btn ghost" onclick="renderBrowse()">← 返回</button>
+        </div>
+        <p style="color:#3F4658;font-size:.76rem;margin-top:10px;opacity:.85">还原度评分：与标准音逐帧对比（🎯 音准 60% + 📦 完整 25% + 🏃 流利 15%），全程本机计算不上传</p>
+      </div>`;
+    setTimeout(() => speakWord(w.w), 350);
+    window.__dtwNext = () => { s.idx++; renderSpeakDtw(); };
+    window.__dtwStart = async () => {
+      const btn = document.getElementById('dtwBtn'), msg = document.getElementById('dtwMsg');
+      if (!btn || btn.disabled) return;
+      btn.disabled = true;
+      if (typeof DtwRead === 'undefined') { msg.textContent = '评分引擎未加载，先用下面的音节按钮练一练～'; btn.disabled = false; return; }
+      try {
+        msg.textContent = '🎤 正在录音…（3.5 秒，大声读 "' + w.w + '"）';
+        const res = await DtwRead.scoreWord(w.w, localAudioURL(w.w), syls.length);
+        if (!res.ok) {
+          msg.textContent = res.reason === 'mic' ? '需要麦克风权限：请在系统设置里允许，再回来重试'
+            : res.reason === 'quiet' ? '没听到声音——再大声一点读 "' + w.w + '"～'
+            : '没录好，再试一次～';
+          btn.disabled = false; return;
+        }
+        s.best[s.idx] = Math.max(s.best[s.idx] || 0, res.score);
+        if (res.score >= 75) { s.score += res.score >= 90 ? 2 : 1; addStars(res.score >= 90 ? 2 : 1); touchWord(w.w, true); } else { touchWord(w.w, false); }
+        const chips = document.querySelectorAll('#dtwSyls .btn');
+        res.syll.forEach((sc, i) => { const c = chips[i]; if (!c) return; c.style.background = sc >= 90 ? '#DFF3DF' : sc >= 75 ? '#FFF3D6' : '#FDE0DE'; c.style.borderColor = sc >= 90 ? '#4E9E59' : sc >= 75 ? '#E0A23C' : '#D9534F'; });
+        const v = res.verdict;
+        document.getElementById('dtwPanel').innerHTML = `
+          <div style="font-size:2.7rem;font-weight:900;color:${res.score >= 90 ? '#2E7D32' : res.score >= 75 ? '#2F6DB5' : '#C25A2B'}">${res.score}<small style="font-size:1.05rem"> 分</small></div>
+          <div style="font-size:1.05rem;color:#3F4658">${v.emoji} ${v.text}${s.best[s.idx] > res.score ? '（本词最好 ' + s.best[s.idx] + '）' : ''}</div>
+          <div style="display:flex;gap:12px;justify-content:center;margin-top:8px;font-size:.82rem;color:#3F4658">
+            <span>🎯 音准 ${res.dims.acc}</span><span>📦 完整 ${res.dims.comp}</span><span>🏃 流利 ${res.dims.flu}</span>
+          </div>
+          <button class="btn coral big" style="margin-top:12px" onclick="window.__dtwStart()">🔁 再读一遍（冲 90 分）</button>`;
+        btn.disabled = false;
+      } catch (e) {
+        msg.textContent = '没录好，再试一次～'; btn.disabled = false;
+      }
+    };
+  }
+}
+
 </script>
 </body>
 </html>

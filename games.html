@@ -86,16 +86,34 @@
 @media (max-width:560px) and (min-height:700px){
   /* ★ 2026-12-08：原来 min-height 减 84px 给底栏，但底栏是 fixed 不占流内空间，
      减了 84 就在内容底部凭空留白。改成占满整个视口高度。 */
-  main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;height:100dvh;padding-bottom:76px}
+  /* ★ 2026-12-09：必须 box-sizing:border-box —— 否则 height:100dvh + padding-bottom:76px
+     会算成 780+76=856，整页多出 76px 要滚动，最后一行被底栏压住。 */
+  /* ★ 2026-12-09：全局 css/style.css:719 给 body 加了 padding-bottom:76px 给 fixed 底栏留位。
+     游戏页又让 main 占满 100dvh，两者叠加 = 780+76 = 856，整页必须滚动、最后一行被压住。
+     这里把 body 的留位归零，改由 main 内部的 padding-bottom 负责避让底栏。 */
+  body{padding-bottom:0!important}
+  main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;height:100dvh;
+    padding-bottom:76px;box-sizing:border-box}
   .page-title{flex:0 0 auto}
   main>#app{flex:1 1 auto!important;display:flex;flex-direction:column;min-height:0!important;height:auto!important}
-  .game-grid{flex:1 1 auto;grid-template-rows:repeat(3,minmax(min-content,1fr)) auto;grid-auto-rows:auto;gap:10px!important}
-  .game-grid .island{padding:12px 10px!important;min-height:0!important;justify-content:center}
-  .game-grid .island .isl-emoji{font-size:clamp(30px,4.6vh,44px);margin:0 0 4px}
-  .game-grid .island h3{font-size:1rem}
-  .game-grid .island p{font-size:.72rem;min-height:2.6em}
-  .game-grid .island.isl-wide{align-self:stretch;padding:10px 16px!important}
-  .game-grid .island.isl-wide .isl-emoji{font-size:32px}
+  /* ★ 2026-12-09：用户要求游戏页一屏化。原来 7 张卡排成「3 行 + 招牌位」，
+     每行还带 min-height:2.6em 的描述行，总高 856px > 视口 780px，最后一张被底栏压住。
+     现在：4 行等高（minmax(0,1fr) 才能真的压缩，min-content 会撑住不下）+ 去掉描述行固定高度。 */
+  .game-grid{flex:1 1 auto;grid-template-rows:repeat(4,minmax(0,1fr))!important;
+    grid-auto-rows:minmax(0,1fr)!important;gap:8px!important;min-height:0!important}
+  .game-grid .island{padding:6px 8px!important;min-height:0!important;height:auto!important;
+    justify-content:center!important;overflow:hidden!important}
+  .game-grid .island .isl-emoji{font-size:clamp(22px,3.4vh,34px)!important;margin:0 0 2px!important;line-height:1.1!important}
+  .game-grid .island h3{font-size:.92rem!important;line-height:1.2!important;margin:0!important}
+  .game-grid .island p{font-size:.66rem!important;line-height:1.25!important;
+    min-height:0!important;margin:2px 0 0!important;
+    display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+  /* 最后那条招牌位：高度贴内容、不被 1fr 拉高（否则它比上面卡片高出一截，很突兀） */
+  .game-grid .island.isl-wide{align-self:end!important;height:auto!important;
+    padding:8px 14px!important;flex-direction:row!important;gap:12px!important;justify-content:flex-start!important}
+  .game-grid .island.isl-wide .isl-emoji{font-size:26px!important;margin:0!important}
+  .game-grid .island.isl-wide h3{margin:0!important}
+  .game-grid .island.isl-wide p{min-height:0!important;-webkit-line-clamp:1!important}
 }
 </style>
 <style>
@@ -372,7 +390,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
     <p><b id="gameCount">7</b> 个游戏 · 优先复习<b>你学过的词</b></p>
   </div>
   <div id="app"><div id="bootPlaceholder" class="card" style="max-width:560px;margin:22px auto;text-align:center;padding:26px 18px"><div style="font-size:34px">🐤</div><p style="color:#4A5162;font-size:.9rem;margin:8px 0 0">正在打开，请稍等…</p></div></div>
-<div style="text-align:center;margin-top:20px;font-size:.75rem"><a href="disclaimer.html" style="color:#4A5162">📋 免责声明 · 隐私政策 · 使用条款</a></div></main>
+</main>
 
 <script src="js/words-data.js?v=49"></script>
 <script src="svg/word-svg.js?v=7"></script>
