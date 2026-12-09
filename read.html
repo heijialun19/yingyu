@@ -1155,6 +1155,9 @@ function openBook(id) {
   CUR.pages.forEach(p => SEQ.push(p));
   PAGE = 0;
   document.getElementById('shelf').style.display = 'none';
+  /* ★ 2026-12-09：#bkPager 是书架页的「上一站/下一站」控件（position:fixed 浮在底部），
+     阅读页里它从不更新，一直停着「1/10 · 已读 0」，看着像翻页条残留。进阅读就藏起来。 */
+  try { document.getElementById('bkPager').style.display = 'none'; } catch (e) {}
   document.querySelector('.hero').classList.add('compact');
   document.getElementById('reader').style.display = '';
   document.getElementById('quiz').style.display = 'none';
@@ -1228,6 +1231,8 @@ function paintPage() {
     return `<span class="w" data-w="${esc(bare)}">${esc(t)}</span>`;
   }).join(' ');
   sentEl.querySelectorAll('.w').forEach(w => w.onclick = () => {
+    /* ★ 2026-12-09：刚滑动翻页的 400ms 内不发音，避免「手指划过正文」顺带读出单词。 */
+    if (window.__swipeAt && Date.now() - window.__swipeAt < 400) return;
     speakWord(w.dataset.w); w.classList.add('said'); setTimeout(() => w.classList.remove('said'), 600);
   });
   document.getElementById('bkPlay').onclick = () => speakSentence(p.en, sentEl);
@@ -1392,6 +1397,48 @@ function paintPre() {
   document.getElementById('bkNext').onclick = () => { PAGE++; paintPage(); prewarm(); };
 }
 
+/* ============ 左右滑动翻页（2026-12-09） ============
+   用户反馈：读书馆只能点底部按钮，右滑/左滑没有任何反应（手机上不直观）。
+   设计原则（保守，避免影响已有的点词发音与纵向滚动）：
+     · 只绑在 #bkStage（正文卡片容器）上，不绑全局、不碰词卡与答题页；
+     · 单指、水平位移 ≥60px、垂直位移 <50px、时长 <800ms 才算翻页，防误判纵向滚动；
+     · 命中后写 __swipeAt，点词发音处检查它，400ms 内不发音（防止滑动时连带读词）；
+     · 复用现有 PAGE/paintPage/prewarm，不新造状态机，边界与按钮完全一致。 */
+(function () {
+  const stage = document.getElementById('bkStage');
+  if (!stage) return;
+  let x0 = 0, y0 = 0, t0 = 0, tracking = false;
+  stage.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    const t = e.touches[0];
+    x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); tracking = true;
+  }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (!tracking) return;
+    tracking = false;
+    const t = (e.changedTouches && e.changedTouches[0]) || null;
+    if (!t) return;
+    const dx = t.clientX - x0, dy = t.clientY - y0;
+    const dt = Date.now() - t0;
+    /* 严格阈值：必须是明显的横向手势 */
+    if (dt > 600) return;   /* 收紧到 600ms：正常翻页手势都很快，慢速拖拽不翻页 */
+    if (Math.abs(dx) < 60) return;
+    if (Math.abs(dy) > 50) return;
+    if (Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    /* 测试页 / 读前页不翻（读前页无上一页，正文页边界与按钮一致） */
+    if (document.body.classList.contains('quiz-open')) return;
+    if (dx < 0) {
+      /* 左滑 → 下一页（最后一页等同「读后小测」按钮） */
+      if (PAGE < SEQ.length - 1) { PAGE++; paintPage(); prewarm(); sfx.pop && sfx.pop(); }
+      else if (PAGE === SEQ.length - 1) { startQuiz(); }
+    } else {
+      /* 右滑 → 上一页 */
+      if (PAGE > 0) { PAGE--; paintPage(); prewarm(); sfx.pop && sfx.pop(); }
+    }
+    window.__swipeAt = Date.now();
+  }, { passive: true });
+})();
+
 function prewarm() {
   const p = SEQ[PAGE + 1];
   if (p && p.en && typeof prewarmSentence === 'function') prewarmSentence(p.en);
@@ -1485,6 +1532,7 @@ function backShelf() {
   document.body.classList.remove('quiz-open');
   document.querySelector('.hero').classList.remove('compact');
   document.getElementById('shelf').style.display = '';
+  try { document.getElementById('bkPager').style.display = ''; } catch (e) {}
   document.getElementById('reader').style.display = 'none';
   document.getElementById('quiz').style.display = 'none';
   renderShelf();

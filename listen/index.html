@@ -171,6 +171,42 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
   .play{width:88px!important;height:88px!important}
   .stage{gap:12px!important}
 }
+/* ★ 2026-12-09：横屏适配（原来全站只有竖屏样式，转屏后所有内容挤在中间一条，
+   用户反馈「听力馆没有横屏模式」）。横屏下把播放键与题目左右并排、放宽到整个宽度。
+   只在 orientation:landscape 生效，竖屏完全不受影响。 */
+@media (orientation:landscape){
+  #app{max-width:none!important;padding:calc(6px + env(safe-area-inset-top)) 22px calc(6px + env(safe-area-inset-bottom))!important}
+  .top{padding:2px 2px 2px}
+  .iconbtn{width:34px;height:34px;border-radius:11px;font-size:16px}
+  /* 播放键与内容用 Grid 两栏：左栏放播放键/参考图/提示，右栏放题干+字幕+选项。
+     用 Grid 显式定位（而不是 flex），才能保证各组元素不会散到屏幕两端。 */
+  .stage{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;
+    grid-template-rows:auto auto auto!important;
+    align-items:center!important;justify-items:start!important;
+    align-content:center!important;   /* 关键：不加会把自动行拉伸填满高度，题目与选项之间出现大空隙 */
+    column-gap:22px!important;row-gap:8px!important;
+    padding:2px 0!important;max-width:780px!important;margin:0 auto!important;width:100%!important}
+  .play{flex:none!important;grid-column:1!important;grid-row:1!important;
+    width:70px!important;height:70px!important;font-size:24px!important}
+  .refpic{grid-column:1!important;grid-row:2!important;width:78px!important;height:78px!important}
+  .refpic .p{width:60px!important;height:60px!important;font-size:42px!important}
+  .hint{grid-column:1!important;grid-row:3!important;
+    width:auto!important;text-align:center!important;font-size:.7rem!important;min-height:0!important;line-height:1.3!important}
+  .qq{grid-column:2!important;grid-row:1!important;text-align:left!important;max-width:none!important;width:100%!important}
+  .sub{grid-column:2!important;grid-row:2!important;max-width:none!important;width:100%!important;max-height:88px!important}
+  .qbody{grid-column:2!important;grid-row:3!important;max-width:none!important;width:100%!important;align-items:stretch!important}
+  .opts{justify-content:flex-start!important;width:100%!important}
+  .opt{min-width:80px!important;min-height:70px!important}
+  /* 选项在横屏里可以放更多列，减少纵向滚动 */
+  .opts{gap:10px!important}
+  .opt{min-width:88px!important;min-height:76px!important}
+  .opts.textopts .opt{min-height:44px!important}
+  /* 选关页：横屏关卡更多列 */
+  .grid{grid-template-columns:repeat(9,minmax(0,1fr))!important}
+  .cell{aspect-ratio:auto!important;min-height:66px!important}
+  .gridwrap{max-height:none!important}
+  #start{max-width:none!important}
+}
 </style>
 </head>
 <body>
@@ -653,12 +689,32 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
   $('next').addEventListener('click',function(){ if(i<Q.length-1){i++;render();} });
   /* 左上角 ‹ 返回关卡选择页（原来只是"上一题"，但选关比退一题重要得多；
      上一题仍可用键盘 ← 或直接在关卡格子里重进）。返回时刷新勾选与进度。 */
-  $('back').addEventListener('click',function(){
+  /* ★ 2026-12-09：抽成函数，左上角 ‹ 与手机系统返回键共用同一条回退路径。 */
+  function goPicker(){
     try{ audio.pause(); }catch(e){} try{ optA.pause(); }catch(e){}
     clearTimeout(segT);
     $('start').style.display='';
     paintPicker();
-  });
+  }
+  $('back').addEventListener('click',goPicker);
+
+  /* ★ 2026-12-09：手机系统返回键（右下角/手势返回）在听力馆按了没反应。
+     根因：全站只有 js/app.js 监听 backButton，先看 canGoBack → history.back()，
+     否则走「双击退出」；听力馆是从 learn.html 进来的，历史栈里没有可回退的听力馆内部状态，
+     第一次按只会弹一句「再按一次返回键退出」，看起来就是没反应。
+     这里注册 __nativeBackHook（app.js 会优先调用它）：
+       答题页 → 回选关页；选关页 → 回学习页；学习页再按才是退出。 */
+  window.__nativeBackHook = function(){
+    // 答题页（start 隐藏）→ 先回选关页
+    if($('start').style.display==='none'){
+      if(typeof locked!=='undefined' && locked) return false;
+      goPicker();
+      return true;
+    }
+    // 已在选关页 → 回到学习页（用 replace 不留听力馆历史）
+    location.replace('../learn.html');
+    return true;
+  };
   /* ---------- 关卡选择 + 学习进度（2026-12-08.2） ----------
      之前只有「开始」一个按钮，进来永远从第 1 站第 1 关起，重新打开也回到起点。
      现在：① 开始页列出每一站的每一关，可直接点任意关进入；
@@ -736,6 +792,23 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
     if(e.key==='ArrowRight'){$('next').click();}
     if(e.key==='ArrowLeft'){ if(i>0){ i--; render(); } }
   });
+
+  /* ★★★ 2026-12-09：听力馆是独立子应用，**完全不加载 js/app.js**，
+     所以全站那段 backButton 监听在听力馆里根本不存在 —— 这就是用户反馈
+     「手机右下角返回键按了没反应，只能点左上角 ‹」的真正原因。
+     这里自己注册 Capacitor 返回键：答题页 → 回选关页；选关页 → 回学习页。 */
+  try{
+    var __cap = window.Capacitor;
+    if(__cap && __cap.Plugins && __cap.Plugins.App && __cap.Plugins.App.addListener){
+      __cap.Plugins.App.addListener('backButton', function(){
+        if($('start').style.display==='none'){
+          goPicker();                 // 答题页 → 回选关页
+        } else {
+          location.replace('../learn.html');   // 选关页 → 回学习页
+        }
+      });
+    }
+  }catch(e){}
 })();
 </script>
 </body>
