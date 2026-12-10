@@ -99,8 +99,11 @@
   /* ★ 2026-12-09：用户要求游戏页一屏化。原来 7 张卡排成「3 行 + 招牌位」，
      每行还带 min-height:2.6em 的描述行，总高 856px > 视口 780px，最后一张被底栏压住。
      现在：4 行等高（minmax(0,1fr) 才能真的压缩，min-content 会撑住不下）+ 去掉描述行固定高度。 */
-  .game-grid{flex:1 1 auto;grid-template-rows:repeat(4,minmax(0,1fr))!important;
-    grid-auto-rows:minmax(0,1fr)!important;gap:8px!important;min-height:0!important}
+  /* ★ 2026-12-10（第二轮）：改回「3 行等分 + 招牌位按内容高」。
+     上一版用 4 行等分 + 招牌位 align-self:end，结果第 4 行被拉得很高、
+     招牌位贴在最下面，中间空出一大块（用户截图指的就是这块）。 */
+  .game-grid{flex:1 1 auto;grid-template-rows:repeat(3,minmax(0,1fr)) auto!important;
+    grid-auto-rows:auto!important;gap:8px!important;min-height:0!important}
   .game-grid .island{padding:6px 8px!important;min-height:0!important;height:auto!important;
     justify-content:center!important;overflow:hidden!important}
   .game-grid .island .isl-emoji{font-size:clamp(22px,3.4vh,34px)!important;margin:0 0 2px!important;line-height:1.1!important}
@@ -109,7 +112,7 @@
     min-height:0!important;margin:2px 0 0!important;
     display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
   /* 最后那条招牌位：高度贴内容、不被 1fr 拉高（否则它比上面卡片高出一截，很突兀） */
-  .game-grid .island.isl-wide{align-self:end!important;height:auto!important;
+  .game-grid .island.isl-wide{align-self:stretch!important;height:auto!important;min-height:56px!important;
     padding:8px 14px!important;flex-direction:row!important;gap:12px!important;justify-content:flex-start!important}
   .game-grid .island.isl-wide .isl-emoji{font-size:26px!important;margin:0!important}
   .game-grid .island.isl-wide h3{margin:0!important}

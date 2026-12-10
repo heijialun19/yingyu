@@ -1667,5 +1667,33 @@ if (window.__isNativeShell) {
 }
 
 </script>
+<script>
+/* ★ 2026-12-10：卡片学（单词镇）也能左右滑动翻词（用户反馈：单词也不能左右滑）。
+   与全局同一套保守规则：单指、水平≥60px、垂直<50px、时长<600ms、横向占优 1.4 倍。
+   左滑 = 下一个，右滑 = 上一个；只在「卡片学」模式生效，浏览/练习/听写都不受影响。
+   ★ 滑动后 450ms 内屏蔽卡片上的点击发音，避免手指划过时顺带读词。 */
+(function(){
+  var box = document.getElementById('app');
+  if (!box) return;
+  var x0 = 0, y0 = 0, t0 = 0, on = false;
+  box.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) { on = false; return; }
+    var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); on = true;
+  }, { passive: true });
+  box.addEventListener('touchend', function(e){
+    if (!on) return; on = false;
+    if (typeof mode === 'undefined' || mode !== 'cards' || !cardFlow) return;
+    var t = (e.changedTouches && e.changedTouches[0]) || null; if (!t) return;
+    var dx = t.clientX - x0, dy = t.clientY - y0, dt = Date.now() - t0;
+    if (dt > 600) return;
+    if (Math.abs(dx) < 60) return;
+    if (Math.abs(dy) > 50) return;
+    if (Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    if (dx < 0) { if (cardFlow.idx < cardFlow.list.length - 1) { cardFlow.idx++; renderCardFlow(); } }
+    else        { if (cardFlow.idx > 0) { cardFlow.idx--; renderCardFlow(); } }
+    window.__cfSwipeAt = Date.now();
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
