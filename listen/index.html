@@ -207,6 +207,15 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
   .gridwrap{max-height:none!important}
   #start{max-width:none!important}
 }
+/* ★ 2026-12-10：站标签原来 10 个挤一行（实测 35×32px、间距 4px），
+   手指一点就落到隔壁站，用户反馈「1 到 10 站经常点错，像下一关一样」。
+   现在：选关页改成 5 个一行 × 2 行、每格 ≥44px 高（触控标准）；
+   答题页那排小标签直接去掉——顶部本来就写着「第X站 · 第Y关」，回选关只需点 ‹。 */
+.lvpick{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
+.lvpick b{min-height:44px!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;font-size:.92rem!important;padding:0!important;border-radius:12px!important;
+  touch-action:manipulation}
+#lvbar{display:none!important}
 </style>
 </head>
 <body>

@@ -475,7 +475,14 @@ const GRAMMAR_LEVELS = [
     gen:{ n:3, kinds:['doing'], themes:['animal1'] },
     items:[
       {type:'choice', prompt:'「小鸟正在飞」哪个说法对？', options:['The bird is flying.','The bird are flying.','The bird is fly.'], answer:0, zh:'The bird is flying.', explain:'它（the bird）用 is；正在做加 ing。'},
-      {type:'choice', prompt:'「我正在读书」哪个说法对？', options:['I am reading.','I is reading.','I am read.'], answer:0, zh:'I am reading.', explain:'我用 am；正在做加 ing。'} ]},
+      {type:'choice', prompt:'「我正在读书」哪个说法对？', options:['I am reading.','I is reading.','I am read.'], answer:0, zh:'I am reading.', explain:'我用 am；正在做加 ing。'},
+      {type:'choice', prompt:'「她正在唱歌」哪个说法对？', options:['She is singing.','She are singing.','She is sing.'], answer:0, say:'She is singing.', zh:'She is singing. 她正在唱歌。', explain:'她（she）用 is；唱歌 sing 要变成 singing。'},
+      {type:'choice', prompt:'「我们正在吃饭」哪个说法对？', options:['We are eating.','We is eating.','We are eat.'], answer:0, say:'We are eating.', zh:'We are eating. 我们正在吃饭。', explain:'我们（we）是复数，用 are；eat 变 eating。'},
+      {type:'choice', prompt:'「他正在读一本书」哪个说法对？', options:['He is reading a book.','He are reading a book.','He is read a book.'], answer:0, say:'He is reading a book.', zh:'He is reading a book. 他正在读一本书。', explain:'他（he）用 is；read 变 reading。'},
+      {type:'build', prompt:'把「我正在写字」拼出来', slots:[['I','He','They'],['am','is','are'],['writing','write','writes']], answer:['I','am','writing'], read:'I am writing.', zh:'我正在写字。'},
+      {type:'build', prompt:'把「他们正在跳舞」拼出来', slots:[['They','He','I'],['are','is','am'],['dancing','dance','dances']], answer:['They','are','dancing'], read:'They are dancing.', zh:'他们正在跳舞。'},
+      {type:'choice', prompt:'「她没有在睡觉」哪个说法对？', options:['She is not sleeping.','She not is sleeping.','She is not sleep.'], answer:0, say:'She is not sleeping.', zh:'She is not sleeping. 她没有在睡觉。', explain:'否定句在 be 动词后面加 not：is not；动词照样加 ing。'},
+      {type:'choice', prompt:'「你正在跳舞吗？」哪个说法对？', options:['Are you dancing?','You are dancing?','Do you dancing?'], answer:0, say:'Are you dancing?', zh:'Are you dancing? 你正在跳舞吗？', explain:'有 be 动词的疑问句，把 be 提到句首：You are → Are you…?'} ]},
   { id:'L16', stage:'s3', title:'综合大闯关', emoji:'🏆', formula:'全部公式', stars:5,
     intro:'所有公式都用上！静态题 + 单词镇生成题，全部答对就是真正的句子小工程师！',
     chant:'公式记心间 🏆\n谁+干什么+什么\nbe 三兄弟不吵架\n动作王，只一个\na 和 an 分得清\nI like / I can / There be\n大写句号别忘啦！',
@@ -602,6 +609,23 @@ const GRAMMAR_LEVELS = [
         zh:"He isn't going to play football. 他不打算踢足球。", explain:'否定把 not 加在 be 后面：is not → isn\'t，其余不变。'},
       {type:'choice', prompt:'「你打算去看奶奶吗？」哪个说法对？', options:['Do you going to visit your grandma?','Are you going to visit your grandma?','Are you going to visiting your grandma?'], answer:1, say:'Are you going to visit your grandma?',
         zh:'Are you going to visit your grandma? 你打算去看奶奶吗？', explain:'有 be 动词的句子，疑问句把 be 提到句首：You are → Are you…?'} ]},
+  /* ============ 2026-12-10 新增：人称代词辨析 ============
+     用户要求「I we she 等等的辨析」。这是中国孩子最常错的一组：
+     分不清 he/she、单复数配错 be 动词（he are / we is）。
+     单列一关，先认清七个代词，再练 be 动词搭配，最后整句。 */
+  { id:'L24', stage:'s3', title:'谁是谁：I / we / he / she', emoji:'👨‍👩‍👧', formula:'I 我 · we 我们 · you 你/你们 · he 他 · she 她 · it 它 · they 他们',
+    stars:3,
+    intro:'英语里说「谁」有很多词：I（我）、we（我们）、you（你/你们）、he（他）、she（她）、it（它）、they（他们）。一个人用 he/she/it，两个以上用 we/you/they。be 动词也要跟着变：I am、he/she/it is、we/you/they are。',
+    chant:'我是 I，你是 you 👨‍👩‍👧\n他 he、她 she、它 it\n我们 we，他们 they\nI 配 am，he 配 is！',
+    items:[
+      {type:'choice', prompt:'「我是一名学生」哪个说法对？', options:['I am a student.','I is a student.','Me am a student.'], answer:0, say:'I am a student.', zh:'I am a student. 我是一名学生。', explain:'「我」永远写 I（大写），后面跟 am。'},
+      {type:'choice', prompt:'「她是我的姐姐」哪个说法对？', options:['She is my sister.','He is my sister.','It is my sister.'], answer:0, say:'She is my sister.', zh:'She is my sister. 她是我的姐姐。', explain:'姐姐是女生，用 she；一个人用 is。'},
+      {type:'choice', prompt:'「他是我的哥哥」哪个说法对？', options:['He is my brother.','She is my brother.','He are my brother.'], answer:0, say:'He is my brother.', zh:'He is my brother. 他是我的哥哥。', explain:'哥哥是男生，用 he；一个人用 is。'},
+      {type:'choice', prompt:'「他们是我的朋友」哪个说法对？', options:['They are my friends.','They is my friends.','Them are my friends.'], answer:0, say:'They are my friends.', zh:'They are my friends. 他们是我的朋友。', explain:'「他们」是 they，两个人以上用 are。'},
+      {type:'choice', prompt:'「我们是好朋友」哪个说法对？', options:['We are good friends.','We is good friends.','Us are good friends.'], answer:0, say:'We are good friends.', zh:'We are good friends. 我们是好朋友。', explain:'「我们」是 we，复数用 are。'},
+      {type:'build', prompt:'把「她是我的妈妈」拼出来', slots:[['She','He','We'],['is','are','am'],['my','I','me'],['mother','father','brother']], answer:['She','is','my','mother'], read:'She is my mother.', zh:'她是我的妈妈。'},
+      {type:'build', prompt:'把「你是我的老师」拼出来', slots:[['You','I','He'],['are','is','am'],['my','me','mine'],['teacher','student','sister']], answer:['You','are','my','teacher'], read:'You are my teacher.', zh:'你是我的老师。'},
+      {type:'choice', prompt:'下面哪一对「谁 + be」配错了？', options:['she → is','we → are','he → are'], answer:2, zh:'he 要配 is，不是 are。', explain:'单数 he/she/it 一律配 is；只有复数 we/you/they 配 are。'} ]},
 ];
 /* ---------- 徽章 ---------- */
 const BADGES = [

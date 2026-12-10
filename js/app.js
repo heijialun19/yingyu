@@ -7,7 +7,7 @@
 /* 构建标识：家长中心底部会显示它。
    用户报"还是有问题"时，第一句要问的就是"你手上是哪一版" ——
    Service Worker 缓存 + 离线包分发，两个都会造成版本混用（已经踩过两次）。 */
-const BUILD = '2026-12-09.4';
+const BUILD = '2026-12-10.1';
 
 /* 游戏数量的唯一真相源：首页岛屿文案、SEO 元信息、games.html 的 GAMES 数组
    都跟它对账。增删游戏时改这里 + 各页 meta，并跑 _audit/check_facts.py。
@@ -1923,28 +1923,32 @@ const sentenceAudioURL = t => {
    2026-11-14.19 v4：137 条 64kbps → 128kbps 重编（同整句降噪，词块是
    整句缺失时的连读兜底，码率必须与整句同规格才没有音质断层）。 */
 const PHRASE_VER = 6;
+/* 2026-12-10：删掉「以冠词结尾」的词块（this_is_a / i_have_a / there_is_an …）。
+   实测这些词块尾部元音 F2≈2000（接近 /i/~/eɪ/），不是弱读 /ə/，
+   和 weak_a 的老 mp3 一起造成「a 念成大写 A」。删掉后这些句子走逐词路径，
+   冠词统一由已验证的 weak_a.wav / weak_an.wav 发声。 */
 const PHRASE_AUDIO = new Set([
   "a_boy","a_girl","are_these","are_they","birds_fly","can_he",
   "can_i","can_she","can_they","can_you","did_you","do_you",
   "do_you_have","do_you_want","do_you_want_to","does_he","does_he_eat","does_he_have",
   "does_he_like","does_he_see","does_he_want","does_it","does_it_eat","does_it_have",
   "does_it_like","does_it_see","does_it_want","does_she","does_she_eat","does_she_have",
-  "does_she_like","does_she_see","does_she_want","every_day","going_to","has_a",
+  "does_she_like","does_she_see","does_she_want","every_day","going_to",
   "he_can_t","he_doesn_t","he_doesn_t_eat","he_doesn_t_have","he_doesn_t_like","he_doesn_t_see",
   "he_doesn_t_want","he_is","he_isn_t","he_likes","he_was","how_many",
   "i_am","i_am_a_boy","i_am_a_girl","i_can","i_can_t","i_don_t",
   "i_don_t_eat","i_don_t_have","i_don_t_like","i_don_t_see","i_don_t_want","i_drink",
-  "i_eat","i_have","i_have_a","i_have_an","i_have_two","i_like",
-  "i_run","i_see","i_see_a","i_see_an","i_was","is_going_to",
+  "i_eat","i_have","i_have_two","i_like",
+  "i_run","i_see","i_was","is_going_to",
   "is_he","is_it","is_on_the","is_on_the_bed","is_on_the_chair","is_on_the_floor",
-  "is_on_the_sofa","is_on_the_table","is_she","is_this","is_this_a","is_this_an",
+  "is_on_the_sofa","is_on_the_table","is_she","is_this",
   "it_doesn_t","it_doesn_t_eat","it_doesn_t_have","it_doesn_t_like","it_doesn_t_see","it_doesn_t_want",
-  "it_is","it_is_a","it_isn_t","my_name_is","on_the","over_there",
+  "it_is","it_isn_t","my_name_is","on_the","over_there",
   "she_can","she_can_t","she_doesn_t","she_doesn_t_have","she_doesn_t_like","she_doesn_t_see",
   "she_doesn_t_want","she_is","she_is_not","she_isn_t","she_was","the_cat_is",
-  "there_are","there_are_some","there_is_a","there_is_an","they_are","they_aren_t",
+  "there_are","there_are_some","they_are","they_aren_t",
   "they_can_t","they_don_t","they_don_t_have","they_don_t_like","they_don_t_see","they_don_t_want",
-  "they_were","this_is","this_is_a","this_is_an","this_is_my","want_to",
+  "they_were","this_is","this_is_my","want_to",
   "was_at","we_are","we_drink","we_drink_milk","we_have","we_like",
   "we_sing","were_at","what_is","where_is","you_can_t"
 ]);
@@ -1958,14 +1962,19 @@ const phraseAudioURL = t => {
    ★ 独立版本号：只重做这两个文件时，不必让 2903 条单词音频一起作废。
    2026-11-13.10 v2：旧文件是 ljspeech 另一副嗓子 + /ʌ/ 重读（"啊/阿"），
    换成同一说话人(381)的真 schwa 音素，与词块里的 a 完全一个音色。 */
-const WEAK_VER = 2;
+const WEAK_VER = 3;
 const localAudioURL = t => {
   const k = audioSlug(t);
   if (!k) return '';
   /* 整句自有音频优先：命中就一次播完，不再逐词拼接。
      speak() 里那句「含空格就走接龙」的判断正是看这里有没有命中。 */
   /* 弱读冠词走自己的版本号，别被 AUDIO_VER 带着全站重下 */
-  if (k === 'weak_a' || k === 'weak_an') return `audio/${k}.mp3?v=${WEAK_VER}`;
+  /* 2026-12-10：weak_a / weak_an 改指向 .wav。
+     旧 mp3 的包络是两段爆发（把冠词念了两遍），孩子听到的就是「念成大写 A」。
+     新文件是从同一说话人的正确整句里切出的真实弱读：
+     weak_a 取自 this_is_a_dog.mp3 的 492-606ms（114ms 单段），
+     weak_an 取自 this_is_an.mp3 的 355-560ms（205ms 单段）。 */
+  if (k === 'weak_a' || k === 'weak_an') return `audio/${k}.wav?v=${WEAK_VER}`;
   const whole = sentenceAudioURL(t);
   if (whole) return whole;
   /* 连读词块：句子接龙里命中就一次播完这一整块（含弱读冠词） */
