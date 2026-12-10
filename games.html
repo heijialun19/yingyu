@@ -83,7 +83,10 @@
 </style>
 <style>
 /* 2026-12-01.71 游戏页：卡片按屏幕高度长高，最后那条招牌位保持紧凑 */
-@media (max-width:560px) and (min-height:700px){
+/* ★ 2026-12-10：门槛从 700px 降到 520px。
+   原来 640 高的机型（如 360x640）吃不到这套一屏规则，最后一张卡退化成 62px、
+   整页 688px 要滚动 —— 小屏上又会变成「拼读闯关被压扁」。 */
+@media (max-width:560px) and (min-height:520px){
   /* ★ 2026-12-08：原来 min-height 减 84px 给底栏，但底栏是 fixed 不占流内空间，
      减了 84 就在内容底部凭空留白。改成占满整个视口高度。 */
   /* ★ 2026-12-09：必须 box-sizing:border-box —— 否则 height:100dvh + padding-bottom:76px
@@ -99,11 +102,13 @@
   /* ★ 2026-12-09：用户要求游戏页一屏化。原来 7 张卡排成「3 行 + 招牌位」，
      每行还带 min-height:2.6em 的描述行，总高 856px > 视口 780px，最后一张被底栏压住。
      现在：4 行等高（minmax(0,1fr) 才能真的压缩，min-content 会撑住不下）+ 去掉描述行固定高度。 */
-  /* ★ 2026-12-10（第二轮）：改回「3 行等分 + 招牌位按内容高」。
-     上一版用 4 行等分 + 招牌位 align-self:end，结果第 4 行被拉得很高、
-     招牌位贴在最下面，中间空出一大块（用户截图指的就是这块）。 */
-  .game-grid{flex:1 1 auto;grid-template-rows:repeat(3,minmax(0,1fr)) auto!important;
-    grid-auto-rows:auto!important;gap:8px!important;min-height:0!important}
+  /* ★ 2026-12-10（第三轮）：7 张卡**等高**，第 7 张整行铺满。
+     过程：v109 用 3 行+招牌位 → 招牌位很矮（用户说「拼读闯关这么小、其他这么大，太难看」）；
+     v110 改 4 行等分但招牌位 align-self:end → 第 4 行被拉高、中间空一整行。
+     现在：4 行等分 + 招牌位 stretch 铺满第 4 行 + 内容仍用**竖排**（图标在上、文字在下），
+     于是 7 张卡视觉一致，既没有空白也不显得某一张被压扁。 */
+  .game-grid{flex:1 1 auto;grid-template-rows:repeat(4,minmax(0,1fr))!important;
+    grid-auto-rows:minmax(0,1fr)!important;gap:8px!important;min-height:0!important}
   .game-grid .island{padding:6px 8px!important;min-height:0!important;height:auto!important;
     justify-content:center!important;overflow:hidden!important}
   .game-grid .island .isl-emoji{font-size:clamp(22px,3.4vh,34px)!important;margin:0 0 2px!important;line-height:1.1!important}
@@ -112,11 +117,12 @@
     min-height:0!important;margin:2px 0 0!important;
     display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
   /* 最后那条招牌位：高度贴内容、不被 1fr 拉高（否则它比上面卡片高出一截，很突兀） */
-  .game-grid .island.isl-wide{align-self:stretch!important;height:auto!important;min-height:56px!important;
-    padding:8px 14px!important;flex-direction:row!important;gap:12px!important;justify-content:flex-start!important}
-  .game-grid .island.isl-wide .isl-emoji{font-size:26px!important;margin:0!important}
-  .game-grid .island.isl-wide h3{margin:0!important}
-  .game-grid .island.isl-wide p{min-height:0!important;-webkit-line-clamp:1!important}
+  /* 招牌位：铺满整行、高度与其他卡一致、内容竖排居中对齐 */
+  .game-grid .island.isl-wide{align-self:stretch!important;height:auto!important;min-height:0!important;
+    padding:6px 10px!important;flex-direction:column!important;gap:0!important;justify-content:center!important}
+  .game-grid .island.isl-wide .isl-emoji{font-size:clamp(22px,3.4vh,34px)!important;margin:0 0 2px!important}
+  .game-grid .island.isl-wide h3{margin:0!important;font-size:.92rem!important}
+  .game-grid .island.isl-wide p{min-height:0!important;-webkit-line-clamp:2!important;font-size:.66rem!important}
 }
 </style>
 <style>
