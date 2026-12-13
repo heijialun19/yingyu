@@ -7,7 +7,7 @@
 /* 构建标识：家长中心底部会显示它。
    用户报"还是有问题"时，第一句要问的就是"你手上是哪一版" ——
    Service Worker 缓存 + 离线包分发，两个都会造成版本混用（已经踩过两次）。 */
-const BUILD = '2026-12-10.3';
+const BUILD = '2026-12-13.1';
 
 /* 游戏数量的唯一真相源：首页岛屿文案、SEO 元信息、games.html 的 GAMES 数组
    都跟它对账。增删游戏时改这里 + 各页 meta，并跑 _audit/check_facts.py。
@@ -567,7 +567,7 @@ function renderGradePicker(sel) {
    （"exclusively for Research Purposes only"、禁止 distribute），不能公开发布，
    已作废。最终选 ljspeech：**公有领域（LJSpeech）**，句内底噪 -70.3dB 优于原 -65.6dB。
    音素块仍是母语者录音，WEAK_VER 不动（0.2s schwa，音色差异不可辨）。 */
-const AUDIO_VER = 6;
+const AUDIO_VER = 7;   /* 2026-12-13：全部单词音频改用 Kokoro af_kore（与整句同一音色） */
 /* 2026-11-15.5：个别词的发音单独重修过（pe 原来只读 "P"；with 孤立发音只有 0.174s）。
    用 &f=1 只让这几个文件失效——不动 AUDIO_VER，否则 2912 个词全部重下。 */
 /* 重做过、需要让老缓存失效的单词音频。加进来只会让这几个文件的 URL 变形，
@@ -1922,7 +1922,7 @@ const sentenceAudioURL = t => {
    ★ PHRASE_VER 独立于 AUDIO_VER / SENTENCE_VER，重做词块只升它。
    2026-11-14.19 v4：137 条 64kbps → 128kbps 重编（同整句降噪，词块是
    整句缺失时的连读兜底，码率必须与整句同规格才没有音质断层）。 */
-const PHRASE_VER = 6;
+const PHRASE_VER = 7;   /* 2026-12-13：连读词块同步换成 af_kore，避免一句里换人 */
 /* 2026-12-10：删掉「以冠词结尾」的词块（this_is_a / i_have_a / there_is_an …）。
    实测这些词块尾部元音 F2≈2000（接近 /i/~/eɪ/），不是弱读 /ə/，
    和 weak_a 的老 mp3 一起造成「a 念成大写 A」。删掉后这些句子走逐词路径，

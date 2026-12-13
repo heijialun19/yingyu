@@ -323,6 +323,14 @@ const PHONICS = [
     rule: '有些字母在词里不出声：knife 的 k、write 的 w、comb 的 b、hour 的 h',
     note: 'igh / light 里的 gh 也不发音（L8 学过）；eight 的 gh 同样不出声。',
     words: ['knee','know','knife','write','wrong','climb','comb','hour'] },
+  /* ★ 2026-12-13 新增：开音节（元音站音节末尾 = 读字母本名）
+     参考《30天学会自然拼读》第 2 页。站内真缺口：he / she / me / we / be / hi / go / no / so
+     全是一年级高频词，却既不属于 CVC 短元音、也不属于魔法 e。
+     故意不给 segs：按字母拆成 b-e 会教成 /b/+/e/ 的错误读法，这一族只做整体认读。 */
+  { name: '开音节 · 元音读本名', id: 'open', sounds: [],
+    tip: '元音站在音节末尾、后面没有辅音挡住，就读字母本名（he / hi / go / no）',
+    note: '开音节 vs 闭音节：met 的 e 被 t 挡住读短音 /e/；me 的 e 站在末尾没人挡，读本名 /i/。对比着读最有效。',
+    words: ['he','she','me','we','be','hi','go','no','so','baby','open','paper'] },
 ];
 
 /* ---- 词族里不在 999 主词库的词（Get Smart Phonics 线的 26 个词） ----
@@ -644,7 +652,7 @@ const PH_LEVELS = [
     goal: '结尾的 e 不出声，让元音念本名',
     intro: '结尾的 e <b>不出声</b>，它像个小魔法师，让前面的元音念自己的<b>本名</b>：a_e 读 /eɪ/、i_e 读 /aɪ/、o_e 读 /oʊ/、u_e 读 /u/（或 /ju/）。这些词先<b>整体认读</b>（硬拆成 c-a-k-e 会读错）。',
     goals: ['知道「哑巴 e」的魔法', '整体认读 cake / kite / nose', '读 4 句可解码小句'],
-    fams: ['a_e', 'i_e', 'o_e', 'u_e'],
+    fams: ['a_e', 'i_e', 'o_e', 'u_e', 'open'],
     sight: [],
     sents: ['The cake is on the plate.', 'The rose is red.', 'I can ride a bike.', 'The stone is big.'] },
   { id: 'L7', icon: '🐻', name: '卷舌音', kind: 'words',
