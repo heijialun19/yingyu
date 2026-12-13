@@ -398,6 +398,7 @@ window.__AUDIO_LIST = [
   "yummy","z","zebra","zebras","zee","zero","zip","zongzi",
   "zoo"
 ,
-  "by","cannot","sound","dark","whole","page","clear","measure","thick","step","lot","bit","compare","sense","sure","simple","hit","boil","wide","dim","bench","case","happen","mean","strange","point","wonder","mind","rush","mend","pat","fill"];
+  "by","cannot","sound","dark","whole","page","clear","measure","thick","step","lot","bit","compare","sense","sure","simple","hit","boil","wide","dim","bench","case","happen","mean","strange","point","wonder","mind","rush","mend","pat","fill",
+  "bugs","float","rails","blows","seeds","itself",];
 window.__audioListReady = true;
 if (typeof window.__registerAudioList === 'function') window.__registerAudioList();
