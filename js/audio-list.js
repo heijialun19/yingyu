@@ -399,6 +399,8 @@ window.__AUDIO_LIST = [
   "zoo"
 ,
   "by","cannot","sound","dark","whole","page","clear","measure","thick","step","lot","bit","compare","sense","sure","simple","hit","boil","wide","dim","bench","case","happen","mean","strange","point","wonder","mind","rush","mend","pat","fill",
-  "bugs","float","rails","blows","seeds","itself",];
+  "bugs","float","rails","blows","seeds","itself",
+  "babies","boxes","buses","cooked","danced","helped","jumped","rained","running","shelves","snowed","swimming","visited","women",
+  "tom","lily","tom_s","lily_s","cat_s","mother_s","teacher_s",];
 window.__audioListReady = true;
 if (typeof window.__registerAudioList === 'function') window.__registerAudioList();
