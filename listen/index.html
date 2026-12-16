@@ -741,6 +741,17 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
   function recordLast(){ var it=cur(); if(!it) return;
     prog.last={unit:it.u.id,qi:it.qi}; prog.lv=it.u.lv; saveProg(); }
 
+  /* 关卡格统一委托，绑在容器上（paintPicker 重建 innerHTML 也不会失效） */
+  (function bindGrid(){
+    var grid=document.getElementById('grid');
+    if(!grid) return;
+    grid.addEventListener('click',function(e){
+      var b=e.target&&e.target.closest?e.target.closest('.cell'):null;
+      if(!b||!grid.contains(b)) return;
+      enterLevel(Number(b.dataset.lv),Number(b.dataset.seq));
+    });
+  })();
+
   function paintPicker(){
     var lv=prog.lv||1;
     var tabs=$('lvtabs'); tabs.innerHTML='';
@@ -762,7 +773,9 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
       if(here) c.className+=' here';
       c.innerHTML='<b>'+u.seq+'</b><small>'+((u.qs||[]).length)+'题</small>'
         + (prog.done[u.id]?'<span class="tick">✓</span>':(here?'<span class="tick" style="color:#4EC5F1">●</span>':''));
-      c.onclick=function(){ enterLevel(lv,u.seq); };
+      /* 2026-12-16：事件委托——重建网格后不依赖每格自己的 onclick，
+         点数字（<b>）或空白区都落在同一格，避免偶发「点了没反应」。 */
+      c.dataset.lv=String(lv); c.dataset.seq=String(u.seq); c.type='button';
       g.appendChild(c);
     });
 
@@ -776,9 +789,21 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
   }
 
   function enterLevel(lv,seq){
-    lvSel=lv; buildQ(lv);
-    for(var k=0;k<Q.length;k++){ if(Q[k].u.seq===seq){ i=k; break; } }
-    locked=false; $('start').style.display='none'; render(); play();
+    try{
+      lvSel=lv; buildQ(lv);
+      var hit=-1;
+      for(var k=0;k<Q.length;k++){ if(Q[k].u.seq===seq){ hit=k; break; } }
+      if(hit<0 || !Q[hit]) throw new Error('关卡数据未就绪 lv='+lv+' seq='+seq);
+      i=hit;
+      locked=false; $('start').style.display='none'; render(); play();
+    }catch(err){
+      /* 以前这里抛异常 = 遮罩已隐藏但题目没渲染，看起来就是「点了没反应」。
+         现在一律退回选关页并把原因写出来，让用户能重试，不再卡死。 */
+      try{ console.error('enterLevel 失败：',err); }catch(e){}
+      try{ $('start').style.display=''; paintPicker(); }catch(e){}
+      var tip=$('pickSub');
+      if(tip) tip.textContent='这一关没打开（'+(err&&err.message?err.message:'未知原因')+'）· 请再点一次；反复失败请刷新页面';
+    }
   }
 
   function resumeLast(){
