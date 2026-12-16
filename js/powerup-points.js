@@ -1,8 +1,8 @@
 /* ============================================================
-   Power Up 知识点卡 v2.2（2026-11-28 L4-L6 官方目录对齐）
-   由 _pu/build_spec_v2.py 生成，勿手改。
-   · L1-L3：v2.0 卡保持不变；L4-L6：按官方 Map 重写（语法讲解逐单元手写）
-   · 每单元 3 张：语法 / 拼读（官方 Sounds and spelling 或 Pronunciation）/ 拓展（跨学科+阅读+SEL+考试对接）
+   Power Up 知识点卡 v4（2026-12-16）
+   · L1-L3：原卡不动（6 张/单元：手写语法讲解 + 词汇 + 拼读 + 拓展 …）
+   · L4-L6：每个官方语法点单独一张（附例句）+ 本单元词汇 + 单元任务与考试
+   · 自动生成自 _pu/build_v4_points.py（可重跑，幂等）
    ============================================================ */
 'use strict';
 const POWERUP_POINTS = {
@@ -1539,14 +1539,33 @@ const POWERUP_POINTS = {
     "kid": "新学年欢迎回来！把 Level 3 学过的自我介绍、have got、like 和过去式捡起来复习一遍，很快就能进入状态。",
     "tip": "本单元语法",
     "en": ""
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：主角人名 · 人物描写。本单元要会读会认的 8 个词：welcome 欢迎、friend 朋友、boy 男孩、girl 女孩、name 名字、happy 开心的、twin 双胞胎、family 家。",
+    "tip": "会读、会认、会说",
+    "en": "welcome",
+    "zh": "欢迎"
    }
   ],
   "pu4-u1": [
    {
-    "t": "📐 语法：might/may 表推测（It might be ",
+    "t": "📐 语法：might/may 表推测",
     "kid": "猜事情用 might 或 may：It might be hot.（可能很热）You may need boots.（你可能需要靴子）。不定代词一族要记牢：everywhere 到处、somewhere 某处、anywhere 任何处、nowhere 无处；人用 everyone / someone / anyone / no-one，物用 everything / something / anything / nothing。",
     "tip": "本单元语法",
-    "en": ""
+    "en": "It might be hot."
+   },
+   {
+    "t": "📐 语法：不定代词 everywhere/somewhere/anywhe",
+    "kid": "本单元的语法点：不定代词 everywhere/somewhere/anywhere/nowhere、everyone/someone/anyone/no-one、everything/something/anything/nothing",
+    "tip": "本单元语法"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：月份与序数词 · 旅程。本单元要会读会认的 14 个词：month 月份、year 年、first 首先、last 最后的、next 下一个、trip 旅程、travel 旅行、journey 旅途、ticket 票、map 地图、warm 温暖、cool 凉爽、hot 热、raincoat 雨衣。",
+    "tip": "会读、会认、会说",
+    "en": "month",
+    "zh": "月份"
    },
    {
     "t": "🔤 拼读：月份词的重音",
@@ -1559,14 +1578,32 @@ const POWERUP_POINTS = {
     "kid": "跨学科：What's the climate like? 气候与气候带 · The Arabian Desert；本单元阅读：The lion of the Seas（儿童百科条目）；社会情感：文化意识；考试对接：A2 Reading and Writing。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Plan a trip with a friend。考试对接：A2 Reading and Writing。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu4-u2": [
    {
-    "t": "📐 语法：一般过去时复习：规则与不规则动词 + ago（We ",
+    "t": "📐 语法：一般过去时复习：规则与不规则动词 + ago",
     "kid": "说「多久以前」把 ago 放在时间后面：three days ago 三天前。too 表示太多（带贬义）：There is too much pollution.；enough 表示足够：There is not enough ice. 过去式不规则变化要背：go→went、sleep→slept。",
     "tip": "本单元语法",
-    "en": ""
+    "en": "We got here three days ago."
+   },
+   {
+    "t": "📐 语法：too 和 enough",
+    "kid": "本单元的语法点：too 和 enough（There is too much pollution. / There is not enough ice.）",
+    "tip": "本单元语法",
+    "en": "There is too much pollution."
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：自然界 · 动物。本单元要会读会认的 16 个词：earth 地球、sky 天空、star 星星、moon 月亮、sun 太阳、tree 树、flower 花、river 河、mountain 大山、sea 大海、panda 熊猫、tiger 老虎、lion 狮子、elephant 大象、bird 小鸟、fish 鱼。",
+    "tip": "会读、会认、会说",
+    "en": "earth",
+    "zh": "地球"
    },
    {
     "t": "🔤 拼读：silent e 不发音的 e",
@@ -1579,14 +1616,31 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Save our world 濒危动物 · Animals in Australia；本单元阅读：When Dad lost his glasses（诗歌）；社会情感：系统思维 · 欣赏相互依存；考试对接：A2 Listening。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Make an explorer's expedition diary。考试对接：A2 Listening。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu4-u3": [
    {
-    "t": "📐 语法：现在完成时表经历（Have you ever won",
+    "t": "📐 语法：现在完成时表经历",
     "kid": "问「你有没有做过某事」用 Have you ever …?：Have you ever won a race? 已经做完了用 already：I have already taken 100 photos. 还没做用 yet（放句尾）：I have not seen the pyramids yet. 刚刚做完用 just：We have just finished in Brazil.",
     "tip": "本单元语法",
-    "en": ""
+    "en": "Have you ever won a competition?"
+   },
+   {
+    "t": "📐 语法：现在完成时 + just/already/yet",
+    "kid": "本单元的语法点：现在完成时 + just/already/yet（I have already taken more than 100 photos. / I have not seen the pyramids yet.）",
+    "tip": "本单元语法"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：比赛 · 音乐与节日。本单元要会读会认的 12 个词：race 比赛、winner 获胜者、music 音乐、song 歌曲、dance 跳舞、sing 唱歌、game 游戏、win 赢、party 聚会、play 玩、photo 照片、year 年。",
+    "tip": "会读、会认、会说",
+    "en": "race",
+    "zh": "比赛"
    },
    {
     "t": "🔤 拼读：b 和 v 的辨音",
@@ -1599,14 +1653,31 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Making music history 乐器的历史 · Brazilian carnival music；本单元阅读：The local football hero（真实故事）；社会情感：创意思维；考试对接：A2 Listening。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Have a quiz party。考试对接：A2 Listening。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu4-u4": [
    {
-    "t": "📐 语法：过去进行时（We were waiting at t",
+    "t": "📐 语法：过去进行时",
     "kid": "过去某一刻正在做的事用 was/were + 动词-ing：I was looking for my ticket when it started to rain. 「从过去某点持续到现在」用 since（起点）或 for（时长）：since I was a teenager / for 22 years。",
     "tip": "本单元语法",
-    "en": ""
+    "en": "We were waiting at the bus stop when it started to rain."
+   },
+   {
+    "t": "📐 语法：现在完成时 + since/for",
+    "kid": "本单元的语法点：现在完成时 + since/for（I have worked in restaurants since I was a teenager.）",
+    "tip": "本单元语法"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：提供/承诺/请求的动词 · 报时。本单元要会读会认的 14 个词：o'clock 点钟、hour 小时、minute 分钟、today 今天、tonight 今晚、tomorrow 明天、yesterday 昨天、now 现在、early 早、late 晚、day 天、week 星期、wait 等待、look 看。",
+    "tip": "会读、会认、会说",
+    "en": "o'clock",
+    "zh": "点钟"
    },
    {
     "t": "🔤 拼读：ee 的多种拼法",
@@ -1619,14 +1690,32 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Time zones 时区 · New Year celebrations around the world；本单元阅读：The legend of Mother Mountain（传说）；社会情感：数字素养 · 欣赏相互依存；考试对接：A2 Listening。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Write a chain story。考试对接：A2 Listening。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu4-u5": [
    {
-    "t": "📐 语法：will/won't（We will not go ",
+    "t": "📐 语法：will/won't",
     "kid": "天气预报用 will：It will snow tonight. 否定 won't。说「因为」用 because（接原因），说「所以」用 so（接结果）：We did not go skiing because it was foggy. / It was foggy, so we did not ski.",
     "tip": "本单元语法",
-    "en": ""
+    "en": "We will not go outside today."
+   },
+   {
+    "t": "📐 语法：连词 so 和 because",
+    "kid": "本单元的语法点：连词 so 和 because（We did not go skiing because it was foggy. / We could not see very well, so it was not safe to ski.）",
+    "tip": "本单元语法",
+    "en": "We did not go skiing because it was foggy."
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：季节与天气 · 冬季。本单元要会读会认的 16 个词：weather 天气、snow 雪、rain 雨、wind 风、cloud 云、hot 热、cold 冷、warm 温暖、cool 凉爽、sunny 晴朗的、rainy 下雨的、windy 刮风的、snowy 下雪的、cloudy 多云的、raincoat 雨衣、umbrella 雨伞。",
+    "tip": "会读、会认、会说",
+    "en": "weather",
+    "zh": "天气"
    },
    {
     "t": "🔤 拼读：-er / -ar / -or 结尾复习",
@@ -1639,14 +1728,31 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Spring, summer, autumn, winter 四季成因 · Climate in Argentina；本单元阅读：Tomás and the snowman（真实故事）；社会情感：创意思维；考试对接：A2 Speaking。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Prepare a TV weather report。考试对接：A2 Speaking。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu4-u6": [
    {
-    "t": "📐 语法：反义疑问句（You are a mechanic, ",
-    "kid": "反义疑问句：前面肯定后面就否定，前面否定后面就肯定——You are a mechanic, are not you? / You cannot fix robots, can you? 回应别人用短问句：I have got a problem. — Have you?",
+    "t": "📐 语法：反义疑问句",
+    "kid": "反义疑问句：前面肯定后面就否定，前面否定后面就肯定——You are a mechanic, aren't you? / You cannot fix robots, can you? 回应别人用短问句：I have got a problem. — Have you?",
     "tip": "本单元语法",
-    "en": ""
+    "en": "You are a mechanic, aren't you?"
+   },
+   {
+    "t": "📐 语法：短问句",
+    "kid": "本单元的语法点：短问句（I have got a problem. — Have you? / I cannot find my mobile phone. — Can't you?）",
+    "tip": "本单元语法"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：职业 · 职场。本单元要会读会认的 14 个词：job 工作、work 工作、doctor 医生、nurse 护士、teacher 老师、driver 司机、farmer 农民、worker 工人、cook 厨师、pilot 飞行员、scientist 科学家、police 警察、robot 机器人、computer 电脑。",
+    "tip": "会读、会认、会说",
+    "en": "job",
+    "zh": "工作"
    },
    {
     "t": "🔤 拼读：复合名词的重音",
@@ -1659,14 +1765,31 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Inventions and robotics 发明与机器人 · South Korean inventions；本单元阅读：Buddie has fun（科幻故事）；社会情感：情感发展 · 数字素养；考试对接：A2 Reading and Writing。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Prepare for a job interview。考试对接：A2 Reading and Writing。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu4-u7": [
    {
-    "t": "📐 语法：过去分词 seen/found/driven/rid",
+    "t": "📐 语法：过去分词 seen/found/driven/ridden/ta",
     "kid": "过去分词是完成时和被动语态的积木：seen、found、taken、broken…。说「被用来做某事」用 be used to do 或 be used for doing：They were used to bury the kings. / It is used for teaching people.",
+    "tip": "本单元语法"
+   },
+   {
+    "t": "📐 语法：be used for/to",
+    "kid": "本单元的语法点：be used for/to（They were used to bury the Egyptian kings. / They are used for teaching people about the Ancient Egyptians.）",
     "tip": "本单元语法",
-    "en": ""
+    "en": "They were used to bury the Egyptian kings."
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：家中物品 · 描写物品的形容词。本单元要会读会认的 16 个词：home 家、house 房子、door 门、window 窗户、table 桌子、sofa 沙发、lamp 台灯、kitchen 厨房、bedroom 卧室、chair 椅子、bed 床、big 大的、small 小的、new 新的、round 圆的、black 黑色。",
+    "tip": "会读、会认、会说",
+    "en": "home",
+    "zh": "家"
    },
    {
     "t": "🔤 拼读：j 的拼法",
@@ -1679,14 +1802,31 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Time machines 物品的演化 · The pyramids of Ancient Egypt；本单元阅读：The boy king（历史小说）；社会情感：社会责任；考试对接：A2 Reading and Writing。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Make a poster about a household object。考试对接：A2 Reading and Writing。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu4-u8": [
    {
-    "t": "📐 语法：will 和 going to（We are goi",
+    "t": "📐 语法：will 和 going to",
     "kid": "打算做的事用 be going to：We are going to have a special visitor. 预测用 will：Some people think we will live on Mars. 三种过去时（一般 / 进行 / 完成）按场景选，讲故事时尤其要分清。",
     "tip": "本单元语法",
-    "en": ""
+    "en": "We are going to have a special visitor."
+   },
+   {
+    "t": "📐 语法：过去时态总复习",
+    "kid": "本单元的语法点：过去时态总复习",
+    "tip": "本单元语法"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：太空 · 冒险词汇。本单元要会读会认的 14 个词：star 星星、moon 月亮、sky 天空、earth 地球、sun 太阳、plane 飞机、ship 轮船、boat 小船、light 轻的、high 高的、far 远的、first 首先、photo 照片、game 游戏。",
+    "tip": "会读、会认、会说",
+    "en": "star",
+    "zh": "星星"
    },
    {
     "t": "🔤 拼读：s + 辅音连缀",
@@ -1699,14 +1839,32 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Preparing for Mars 火星探索 · The International Space Station；本单元阅读：My space blog（博客）；社会情感：想象替代未来；考试对接：A2 Reading and Writing。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Write a space mission report。考试对接：A2 Reading and Writing。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu4-u9": [
    {
-    "t": "📐 语法：It smells/tastes/looks/fee",
+    "t": "📐 语法：It smells/tastes/looks/feels/sou",
     "kid": "闻起来 / 尝起来 / 看起来像什么用感官动词 + like：It smells like carrot cake. / It looked like a nest. 「让某人觉得怎么样」用 make + 人 + 形容词：The smell is making me hungry.",
     "tip": "本单元语法",
-    "en": ""
+    "en": "It felt like dry grass."
+   },
+   {
+    "t": "📐 语法：make somebody + adjective",
+    "kid": "本单元的语法点：make somebody + adjective（The smell is making me hungry.）",
+    "tip": "本单元语法",
+    "en": "The smell is making me hungry."
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：三餐与零食 · 烹饪。本单元要会读会认的 14 个词：breakfast 早餐、lunch 午餐、dinner 晚餐、rice 米饭、bread 面包、egg 鸡蛋、milk 牛奶、cake 蛋糕、sweet 甜的、chocolate 巧克力、biscuit 饼干、cook 厨师、eat 吃、drink 喝。",
+    "tip": "会读、会认、会说",
+    "en": "breakfast",
+    "zh": "早餐"
    },
    {
     "t": "🔤 拼读：sh 的拼法",
@@ -1719,6 +1877,11 @@ const POWERUP_POINTS = {
     "kid": "跨学科：How chocolate is made 巧克力生产 · Traditional food in the UK；本单元阅读：The gingerbread girl's adventure（童话改编）；社会情感：情感发展 · 欣赏文化多样性；考试对接：A2 Reading and Writing。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Invent a new recipe。考试对接：A2 Reading and Writing。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu4-r1": [
@@ -1728,6 +1891,13 @@ const POWERUP_POINTS = {
     "tip": "复习：enjoy+doing、序数词、最高级初步",
     "en": "Science is interesting, but math is hard.",
     "zh": "复习 1-3"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：本单元主题。本单元要会读会认的 14 个词：English 英语、math 数学、science 科学、homework 作业、subject 学科、hour 小时、minute 分钟、quarter 一刻钟、whale 鲸鱼、dolphin 海豚、shark 鲨鱼、octopus 章鱼、sea 大海、island 岛。",
+    "tip": "会读、会认、会说",
+    "en": "English",
+    "zh": "英语"
    },
    {
     "t": "🔤 拼读词族：sh（如 English / shark）",
@@ -1760,6 +1930,13 @@ const POWERUP_POINTS = {
     "zh": "复习 4-6"
    },
    {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：本单元主题。本单元要会读会认的 14 个词：spring 春天、summer 夏天、autumn 秋天、season 季节、storm 暴风雨、temperature 温度、raincoat 雨衣、umbrella 雨伞、wash 洗、cook 厨师、kitchen 厨房、clock 钟、kind 善良的、honest 诚实的。",
+    "tip": "会读、会认、会说",
+    "en": "spring",
+    "zh": "春天"
+   },
+   {
     "t": "🔤 拼读词族：er（如 summer / temperature）",
     "kid": "summer、temperature 都属于 er 词族——同一组字母读同一个音。点开词卡上的拼读行，跟着读三遍，见词就能读。",
     "tip": "er 词族",
@@ -1790,6 +1967,13 @@ const POWERUP_POINTS = {
     "zh": "复习 7-9"
    },
    {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：本单元主题。本单元要会读会认的 14 个词：money 钱、price 价格、expensive 昂贵的、market 市场、size 尺码、travel 旅行、ticket 票、beach 海滩、photo 照片、TV 电视、phone 电话、piano 钢琴、concert 音乐会、cartoon 动画片。",
+    "tip": "会读、会认、会说",
+    "en": "money",
+    "zh": "钱"
+   },
+   {
     "t": "🔤 语音拼读：money",
     "kid": "点开本单元词卡的拼读行，按音节把 money 读准，再连读整词。",
     "tip": "见词能读",
@@ -1815,10 +1999,23 @@ const POWERUP_POINTS = {
  "pu5": {
   "pu5-u1": [
    {
-    "t": "📐 语法：比较级形容词、副词与 as … as（The blu",
+    "t": "📐 语法：比较级形容词、副词与 as … as",
     "kid": "比较级：more expensive than（比…更贵）、fits better（更合身）；同级比较 as … as：It is not as heavy as the grey jacket. 时刻表类的将来用一般现在时：The show starts at one o'clock tomorrow.",
     "tip": "本单元语法",
-    "en": ""
+    "en": "The blue jacket is more expensive than the grey jacket, but it fits better."
+   },
+   {
+    "t": "📐 语法：一般现在时表将来",
+    "kid": "本单元的语法点：一般现在时表将来（What time does the fashion show start tomorrow?）",
+    "tip": "本单元语法",
+    "en": "What time does the fashion show start tomorrow?"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：衣服 · 衣服部件。本单元要会读会认的 16 个词：shirt 衬衫、T-shirt T恤、dress 连衣裙、skirt 短裙、pants 裤子、shorts 短裤、coat 大衣、sweater 毛衣、jacket 夹克、hat 帽子、cap 鸭舌帽、shoe 鞋、sock 袜子、clothes 衣服、scarf 围巾、glove 手套。",
+    "tip": "会读、会认、会说",
+    "en": "shirt",
+    "zh": "衬衫"
    },
    {
     "t": "🔤 拼读：复数 s 的发音",
@@ -1831,14 +2028,32 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Clothes throughout history 服饰的过去、现在与未来；本单元阅读：King Canute's day on the beach（面对挫折的故事）；社会情感：情感发展 · 探索解决方案；考试对接：A2 Key for Schools: Reading and Writing Part 1 / Listening Part 1。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Plan a fashion show。考试对接：A2 Key for Schools: Reading and Writing Part 1 / Listening Part 1。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu5-u2": [
    {
-    "t": "📐 语法：第一条件句（If something breaks,",
+    "t": "📐 语法：第一条件句",
     "kid": "恒真条件用零条件句：If you press this button, it turns on.（按就亮，永远成立）将来可能发生用第一条件句：If something breaks, a robot will fix it.——if 从句用现在时，主句用 will。",
     "tip": "本单元语法",
-    "en": ""
+    "en": "If something breaks, a robot will fix it."
+   },
+   {
+    "t": "📐 语法：零条件句",
+    "kid": "本单元的语法点：零条件句（If you press this button, it turns on.）",
+    "tip": "本单元语法",
+    "en": "If you press this button, it turns on."
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：科技 · 使用电脑的动词。本单元要会读会认的 12 个词：computer 电脑、robot 机器人、phone 电话、screen 屏幕、email 电子邮件、game 游戏、TV 电视、photo 照片、write 写、draw 画画、read 读书、play 玩。",
+    "tip": "会读、会认、会说",
+    "en": "computer",
+    "zh": "电脑"
    },
    {
     "t": "🔤 拼读：双音节词的音节重音",
@@ -1851,14 +2066,32 @@ const POWERUP_POINTS = {
     "kid": "跨学科：How to make an app 什么是应用、怎么做一个；本单元阅读：The Tech Times（关于嫉妒的报纸文章）；社会情感：创意思维 · 沟通；考试对接：A2 Key for Schools: Speaking Part 1 / Reading and Writing Part 2。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Invent a piece of technology for a home of the future。考试对接：A2 Key for Schools: Speaking Part 1 / Reading and Writing Part 2。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu5-u3": [
    {
-    "t": "📐 语法：一般现在时被动语态（The hosts are de",
+    "t": "📐 语法：一般现在时被动语态",
     "kid": "被动语态 = be + 过去分词，说「由谁决定」：The hosts are decided by the World Rugby Council. 提议三件套：Shall we watch…? / I think we should ask Mum. / Maybe we could look online.",
     "tip": "本单元语法",
-    "en": ""
+    "en": "The hosts are decided by the World Rugby Council."
+   },
+   {
+    "t": "📐 语法：shall/could/should 提议",
+    "kid": "本单元的语法点：shall/could/should 提议（Shall we watch the wheelchair rugby? / I think we should ask Mum and Dad.）",
+    "tip": "本单元语法",
+    "en": "Shall we watch the wheelchair rugby?"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：运动 · 运动动作、人物与装备。本单元要会读会认的 16 个词：football 足球、basketball 篮球、ping-pong 乒乓球、baseball 棒球、swim 游泳、run 跑、jump 跳、skate 滑冰、ski 滑雪、ride 骑、race 比赛、win 赢、winner 获胜者、exercise 锻炼、climb 爬、throw 扔。",
+    "tip": "会读、会认、会说",
+    "en": "football",
+    "zh": "足球"
    },
    {
     "t": "🔤 拼读：元音发音",
@@ -1871,6 +2104,11 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Practice makes perfect 运动员赛前怎么训练吃睡；本单元阅读：The Spartan Princess（关于坚持的漫画）；社会情感：创意思维；考试对接：A2 Key for Schools: Listening Part 2 / Reading and Writing Part 5。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Create a news report about a sporting event。考试对接：A2 Key for Schools: Listening Part 2 / Reading and Writing Part 5。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu5-u4": [
@@ -1878,7 +2116,19 @@ const POWERUP_POINTS = {
     "t": "📐 语法：现在完成时 + how long/for/since",
     "kid": "问「持续多久了」用 How long + 现在完成时：How long has your arm been sore? 回答用 for（时长）或 since（起点）：for three days / since yesterday。已安排好的将来用现在进行时：I am seeing the doctor again.",
     "tip": "本单元语法",
-    "en": ""
+    "en": "How long has your arm been sore?"
+   },
+   {
+    "t": "📐 语法：现在进行时表将来",
+    "kid": "本单元的语法点：现在进行时表将来（I am seeing the doctor again.）",
+    "tip": "本单元语法"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：事故与疾病 · 健康与医药。本单元要会读会认的 16 个词：doctor 医生、nurse 护士、hospital 医院、medicine 药、hurt 受伤、head 头、tooth 牙齿、ear 耳朵、eye 眼睛、sick 生病的、rest 休息、safe 安全的、danger 危险、help 帮助、arm 手臂、well 好/井。",
+    "tip": "会读、会认、会说",
+    "en": "doctor",
+    "zh": "医生"
    },
    {
     "t": "🔤 拼读：句子重音",
@@ -1891,14 +2141,31 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Making lives better 科学如何改善生活；本单元阅读：The £20,000 adventure（关于情绪的故事）；社会情感：情感发展 · 学会学习；考试对接：A2 Key for Schools: Reading and Writing Part 4 / Listening Part 4。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Make a wellness diary。考试对接：A2 Key for Schools: Reading and Writing Part 4 / Listening Part 4。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu5-u5": [
    {
-    "t": "📐 语法：prefer、would prefer 和 woul",
+    "t": "📐 语法：prefer、would prefer 和 would rath",
     "kid": "「更喜欢」三兄弟：I prefer eating salad.（prefer + doing）/ I would prefer to have salmon. / I would rather have steak. 过去被动：Pizza was first made in Italy. / The cookies were invented by Ruth Wakefield.",
+    "tip": "本单元语法"
+   },
+   {
+    "t": "📐 语法：一般过去时被动语态",
+    "kid": "本单元的语法点：一般过去时被动语态（Pizza was first made in southern Italy! / Chocolate-chip cookies were invented by Ruth Wakefield!）",
     "tip": "本单元语法",
-    "en": ""
+    "en": "Pizza was first made in southern Italy!"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：烹饪食材 · 烹饪动作与装备。本单元要会读会认的 16 个词：rice 米饭、noodle 面条、egg 鸡蛋、bread 面包、cake 蛋糕、milk 牛奶、cook 厨师、make 制作、eat 吃、drink 喝、delicious 美味的、fruit 水果、vegetable 蔬菜、sweet 甜的、chicken 鸡肉、beef 牛肉。",
+    "tip": "会读、会认、会说",
+    "en": "rice",
+    "zh": "米饭"
    },
    {
     "t": "🔤 拼读：动词过去式结尾的发音",
@@ -1911,14 +2178,32 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Healthy eating 为什么有些食物对健康有益；本单元阅读：A very interesting week in the life of Juana Sánchez（关于情绪管理的日记）；社会情感：情感发展 · 系统思维；考试对接：A2 Key for Schools: Listening Part 5 / Reading and Writing Part 7。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Present a traditional food or dish。考试对接：A2 Key for Schools: Listening Part 5 / Reading and Writing Part 7。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu5-u6": [
    {
-    "t": "📐 语法：a few/a little/a lot of/lo",
+    "t": "📐 语法：a few/a little/a lot of/lots of",
     "kid": "数量词分家：可数用 a few（a few toy cars）、不可数用 a little（a little water）、大量用 lots of。环保提议用反义疑问收尾：We could be more friendly, could we not? / We should not throw plastic here, should we?",
     "tip": "本单元语法",
-    "en": ""
+    "en": "There are a lot of old clothes in this box."
+   },
+   {
+    "t": "📐 语法：反义疑问句",
+    "kid": "本单元的语法点：反义疑问句（We could be more environmentally friendly, could we not? / We should not throw plastic into the wrong bin, should we?）",
+    "tip": "本单元语法",
+    "en": "We could be more environmentally friendly, could we not?"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：家 · 环境。本单元要会读会认的 16 个词：tree 树、flower 花、water 水、air 空气、rubbish 垃圾、earth 地球、home 家、house 房子、garden 花园、plant 植物、save 拯救、green 绿色、bird 小鸟、fish 鱼、duck 鸭子、grass 草。",
+    "tip": "会读、会认、会说",
+    "en": "tree",
+    "zh": "树"
    },
    {
     "t": "🔤 拼读：schwa 弱央元音",
@@ -1931,14 +2216,31 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Ecosystems 城市里的动物家园；本单元阅读：The fall of a Mayan city（保护环境的故事）；社会情感：推动积极改变 · 系统思维；考试对接：A2 Key for Schools: Speaking Part 2 / Reading and Writing Part 6。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Discover how schools could be more environmentally friendly。考试对接：A2 Key for Schools: Speaking Part 2 / Reading and Writing Part 6。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu5-u7": [
    {
-    "t": "📐 语法：have to/don't have to/need",
+    "t": "📐 语法：have to/don't have to/needn't/mu",
     "kid": "「必须」两兄弟：have to（外界要求）/ must（自己强烈觉得）：I really must study. 不必 = needn't，禁止 = mustn't。「如此…以至于」：I felt so scared that I wanted to go home! / I took such a deep breath that everyone heard it!",
     "tip": "本单元语法",
-    "en": ""
+    "en": "You need not worry — you have studied a lot."
+   },
+   {
+    "t": "📐 语法：so … that / such … that",
+    "kid": "本单元的语法点：so … that / such … that（I felt so scared that I wanted to go home!）",
+    "tip": "本单元语法"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：感受与情绪 · 身心健康。本单元要会读会认的 14 个词：happy 开心的、sad 难过的、angry 生气的、tired 累的、excited 兴奋的、afraid 害怕的、smile 微笑、cry 哭、laugh 笑、feel 感觉、brave 勇敢的、kind 善良的、friend 朋友、family 家。",
+    "tip": "会读、会认、会说",
+    "en": "happy",
+    "zh": "开心的"
    },
    {
     "t": "🔤 拼读：/b/ /v/ /w/ 辨音",
@@ -1951,14 +2253,32 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Emotional awareness 同理心与情绪表达；本单元阅读：The cowboy who cried wolf（诚实的故事）；社会情感：情感发展；考试对接：A2 Key for Schools: Reading and Writing Part 3 / Listening Part 3。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Make a feelings chart。考试对接：A2 Key for Schools: Reading and Writing Part 3 / Listening Part 3。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu5-u8": [
    {
-    "t": "📐 语法：间接疑问句（Could you tell us wh",
+    "t": "📐 语法：间接疑问句",
     "kid": "客气地问长句用间接疑问句（陈述语序）：Could you tell us what that big building is, please? 说「过去的习惯」用 used to：People did not use to have running water. They used to collect water from the well.",
     "tip": "本单元语法",
-    "en": ""
+    "en": "Could you tell us what that big building is, please?"
+   },
+   {
+    "t": "📐 语法：used to / didn't use to",
+    "kid": "本单元的语法点：used to / didn't use to（People didn't use to have running water in their kitchens.）",
+    "tip": "本单元语法",
+    "en": "People didn't use to have running water in their kitchens."
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：城市游览 · 拜访新地方。本单元要会读会认的 16 个词：city 城市、park 公园、zoo 动物园、shop 商店、supermarket 超市、hospital 医院、library 图书馆、cinema 电影院、museum 博物馆、hotel 旅馆、restaurant 餐馆、street 街道、road 马路、bridge 桥、building 大楼、station 车站。",
+    "tip": "会读、会认、会说",
+    "en": "city",
+    "zh": "城市"
    },
    {
     "t": "🔤 拼读：疑问句的语调",
@@ -1971,14 +2291,32 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Responsible tourism 假期如何爱护景点；本单元阅读：The case of the Butterfly Diamond（管理压力的故事）；社会情感：创意思维 · 社会责任；考试对接：A2 Key for Schools: Reading and Writing Part 4 / B1 Preliminary for Schools: Reading Part 6。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Plan a city visit。考试对接：A2 Key for Schools: Reading and Writing Part 4 / B1 Preliminary for Schools: Reading Part 6。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu5-u9": [
    {
-    "t": "📐 语法：have / get something done（",
+    "t": "📐 语法：have / get something done",
     "kid": "「让别人做好某事」用 have / get something done：We are having the costumes made.（我们正在找人做戏服）假想句用第二条件句（过去式 + would）：If I had 250 million euros, I would give lots of it to charity.",
     "tip": "本单元语法",
-    "en": ""
+    "en": "We are having the costumes made."
+   },
+   {
+    "t": "📐 语法：第二条件句",
+    "kid": "本单元的语法点：第二条件句（If I had €250 million, I would give lots of it to charity.）",
+    "tip": "本单元语法",
+    "en": "If I had €250 million, I would give lots of it to charity."
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：影视类型 · 电视。本单元要会读会认的 12 个词：TV 电视、film 电影、cartoon 动画片、story 故事、music 音乐、song 歌曲、star 星星、photo 照片、dance 跳舞、sing 唱歌、game 游戏、book 书。",
+    "tip": "会读、会认、会说",
+    "en": "TV",
+    "zh": "电视"
    },
    {
     "t": "🔤 拼读：单词重音",
@@ -1991,6 +2329,11 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Special effects 电影特效怎么做；本单元阅读：Lost in the Rainforest（环保电影脚本）；社会情感：创意思维；考试对接：A2 Key for Schools: Reading and Writing Part 7 / B1 Preliminary for Schools: Writing Part 1。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Plan and record an interview with a celebrity。考试对接：A2 Key for Schools: Reading and Writing Part 7 / B1 Preliminary for Schools: Writing Part 1。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu5-r1": [
@@ -2000,6 +2343,13 @@ const POWERUP_POINTS = {
     "tip": "复习：must/mustn't、描述事物、How often",
     "en": "Rubbish in the sea is bad for fish and whales.",
     "zh": "复习 1-3"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：本单元主题。本单元要会读会认的 14 个词：earth 地球、space 太空、plant 植物、air 空气、environment 环境、pollution 污染、rubbish 垃圾、recycle 回收利用、energy 能源、shape 形状、round 圆的、heavy 重的、health 健康、exercise 锻炼。",
+    "tip": "会读、会认、会说",
+    "en": "earth",
+    "zh": "地球"
    },
    {
     "t": "🔤 语音拼读：earth",
@@ -2032,6 +2382,13 @@ const POWERUP_POINTS = {
     "zh": "复习 4-6"
    },
    {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：本单元主题。本单元要会读会认的 14 个词：map 地图、south 南方、direction 方向、left 左边、right 右边、piano 钢琴、guitar 吉他、violin 小提琴、song 歌曲、concert 音乐会、phone 电话、email 电子邮件、video 视频、news 新闻。",
+    "tip": "会读、会认、会说",
+    "en": "map",
+    "zh": "地图"
+   },
+   {
     "t": "🔤 语音拼读：map",
     "kid": "点开本单元词卡的拼读行，按音节把 map 读准，再连读整词。",
     "tip": "见词能读",
@@ -2062,6 +2419,13 @@ const POWERUP_POINTS = {
     "zh": "复习 7-9"
    },
    {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：本单元主题。本单元要会读会认的 14 个词：job 工作、dream 梦想、goal 目标、success 成功、effort 努力、college 大学、festival 节日、Christmas 圣诞节、present 礼物、celebrate 庆祝、country 国家、language 语言、flag 旗帜、friendship 友谊。",
+    "tip": "会读、会认、会说",
+    "en": "job",
+    "zh": "工作"
+   },
+   {
     "t": "🔤 语音拼读：job",
     "kid": "点开本单元词卡的拼读行，按音节把 job 读准，再连读整词。",
     "tip": "见词能读",
@@ -2087,10 +2451,22 @@ const POWERUP_POINTS = {
  "pu6": {
   "pu6-u1": [
    {
-    "t": "📐 语法：形容词 + 介词（I am interested i",
+    "t": "📐 语法：形容词 + 介词",
     "kid": "形容词配固定介词：interested in（对…感兴趣）、keen on（热衷于）、perfect for（正适合）。附和别人的肯定用 So have we!（我们也是！）否定用 Nor do I.（我也不）。",
     "tip": "本单元语法",
-    "en": ""
+    "en": "It is perfect for people who are keen on music."
+   },
+   {
+    "t": "📐 语法：so 和 nor 的短答",
+    "kid": "本单元的语法点：so 和 nor 的短答（I had lots of fun! So did we! / I don't know. Nor do I.）",
+    "tip": "本单元语法"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：音乐 · 描写性格的形容词。本单元要会读会认的 14 个词：music 音乐、sing 唱歌、song 歌曲、dance 跳舞、piano 钢琴、guitar 吉他、drum 鼓、concert 音乐会、band 乐队、violin 小提琴、brave 勇敢的、friend 朋友、happy 开心的、play 玩。",
+    "tip": "会读、会认、会说",
+    "en": "music",
+    "zh": "音乐"
    },
    {
     "t": "🔤 拼读：辅音连缀的连读",
@@ -2103,14 +2479,32 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Eighteenth-century music 贝多芬与莫扎特；本单元阅读：The Concert（日记）；社会情感：社交情感技能：自信；考试对接：Preliminary for Schools: Reading Part 1 / Listening Part 1。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Write a concert review。考试对接：Preliminary for Schools: Reading Part 1 / Listening Part 1。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu6-u2": [
    {
-    "t": "📐 语法：关系从句（My cousins who live i",
+    "t": "📐 语法：关系从句",
     "kid": "关系从句给名词加说明：My cousins who live in Portugal speak Portuguese.（住在葡萄牙的表亲）比数量：可数用 fewer、不可数用 less——People can drink less water than camels. 最高级 the most / the fewest / the best。",
     "tip": "本单元语法",
-    "en": ""
+    "en": "My cousins who live in Portugal speak Portuguese."
+   },
+   {
+    "t": "📐 语法：more … than, fewer … than, less ",
+    "kid": "本单元的语法点：more … than, fewer … than, less … than, the most, the fewest, the best, the worst（People can drink less water than camels.）",
+    "tip": "本单元语法",
+    "en": "People can drink less water than camels."
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：大洲、语言与文化 · 我们周围的地方。本单元要会读会认的 16 个词：world 世界、country 国家、China 中国、ocean 海洋、sea 大海、mountain 大山、river 河、city 城市、map 地图、language 语言、flag 旗帜、earth 地球、fish 鱼、bird 小鸟、tree 树、flower 花。",
+    "tip": "会读、会认、会说",
+    "en": "world",
+    "zh": "世界"
    },
    {
     "t": "🔤 拼读：比较结构的重音",
@@ -2123,14 +2517,32 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Coral reefs 珊瑚礁；本单元阅读：Festivals round the world（杂志文章）；社会情感：社交情感技能：拥抱其他文化；考试对接：Preliminary for Schools: Speaking Part 1 / Reading Part 4。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Create a class encyclopaedia。考试对接：Preliminary for Schools: Speaking Part 1 / Reading Part 4。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu6-u3": [
    {
-    "t": "📐 语法：动词+动名词、动词+不定式（They need to",
+    "t": "📐 语法：动词+动名词、动词+不定式",
     "kid": "动词后面跟什么有讲究：need to do（要去做）、enjoy doing（喜欢做）、fancy doing（想要做吗——Do you fancy buying one?）动名词还能当主语：Shopping is great! / Learning about tea is fun.",
     "tip": "本单元语法",
-    "en": ""
+    "en": "They need to sleep and play!"
+   },
+   {
+    "t": "📐 语法：动名词作主语和宾语",
+    "kid": "本单元的语法点：动名词作主语和宾语（Shopping is great! / She's keen on learning about tea.）",
+    "tip": "本单元语法",
+    "en": "Shopping is great!"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：购物词 · 购物场景。本单元要会读会认的 16 个词：money 钱、buy 买、sell 卖、shop 商店、store 店铺、supermarket 超市、market 市场、price 价格、cheap 便宜的、expensive 昂贵的、pay 付款、gift 礼物、clothes 衣服、book 书、game 游戏、sweet 甜的。",
+    "tip": "会读、会认、会说",
+    "en": "money",
+    "zh": "钱"
    },
    {
     "t": "🔤 拼读：gerunds 发音",
@@ -2143,14 +2555,32 @@ const POWERUP_POINTS = {
     "kid": "跨学科：The history of money 货币的历史；本单元阅读：Where's Wanda?（故事）；社会情感：社交情感技能：珍惜收到的礼物；考试对接：Preliminary for Schools: Speaking Part 3 / Reading Part 6。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Present tips on shopping。考试对接：Preliminary for Schools: Speaking Part 3 / Reading Part 6。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu6-u4": [
    {
-    "t": "📐 语法：被动语态复习（Singapore Airport w",
+    "t": "📐 语法：被动语态复习",
     "kid": "被动语态复习：一般过去 was built、现在完成 has been open。短语动词的宾语是代词时必须放中间：He put on his trunks. = He put them on.（不能说 put on them）",
     "tip": "本单元语法",
-    "en": ""
+    "en": "Singapore Airport was built to be fun."
+   },
+   {
+    "t": "📐 语法：短语动词与宾语",
+    "kid": "本单元的语法点：短语动词与宾语（He put on his swimming trunks. / He put them on.）",
+    "tip": "本单元语法",
+    "en": "He put on his swimming trunks."
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：乘飞机旅行 · 周边出行。本单元要会读会认的 16 个词：plane 飞机、airport 机场、station 车站、bus 公交车、train 火车、taxi 出租车、ship 轮船、ticket 票、passport 护照、suitcase 行李箱、travel 旅行、trip 旅程、journey 旅途、road 马路、map 地图、photo 照片。",
+    "tip": "会读、会认、会说",
+    "en": "plane",
+    "zh": "飞机"
    },
    {
     "t": "🔤 拼读：弱读形式",
@@ -2163,14 +2593,32 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Women aviators 女飞行员 Amy Johnson；本单元阅读：How we got back from our holiday（科幻故事）；社会情感：社交情感技能：保持冷静；考试对接：Preliminary for Schools: Reading Part 2 / Listening Part 2。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Write a travel guide。考试对接：Preliminary for Schools: Reading Part 2 / Listening Part 2。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu6-u5": [
    {
-    "t": "📐 语法：一般过去时与现在完成时的时间短语（Ten days ",
+    "t": "📐 语法：一般过去时与现在完成时的时间短语",
     "kid": "过去时和现在完成时的时间词不混用：Ten days ago, I borrowed…（ago 配过去式）I have never felt so great!（never/already 配完成时）。过去完成时 had done 表示「过去的过去」：I thought that I had never seen those questions.",
     "tip": "本单元语法",
-    "en": ""
+    "en": "Ten days ago, I borrowed some books."
+   },
+   {
+    "t": "📐 语法：过去完成时",
+    "kid": "本单元的语法点：过去完成时（I thought that I could never get good marks. / There were two essay questions that I hadn't seen!）",
+    "tip": "本单元语法",
+    "en": "There were two essay questions that I hadn't seen!"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：教育 · 个人感受。本单元要会读会认的 16 个词：school 学校、class 班级、lesson 课、teacher 老师、student 学生、learn 学习、study 学习、read 读书、write 写、question 问题、answer 回答、homework 作业、test 测验、think 思考、know 知道、remember 记住。",
+    "tip": "会读、会认、会说",
+    "en": "school",
+    "zh": "学校"
    },
    {
     "t": "🔤 拼读：句子重音",
@@ -2183,14 +2631,31 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Education in the past 100 年前的学校；本单元阅读：My first camping trip（故事）；社会情感：社交情感技能：面对恐惧；考试对接：Preliminary for Schools: Reading Part 5 / Writing Part 2 (an article or a story)。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Do a quiz。考试对接：Preliminary for Schools: Reading Part 5 / Writing Part 2 (an article or a story)。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu6-u6": [
    {
-    "t": "📐 语法：情态动词表推测（It must be an old ",
+    "t": "📐 语法：情态动词表推测",
     "kid": "猜测东西是什么用情态动词：肯定的猜 must（It must be an old printer.）、否定的猜 can't（It cannot be an ice-cream maker.）、可能的猜 might。「一直做到现在」用现在完成进行时：I have been working full-time for four years.",
     "tip": "本单元语法",
-    "en": ""
+    "en": "It must be an old printer."
+   },
+   {
+    "t": "📐 语法：现在完成进行时",
+    "kid": "本单元的语法点：现在完成进行时（I have been working full-time for the last four years.）",
+    "tip": "本单元语法"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：职业 · 工作。本单元要会读会认的 16 个词：job 工作、work 工作、doctor 医生、nurse 护士、driver 司机、cook 厨师、farmer 农民、writer 作家、scientist 科学家、artist 画家、dream 梦想、success 成功、computer 电脑、phone 电话、team 团队、goal 目标。",
+    "tip": "会读、会认、会说",
+    "en": "job",
+    "zh": "工作"
    },
    {
     "t": "🔤 拼读：词群的连读",
@@ -2203,14 +2668,32 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Economic sectors 产业链与服务；本单元阅读：The daydreamer（故事）；社会情感：社交情感技能：主动进取；考试对接：Preliminary for Schools: Listening Part 4 / Reading Part 6。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Write about your dream job。考试对接：Preliminary for Schools: Listening Part 4 / Reading Part 6。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu6-u7": [
    {
-    "t": "📐 语法：间接引语（He said she could wal",
+    "t": "📐 语法：间接引语",
     "kid": "转述别人的话叫间接引语：动词往后退一格时态——He said she could walk in a circle. 疑问句转述用 asked + if / 疑问词 + 陈述语序：Luis asked Clara why her hair was wet. / Luis asked Dan if he could tell him the answer.",
     "tip": "本单元语法",
-    "en": ""
+    "en": "He said she could walk in a circle or go to jail!"
+   },
+   {
+    "t": "📐 语法：间接引语的疑问句",
+    "kid": "本单元的语法点：间接引语的疑问句（Luis asked Clara why her hair was wet. / Luis asked Dan if he could tell him the answer.）",
+    "tip": "本单元语法",
+    "en": "Luis asked Clara why her hair was wet."
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：新闻报道 · 转述动词。本单元要会读会认的 14 个词：news 新闻、police 警察、rule 规则、law 法律、safe 安全的、danger 危险、help 帮助、protect 保护、team 团队、question 问题、answer 回答、speak 讲话、tell 告诉、ask 问。",
+    "tip": "会读、会认、会说",
+    "en": "news",
+    "zh": "新闻"
    },
    {
     "t": "🔤 拼读：对比重音",
@@ -2223,14 +2706,32 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Forensic science 指纹的发明；本单元阅读：The hours（报纸文章）；社会情感：社交情感技能：诚实；考试对接：Preliminary for Schools: Reading Part 3 / Listening Part 2。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Write a news report。考试对接：Preliminary for Schools: Reading Part 3 / Listening Part 2。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu6-u8": [
    {
-    "t": "📐 语法：反身代词（We really enjoyed our",
+    "t": "📐 语法：反身代词",
     "kid": "反身代词表示「自己」：We really enjoyed ourselves! / My mum makes them herself. too…to 表示「太…而不能」：They are too messy to hold. enough 表示「足够…能」：It is not sweet enough for me to drink.",
     "tip": "本单元语法",
-    "en": ""
+    "en": "We really enjoyed ourselves!"
+   },
+   {
+    "t": "📐 语法：too 和 enough",
+    "kid": "本单元的语法点：too 和 enough（They are too messy to hold in your hands. / It is not sweet enough for me to want to drink.）",
+    "tip": "本单元语法",
+    "en": "They are too messy to hold in your hands."
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：三道式套餐 · 描写食物。本单元要会读会认的 16 个词：sweet 甜的、hot 热、delicious 美味的、dumpling 饺子、noodle 面条、soup 汤、chicken 鸡肉、beef 牛肉、fruit 水果、vegetable 蔬菜、cake 蛋糕、breakfast 早餐、lunch 午餐、dinner 晚餐、rice 米饭、bread 面包。",
+    "tip": "会读、会认、会说",
+    "en": "sweet",
+    "zh": "甜的"
    },
    {
     "t": "🔤 拼读：语调",
@@ -2243,14 +2744,31 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Food labels 学会看食品标签；本单元阅读：The girl who turned blue（剧本）；社会情感：社交情感技能：努力带来成功；考试对接：Preliminary for Schools: Listening Part 3 / Speaking Part 4。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Write a café review。考试对接：Preliminary for Schools: Listening Part 3 / Speaking Part 4。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu6-u9": [
    {
-    "t": "📐 语法：第一/第二条件句复习（If it is sunny ",
+    "t": "📐 语法：第一/第二条件句复习",
     "kid": "条件句总复习：真实可能用一条件（If it is sunny, I will play football.）；假想用二条件（过去式 + would）。许愿用 I wish + 过去式：I wish it was snowing today.（可惜现在没下）I wish I could talk to animals.",
     "tip": "本单元语法",
-    "en": ""
+    "en": "If it is sunny this weekend, I will play football and fly my kite."
+   },
+   {
+    "t": "📐 语法：I wish …",
+    "kid": "本单元的语法点：I wish …（I wish it was snowing today. / I wish I could talk to animals.）",
+    "tip": "本单元语法"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：天气 · 天气形容词。本单元要会读会认的 16 个词：weather 天气、rain 雨、snow 雪、wind 风、cloud 云、storm 暴风雨、fog 雾、umbrella 雨伞、raincoat 雨衣、sunny 晴朗的、rainy 下雨的、ice 冰、cold 冷、warm 温暖、sky 天空、wind 风。",
+    "tip": "会读、会认、会说",
+    "en": "weather",
+    "zh": "天气"
    },
    {
     "t": "🔤 拼读：条件句的语调",
@@ -2263,6 +2781,11 @@ const POWERUP_POINTS = {
     "kid": "跨学科：Wild weather 飓风的形成；本单元阅读：Lost in the hills（故事）；社会情感：社交情感技能：觉察决定对他人影响；考试对接：Preliminary for Schools: Reading Part 1 (an email) / Speaking Part 3。这些内容和本单元的词汇、语法是配套的，读一读、说一说就够了，不用背。",
     "tip": "跨学科与阅读",
     "en": ""
+   },
+   {
+    "t": "🎯 单元任务与考试",
+    "kid": "本单元任务（Mission）：Present a weather forecast。考试对接：Preliminary for Schools: Reading Part 1 (an email) / Speaking Part 3。学完这一单元，合上书用英语把这个任务说一遍——能说出来，才算真的学会。",
+    "tip": "说得出才算会"
    }
   ],
   "pu6-r1": [
@@ -2272,6 +2795,13 @@ const POWERUP_POINTS = {
     "tip": "复习：动名词主语、must/have to、品格形容词",
     "en": "I never forget my homework now.",
     "zh": "复习 1-3"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：本单元主题。本单元要会读会认的 14 个词：learn 学习、understand 明白、remember 记住、forget 忘记、spell 拼写、question 问题、rule 规则、protect 保护、team 团队、volunteer 志愿者、kind 善良的、honest 诚实的、patient 耐心的、careful 小心的。",
+    "tip": "会读、会认、会说",
+    "en": "learn",
+    "zh": "学习"
    },
    {
     "t": "🔤 语音拼读：learn",
@@ -2304,6 +2834,13 @@ const POWERUP_POINTS = {
     "zh": "复习 4-6"
    },
    {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：本单元主题。本单元要会读会认的 14 个词：computer 电脑、screen 屏幕、video 视频、magazine 杂志、environment 环境、recycle 回收利用、energy 能源、fresh 新鲜的、history 历史、future 未来、continue 继续、change 改变、become 变成、grow 生长。",
+    "tip": "会读、会认、会说",
+    "en": "computer",
+    "zh": "电脑"
+   },
+   {
     "t": "🔤 语音拼读：computer",
     "kid": "点开本单元词卡的拼读行，按音节把 computer 读准，再连读整词。",
     "tip": "见词能读",
@@ -2332,6 +2869,13 @@ const POWERUP_POINTS = {
     "tip": "复习：if 条件句、ever/never、目标句型",
     "en": "They say practice makes perfect.",
     "zh": "复习 7-9"
+   },
+   {
+    "t": "📚 本单元词汇",
+    "kid": "教材话题：本单元主题。本单元要会读会认的 14 个词：money 钱、price 价格、choice 选择、chance 机会、journey 旅途、culture 文化、language 语言、foreign 外国的、abroad 国外、explain 解释、success 成功、review 复习、believe 相信、practice 练习。",
+    "tip": "会读、会认、会说",
+    "en": "money",
+    "zh": "钱"
    },
    {
     "t": "🔤 语音拼读：money",
