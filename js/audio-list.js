@@ -401,6 +401,7 @@ window.__AUDIO_LIST = [
   "by","cannot","sound","dark","whole","page","clear","measure","thick","step","lot","bit","compare","sense","sure","simple","hit","boil","wide","dim","bench","case","happen","mean","strange","point","wonder","mind","rush","mend","pat","fill",
   "bugs","float","rails","blows","seeds","itself",
   "babies","boxes","buses","cooked","danced","helped","jumped","rained","running","shelves","snowed","swimming","visited","women",
-  "tom","lily","tom_s","lily_s","cat_s","mother_s","teacher_s",];
+  "tom","lily","tom_s","lily_s","cat_s","mother_s","teacher_s",
+  "rubber","donkey","motorbike","lorry","play_the_guitar","play_tennis","play_football","watch_television","ride_a_bike","play_basketball","bath","at_the_beach","build_a_sandcastle","swimming_trunks","inflatable_mattress","inflatable_ring","seagull","flip_flops",];
 window.__audioListReady = true;
 if (typeof window.__registerAudioList === 'function') window.__registerAudioList();
