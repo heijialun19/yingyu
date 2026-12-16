@@ -7,7 +7,7 @@
 /* 构建标识：家长中心底部会显示它。
    用户报"还是有问题"时，第一句要问的就是"你手上是哪一版" ——
    Service Worker 缓存 + 离线包分发，两个都会造成版本混用（已经踩过两次）。 */
-const BUILD = '2026-12-15.3';
+const BUILD = '2026-12-16.1';
 
 /* 游戏数量的唯一真相源：首页岛屿文案、SEO 元信息、games.html 的 GAMES 数组
    都跟它对账。增删游戏时改这里 + 各页 meta，并跑 _audit/check_facts.py。
@@ -3184,10 +3184,50 @@ const Flow = (() => {
   };
 })();
 
+/* ===== ★ 2026-12-16 手机手感层：触觉 + 通用滑动（与站内同一套阈值） =====
+   WBSwipe(el, {onLeft, onRight})：
+     单指、水平位移 ≥60px、垂直位移 <50px、时长 <600ms、横向占优 ≥1.4 倍；
+     与 read/words/listen 已有滑动同一套口径。触发后写 __swipeAt，页面可用它屏蔽「滑动连带点击」。
+     onLeft/onRight 返回 false 表示「这次不算滑动」（不写 __swipeAt）。 */
+function WBVib(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+window.WBSwipe = function (el, opt) {
+  if (!el) return function () {};
+  opt = opt || {};
+  var x0 = 0, y0 = 0, t0 = 0, on = false;
+  function ts(e) {
+    if (!e.touches || e.touches.length !== 1) { on = false; return; }
+    var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); on = true;
+  }
+  function te(e) {
+    if (!on) return; on = false;
+    var t = (e.changedTouches && e.changedTouches[0]); if (!t) return;
+    var dx = t.clientX - x0, dy = t.clientY - y0, dt = Date.now() - t0;
+    if (dt > 600) return;
+    if (Math.abs(dx) < 60) return;
+    if (Math.abs(dy) > 50) return;
+    if (Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    var r = dx < 0 ? (opt.onLeft && opt.onLeft()) : (opt.onRight && opt.onRight());
+    if (r === false) return;
+    window.__swipeAt = Date.now();
+  }
+  el.addEventListener('touchstart', ts, { passive: true });
+  el.addEventListener('touchend', te, { passive: true });
+  return function () { el.removeEventListener('touchstart', ts); el.removeEventListener('touchend', te); };
+};
+/* 长按不弹系统菜单（输入框除外）—— 孩子长按按钮时不该出现「复制/粘贴」气泡 */
+if (!window.__wbCtxHooked) {
+  window.__wbCtxHooked = true;
+  document.addEventListener('contextmenu', function (e) {
+    var t = e.target;
+    if (t && t.tagName && /INPUT|TEXTAREA/.test(t.tagName)) return;
+    e.preventDefault();
+  });
+}
+
 const sfx = {
   pop()      { tone(520, 0, 0.08, 'triangle', 0.12); },
-  correct()  { tone(523, 0, 0.12); tone(659, 0.09, 0.12); tone(784, 0.18, 0.22); },
-  wrong()    { tone(220, 0, 0.18, 'square', 0.08); tone(174, 0.15, 0.25, 'square', 0.08); },
+  correct()  { tone(523, 0, 0.12); tone(659, 0.09, 0.12); tone(784, 0.18, 0.22); WBVib(12); },
+  wrong()    { tone(220, 0, 0.18, 'square', 0.08); tone(174, 0.15, 0.25, 'square', 0.08); WBVib([16, 40, 16]); },
   star()     { tone(880, 0, 0.09, 'triangle', 0.14); tone(1175, 0.07, 0.14, 'triangle', 0.14); },
   win()      { [523, 587, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.18, 'triangle', 0.16)); }
 };

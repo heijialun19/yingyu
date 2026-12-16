@@ -1064,3 +1064,44 @@ main { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; paddin
   .level-grid img, .game-grid img { max-height: 110px !important; }
   .gs-book, .grade-grid > div { padding: 10px !important; }
 }
+
+/* ==========================================================================
+   ★ 2026-12-16 手机手感增强层（纯增量，放在最后；不改上面任何既有规则）
+   · 触控：点按去延迟/去放大镜、长按不选字、图片不可拖动
+   · 回弹：去掉 iOS/安卓的弹性过卷（App 里不该像网页）
+   · 按压反馈：只在触摸设备生效（hover:none），桌面鼠标不抖
+   · 入场：内容淡入，只动 opacity（不建 transform 包含块，固定定位不受影响）
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { overscroll-behavior-y: none; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* 点按目标：禁双击缩放（仍可双指缩放，不伤无障碍）、禁长按选中 */
+button, .btn, a, [onclick], .opt, .bnav, .level-card, .bk-card, .letter-card,
+.bank-chip, .slot, .gs-stage-tab, .gs-continue, .choice, .tab {
+  touch-action: manipulation;
+  -webkit-user-select: none; user-select: none;
+  -webkit-user-drag: none;
+}
+img, svg { -webkit-user-drag: none; }
+::selection { background: #FFE08A; color: #2D3142; }
+
+/* 按压回弹（只在没有 hover 的纯触屏上） */
+@media (hover: none) and (pointer: coarse) {
+  .btn, [onclick], .opt, .level-card, .bk-card, .letter-card, .bank-chip, .slot, .gs-stage-tab, .bnav {
+    transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+  }
+  .btn:active, [onclick]:active, .level-card:active, .bk-card:active, .letter-card:active,
+  .bank-chip:active, .slot:active, .gs-stage-tab:active {
+    transform: scale(.97);
+    filter: brightness(.985);
+  }
+  .opt:active { transform: scale(.985); }
+}
+
+/* 页面入场：淡入。仅 opacity，避免影响页内 position:fixed 的底栏/浮层 */
+@keyframes wbFadeIn { from { opacity: 0; } to { opacity: 1; } }
+main { animation: wbFadeIn .18s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  main { animation: none; }
+}
