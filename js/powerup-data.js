@@ -37,72 +37,117 @@ const POWERUP_LEVELS = [
      {
       "w": "hello",
       "zh": "你好",
-      "e": "👋"
+      "e": "👋",
+      "pos": "n",
+      "ipa": "/həˈloʊ/",
+      "pu": 1
      },
      {
       "w": "hi",
       "zh": "嗨",
-      "e": "🙋"
+      "e": "🙋",
+      "pos": "n",
+      "ipa": "/haɪ/",
+      "pu": 1
      },
      {
       "w": "goodbye",
       "zh": "再见",
-      "e": "🤚"
+      "e": "🤚",
+      "pos": "n",
+      "ipa": "/ˌgʊdˈbaɪ/",
+      "pu": 1
      },
      {
       "w": "bye",
       "zh": "拜拜",
-      "e": "🖐️"
+      "e": "🖐️",
+      "pos": "n",
+      "ipa": "/baɪ/",
+      "pu": 1
      },
      {
       "w": "good",
       "zh": "好的",
-      "e": "👍"
+      "e": "👍",
+      "pos": "adj",
+      "ipa": "/gɪd/",
+      "pu": 1
      },
      {
       "w": "good morning",
       "zh": "早上好",
-      "e": "🌅"
+      "e": "🌅",
+      "pos": "phrase",
+      "dec": "good（好的） + morning = 早上好。",
+      "ipa": "/gɪd ˈmɔrnɪŋ/",
+      "pu": 1
      },
      {
       "w": "good afternoon",
       "zh": "下午好",
-      "e": ""
+      "e": "",
+      "pos": "phrase",
+      "dec": "good（好的） + afternoon = 下午好。",
+      "ipa": "/gɪd ˌæftərˈnun/",
+      "pu": 1
      },
      {
       "w": "good night",
       "zh": "晚安",
-      "e": ""
+      "e": "",
+      "pos": "phrase",
+      "dec": "good（好的） + night = 晚安。",
+      "ipa": "/gɪd naɪt/",
+      "pu": 1
      },
      {
       "w": "thank",
       "zh": "感谢",
-      "e": "🙏"
+      "e": "🙏",
+      "pos": "n",
+      "ipa": "/θæŋk/",
+      "pu": 1
      },
      {
       "w": "thanks",
       "zh": "谢谢",
-      "e": "🙇"
+      "e": "🙇",
+      "pos": "n",
+      "ipa": "/θæŋks/",
+      "pu": 1
      },
      {
       "w": "please",
       "zh": "请",
-      "e": "🤲"
+      "e": "🤲",
+      "pos": "n",
+      "ipa": "/pliz/",
+      "pu": 1
      },
      {
       "w": "sorry",
       "zh": "对不起",
-      "e": "😞"
+      "e": "😞",
+      "pos": "adj",
+      "ipa": "/ˈsɑri/",
+      "pu": 1
      },
      {
       "w": "yes",
       "zh": "是的",
-      "e": "✅"
+      "e": "✅",
+      "pos": "n",
+      "ipa": "/jɛs/",
+      "pu": 1
      },
      {
       "w": "no",
       "zh": "不",
-      "e": "❌"
+      "e": "❌",
+      "pos": "n",
+      "ipa": "/noʊ/",
+      "pu": 1
      }
     ]
    },
@@ -128,140 +173,164 @@ const POWERUP_LEVELS = [
       "zh": "包",
       "e": "🎒",
       "ipa": "/bæg/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "book",
       "zh": "书",
       "e": "📖",
       "ipa": "/bʊk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "chair",
       "zh": "椅子",
       "e": "💺",
       "ipa": "/ʧɛr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "classroom",
       "zh": "教室",
       "e": "",
       "ipa": "/ˈklæsˌrum/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "crayon",
       "zh": "蜡笔",
       "e": "🖍️",
       "ipa": "/kreɪɑn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "desk",
       "zh": "课桌",
       "e": "",
       "ipa": "/dɛsk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "pen",
       "zh": "钢笔",
       "e": "🖊️",
       "ipa": "/pɛn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "pencil",
       "zh": "铅笔",
       "e": "✏️",
       "ipa": "/ˈpɛnsəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "pencil case",
       "zh": "铅笔盒",
       "e": "✏️",
       "ipa": "/ˈpɛnsəl keɪs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "pencil（铅笔）+ case（盒）：装铅笔的盒"
      },
      {
       "w": "rubber",
       "zh": "橡皮",
       "e": "🧽",
       "ipa": "/ˈrəbər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "teacher",
       "zh": "老师",
       "e": "👩‍🏫",
       "ipa": "/ˈtiʧər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "board",
       "zh": "木板",
       "e": "🪧",
       "ipa": "/bɔrd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "board 来自古英语 bord（木板）——黑板就是「一块板」"
      },
      {
       "w": "bookcase",
       "zh": "书柜",
       "e": "📚",
       "ipa": "/ˈbʊkˌkeɪs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "book（书）+ case（柜）：装书的柜 = 书柜"
      },
      {
       "w": "cupboard",
       "zh": "橱柜",
       "e": "🗄️",
       "ipa": "/ˈkəbərd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "cup（杯）+ board（板）：放杯子的板 = 橱柜"
      },
      {
       "w": "door",
       "zh": "门",
       "e": "🚪",
       "ipa": "/dɔr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "paper",
       "zh": "纸",
       "e": "📄",
       "ipa": "/ˈpeɪpər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "playground",
       "zh": "操场",
       "e": "",
       "ipa": "/ˈpleɪˌgraʊn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "ruler",
       "zh": "尺子",
       "e": "📏",
       "ipa": "/ˈrulər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "wall",
       "zh": "墙",
       "e": "🧱",
       "ipa": "/wɔl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "window",
       "zh": "窗户",
       "e": "🪟",
       "ipa": "/ˈwɪndoʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ]
    },
@@ -287,154 +356,180 @@ const POWERUP_LEVELS = [
       "zh": "母亲",
       "e": "👩",
       "ipa": "/ˈməðər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "mum",
       "zh": "妈妈",
       "e": "👩",
       "ipa": "/məm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "mum 妈妈：英式说法，美式说 mom；mum 读 /mʌm/，两个 m 只发一个音"
      },
      {
       "w": "father",
       "zh": "父亲",
       "e": "👨",
       "ipa": "/ˈfɑðər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "dad",
       "zh": "爸爸",
       "e": "👨‍👦",
       "ipa": "/dæd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sister",
       "zh": "姐妹",
       "e": "",
       "ipa": "/ˈsɪstər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "brother",
       "zh": "兄弟",
       "e": "",
       "ipa": "/ˈbrəðər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "grandmother",
       "zh": "奶奶",
       "e": "👵",
       "ipa": "/ˈgrændˌməðər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "grand（隔一代）+ mother（妈妈）：奶奶 = 隔一代的妈妈"
      },
      {
       "w": "grandma",
       "zh": "奶奶",
       "e": "👵",
       "ipa": "/ˈgrændmɑ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "grandfather",
       "zh": "爷爷",
       "e": "👴",
       "ipa": "/ˈgrændˌfɑðər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "grand（隔一代）+ father（爸爸）：爷爷 = 隔一代的爸爸"
      },
      {
       "w": "grandpa",
       "zh": "爷爷",
       "e": "👴",
       "ipa": "/ˈgrændˌpɑ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "arm",
       "zh": "手臂",
       "e": "",
       "ipa": "/ɑrm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "eye",
       "zh": "眼睛",
       "e": "👁️",
       "ipa": "/aɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "face",
       "zh": "脸",
       "e": "😊",
       "ipa": "/feɪs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "foot",
       "zh": "脚",
       "e": "🦶",
       "ipa": "/fʊt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "hair",
       "zh": "头发",
       "e": "",
       "ipa": "/hɛr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "hand",
       "zh": "手",
       "e": "✋",
       "ipa": "/hænd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "head",
       "zh": "头",
       "e": "",
       "ipa": "/hɛd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "leg",
       "zh": "腿",
       "e": "🦵",
       "ipa": "/lɛg/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "mouth",
       "zh": "嘴巴",
       "e": "👄",
       "ipa": "/maʊθ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "nose",
       "zh": "鼻子",
       "e": "👃",
       "ipa": "/noʊz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "tail",
       "zh": "尾巴",
       "e": "🐾",
       "ipa": "/teɪl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "tail 尾巴：ai 发 /eɪ/，和 rain、train 同一个韵；tail 和 tale（故事）同音，别混"
      },
      {
       "w": "body",
       "zh": "身体",
       "e": "",
       "ipa": "/ˈbɑdi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      }
     ]
    },
@@ -460,140 +555,163 @@ const POWERUP_LEVELS = [
       "zh": "山羊",
       "e": "🐐",
       "ipa": "/goʊt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "dog",
       "zh": "小狗",
       "e": "🐶",
       "ipa": "/dɔg/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cat",
       "zh": "小猫",
       "e": "🐱",
       "ipa": "/kæt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "chicken",
       "zh": "鸡肉",
       "e": "🍗",
       "ipa": "/ˈʧɪkən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "spider",
       "zh": "蜘蛛",
       "e": "🕷️",
       "ipa": "/ˈspaɪdər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "horse",
       "zh": "马",
       "e": "🐴",
       "ipa": "/hɔrs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "duck",
       "zh": "鸭子",
       "e": "🦆",
       "ipa": "/dək/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sheep",
       "zh": "绵羊",
       "e": "🐑",
       "ipa": "/ʃip/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cow",
       "zh": "奶牛",
       "e": "🐮",
       "ipa": "/kaʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "donkey",
       "zh": "驴",
       "e": "🫏",
       "ipa": "/ˈdɑŋki/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "nice",
       "zh": "好的",
       "e": "😊",
       "ipa": "/naɪs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "nice 好的：nice to meet you 见到你很高兴；nice 和 ice 只差一个字母"
      },
      {
       "w": "young",
       "zh": "年轻的",
       "e": "",
       "ipa": "/jəŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "big",
       "zh": "大的",
       "e": "",
       "ipa": "/bɪg/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "old",
       "zh": "老的",
       "e": "👴",
       "ipa": "/oʊld/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "old 老：o 发 /oʊ/；比较级 older，最高级 oldest"
      },
      {
       "w": "funny",
       "zh": "滑稽的",
       "e": "🤡",
       "ipa": "/ˈfəni/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "ugly",
       "zh": "丑的",
       "e": "😖",
       "ipa": "/ˈəgli/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "ugly 来自古诺斯语 uggligr（可怕的）——ugly 原意是「吓人的」"
      },
      {
       "w": "angry",
       "zh": "生气的",
       "e": "😠",
       "ipa": "/ˈæŋgri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "sad",
       "zh": "难过的",
       "e": "😔",
       "ipa": "/sæd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "beautiful",
       "zh": "美丽的",
       "e": "💐",
       "ipa": "/ˈbjutəfəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "happy",
       "zh": "开心的",
       "e": "😄",
       "ipa": "/ˈhæpi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      }
     ]
    },
@@ -619,70 +737,83 @@ const POWERUP_LEVELS = [
       "zh": "香蕉",
       "e": "🍌",
       "ipa": "/bəˈnænə/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "bread",
       "zh": "面包",
       "e": "🍞",
       "ipa": "/brɛd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "burger",
       "zh": "汉堡",
       "e": "🍔",
       "ipa": "/ˈbərgər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "burger 是 hamburger 的缩写（来自德国汉堡城）"
      },
      {
       "w": "cake",
       "zh": "蛋糕",
       "e": "🍰",
       "ipa": "/keɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "chicken",
       "zh": "鸡肉",
       "e": "🍗",
       "ipa": "/ˈʧɪkən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "chocolate",
       "zh": "巧克力",
       "e": "🍫",
       "ipa": "/ˈʧɔklət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "lemonade",
       "zh": "柠檬水",
       "e": "🍋",
       "ipa": "/ˈlɛməˈneɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "lemon（柠檬）+ -ade（饮料）：柠檬水"
      },
      {
       "w": "mango",
       "zh": "芒果",
       "e": "🥭",
       "ipa": "/ˈmæŋgoʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "salad",
       "zh": "沙拉",
       "e": "🥗",
       "ipa": "/ˈsæləd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "salad 沙拉：a 发 /æ/；salad 和 salt（盐）同源"
      },
      {
       "w": "water",
       "zh": "水",
       "e": "💧",
       "ipa": "/ˈwɔtər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ]
    },
@@ -708,126 +839,147 @@ const POWERUP_LEVELS = [
       "zh": "球",
       "e": "",
       "ipa": "/bɔl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "bike",
       "zh": "自行车",
       "e": "🚲",
       "ipa": "/baɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "car",
       "zh": "小汽车",
       "e": "🚗",
       "ipa": "/kɑr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "doll",
       "zh": "娃娃",
       "e": "",
       "ipa": "/dɑl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "house",
       "zh": "房子",
       "e": "🏡",
       "ipa": "/haʊs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "kite",
       "zh": "风筝",
       "e": "🪁",
       "ipa": "/kaɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "robot",
       "zh": "机器人",
       "e": "🤖",
       "ipa": "/ˈroʊˌbɑt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "plane",
       "zh": "飞机",
       "e": "✈️",
       "ipa": "/pleɪn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "balloon",
       "zh": "气球",
       "e": "🎈",
       "ipa": "/bəˈlun/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "board game",
       "zh": "桌游",
       "e": "🎲",
       "ipa": "/bɔrd geɪm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "board（板）+ game（游戏）：在板上玩的游戏 = 棋盘游戏"
      },
      {
       "w": "box",
       "zh": "盒子",
       "e": "📦",
       "ipa": "/bɑks/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "box 盒子：o 发 /ɑ/；复数 boxes 加 -es"
      },
      {
       "w": "computer",
       "zh": "电脑",
       "e": "💻",
       "ipa": "/kəmˈpjutər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "helicopter",
       "zh": "直升机",
       "e": "🚁",
       "ipa": "/ˈhɛlɪˌkɑptər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "keyboard",
       "zh": "键盘",
       "e": "⌨️",
       "ipa": "/ˈkiˌbɔrd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "key（键）+ board（板）：键的板 = 键盘"
      },
      {
       "w": "mouse",
       "zh": "老鼠",
       "e": "🐭",
       "ipa": "/maʊs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "radio",
       "zh": "收音机",
       "e": "📻",
       "ipa": "/ˈreɪdiˌoʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "ship",
       "zh": "轮船",
       "e": "🚢",
       "ipa": "/ʃɪp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "teddy",
       "zh": "泰迪熊",
       "e": "🧸",
       "ipa": "/ˈtɛdi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      }
     ]
    },
@@ -853,77 +1005,89 @@ const POWERUP_LEVELS = [
       "zh": "树",
       "e": "🌳",
       "ipa": "/tri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "train",
       "zh": "火车",
       "e": "🚂",
       "ipa": "/treɪn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "garden",
       "zh": "花园",
       "e": "🌷",
       "ipa": "/ˈgɑrdən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "bus stop",
       "zh": "公交车站",
       "e": "🚏",
       "ipa": "/bəs stɑp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "bus（公交车） + stop = 公交车站。"
      },
      {
       "w": "motorbike",
       "zh": "摩托车",
       "e": "🏍️",
       "ipa": "/ˈmoʊtərˌbaɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "park",
       "zh": "公园",
       "e": "",
       "ipa": "/pɑrk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "shop",
       "zh": "商店",
       "e": "🏪",
       "ipa": "/ʃɑp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "lorry",
       "zh": "卡车",
       "e": "🚚",
       "ipa": "/ˈlɔri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "flower",
       "zh": "花",
       "e": "🌸",
       "ipa": "/flaʊər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "car",
       "zh": "小汽车",
       "e": "🚗",
       "ipa": "/kɑr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "bus",
       "zh": "公交车",
       "e": "🚌",
       "ipa": "/bəs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ]
    },
@@ -949,77 +1113,96 @@ const POWERUP_LEVELS = [
       "zh": "爱好",
       "e": "🎨",
       "ipa": "/ˈhɑbi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "hobby 来自中古英语 hobyn（小马）——hobby 原是「骑小马玩」= 爱好"
      },
      {
       "w": "music",
       "zh": "音乐",
       "e": "🎵",
       "ipa": "/mˈjuzɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sports",
       "zh": "运动",
       "e": "⚽",
       "ipa": "/spɔrts/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "play the guitar",
       "zh": "弹吉他",
       "e": "🎸",
       "ipa": "/pleɪ ði gɪˈtɑr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "play + the + guitar（吉他） = 弹吉他。"
      },
      {
       "w": "play tennis",
       "zh": "打网球",
       "e": "🎾",
       "ipa": "/pleɪ ˈtɛnəs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "play + tennis = 打网球。"
      },
      {
       "w": "play football",
       "zh": "踢足球",
       "e": "⚽",
       "ipa": "/pleɪ ˈfʊtˌbɔl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "play + football = 踢足球。"
      },
      {
       "w": "play the piano",
       "zh": "弹钢琴",
       "e": "🎹",
       "ipa": "/pleɪ ði piˈænoʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "play（弹）+ the + piano（钢琴）：弹钢琴"
      },
      {
       "w": "watch television",
       "zh": "看电视",
       "e": "📺",
       "ipa": "/wɑʧ ˈtɛləˌvɪʒən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "watch + television = 看电视。"
      },
      {
       "w": "ride a bike",
       "zh": "骑自行车",
       "e": "🚲",
       "ipa": "/raɪd eɪ baɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "ride（骑） + a + bike（自行车） = 骑自行车。"
      },
      {
       "w": "play basketball",
       "zh": "打篮球",
       "e": "🏀",
       "ipa": "/pleɪ ˈbæskətˌbɔl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "play + basketball = 打篮球。"
      },
      {
       "w": "swim",
       "zh": "游泳",
       "e": "🏊",
       "ipa": "/swɪm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      }
     ]
    },
@@ -1045,70 +1228,82 @@ const POWERUP_LEVELS = [
       "zh": "房子",
       "e": "🏡",
       "ipa": "/haʊs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "bed",
       "zh": "床",
       "e": "🛏️",
       "ipa": "/bɛd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "bedroom",
       "zh": "卧室",
       "e": "🛌",
       "ipa": "/ˈbɛˌdrum/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "bath",
       "zh": "洗澡",
       "e": "🛁",
       "ipa": "/bæθ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "bathroom",
       "zh": "浴室",
       "e": "🛁",
       "ipa": "/ˈbæθˌrum/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "kitchen",
       "zh": "厨房",
       "e": "🍳",
       "ipa": "/ˈkɪʧən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "living room",
       "zh": "客厅",
       "e": "",
       "ipa": "/ˈlɪvɪŋ rum/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "living + room = 客厅。"
      },
      {
       "w": "dining room",
       "zh": "餐厅",
       "e": "🍽️",
       "ipa": "/ˈdaɪnɪŋ rum/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "dining（吃饭）+ room（房间）：吃饭的房间 = 饭厅"
      },
      {
       "w": "mirror",
       "zh": "镜子",
       "e": "🪞",
       "ipa": "/ˈmɪrər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "radio",
       "zh": "收音机",
       "e": "📻",
       "ipa": "/ˈreɪdiˌoʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ]
    },
@@ -1134,112 +1329,133 @@ const POWERUP_LEVELS = [
       "zh": "钓鱼",
       "e": "🎣",
       "ipa": "/ˈfɪʃɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "jellyfish",
       "zh": "水母",
       "e": "🪼",
       "ipa": "/ˈʤɛliˌfɪʃ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "sun",
       "zh": "太阳",
       "e": "☀️",
       "ipa": "/sən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "fish",
       "zh": "鱼",
       "e": "🐟",
       "ipa": "/fɪʃ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "sea",
       "zh": "大海",
       "e": "🌊",
       "ipa": "/si/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "boat",
       "zh": "小船",
       "e": "⛵",
       "ipa": "/boʊt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "at the beach",
       "zh": "在海滩",
       "e": "🏖️",
       "ipa": "/æt ði biʧ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "at + the + beach（海滩） = 在海滩。"
      },
      {
       "w": "build a sandcastle",
       "zh": "堆沙堡",
       "e": "🏖️",
       "ipa": "/bɪld ə ˈsændkæsəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "build（建造） + a + sandcastle（沙堡） = 堆沙堡。"
      },
      {
       "w": "sand",
       "zh": "沙子",
       "e": "",
       "ipa": "/sænd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "shell",
       "zh": "贝壳",
       "e": "🐚",
       "ipa": "/ʃɛl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "swimming trunks",
       "zh": "泳裤",
       "e": "🩳",
       "ipa": "/sˈwɪmɪŋ trəŋks/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "swimming + trunks = 泳裤。"
      },
      {
       "w": "inflatable mattress",
       "zh": "充气床垫",
       "e": "🛟",
       "ipa": "/ɪnˈfleɪtəbəl ˈmætrəs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "inflatable + mattress = 充气床垫。"
      },
      {
       "w": "inflatable ring",
       "zh": "游泳圈",
       "e": "🛟",
       "ipa": "/ɪnˈfleɪtəbəl rɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "inflatable + ring = 游泳圈。"
      },
      {
       "w": "seagull",
       "zh": "海鸥",
       "e": "🕊️",
       "ipa": "/ˈsiˌgəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "flip-flops",
       "zh": "人字拖",
       "e": "🩴",
       "ipa": "/ˈflɪpflɑːps/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "seaweed",
       "zh": "海草",
       "e": "",
       "ipa": "/ˈsiˌwid/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      }
     ]
    },
@@ -1326,72 +1542,116 @@ const POWERUP_LEVELS = [
      {
       "w": "man",
       "zh": "男人",
-      "e": "🧍‍♂️"
+      "e": "🧍‍♂️",
+      "pos": "n",
+      "ipa": "/mæn/",
+      "pu": 1
      },
      {
       "w": "woman",
       "zh": "女人",
-      "e": "🧍‍♀️"
+      "e": "🧍‍♀️",
+      "pos": "n",
+      "ipa": "/ˈwʊmən/",
+      "pu": 1
      },
      {
       "w": "boy",
       "zh": "男孩",
-      "e": "👦"
+      "e": "👦",
+      "pos": "adj",
+      "ipa": "/bɔɪ/",
+      "pu": 1
      },
      {
       "w": "girl",
       "zh": "女孩",
-      "e": "👧"
+      "e": "👧",
+      "pos": "n",
+      "ipa": "/gərl/",
+      "pu": 1
      },
      {
       "w": "child",
       "zh": "孩子",
-      "e": "🧒"
+      "e": "🧒",
+      "pos": "n",
+      "ipa": "/ʧaɪld/",
+      "pu": 1
      },
      {
       "w": "children",
       "zh": "孩子们",
-      "e": "🧒"
+      "e": "🧒",
+      "pos": "n",
+      "ipa": "/ˈʧɪldrən/",
+      "pu": 1
      },
      {
       "w": "kid",
       "zh": "小孩",
-      "e": ""
+      "e": "",
+      "pos": "n",
+      "ipa": "/kɪd/",
+      "pu": 1
      },
      {
       "w": "lady",
       "zh": "女士",
-      "e": ""
+      "e": "",
+      "pos": "adj",
+      "ipa": "/ˈleɪdi/",
+      "pu": 1
      },
      {
       "w": "Mr",
       "zh": "先生",
-      "e": ""
+      "e": "",
+      "pos": "n",
+      "dec": "Mister 的缩写——先生，加在姓前面",
+      "ipa": "/ˈmɪstər/",
+      "pu": 1
      },
      {
       "w": "Miss",
       "zh": "小姐(未婚)",
-      "e": ""
+      "e": "",
+      "pos": "n",
+      "dec": "Miss 是「老师/小姐」；它还有个反义兄弟 miss「错过」——miss the bus 没赶上公交",
+      "ipa": "/mɪs/",
+      "pu": 1
      },
      {
       "w": "twin",
       "zh": "双胞胎",
-      "e": ""
+      "e": "",
+      "pos": "n",
+      "ipa": "/twɪn/",
+      "pu": 1
      },
      {
       "w": "friend",
       "zh": "朋友",
-      "e": "🤝"
+      "e": "🤝",
+      "pos": "n",
+      "ipa": "/frɛnd/",
+      "pu": 1
      },
      {
       "w": "people",
       "zh": "人们",
-      "e": "👥"
+      "e": "👥",
+      "pos": "n",
+      "ipa": "/ˈpipəl/",
+      "pu": 1
      },
      {
       "w": "person",
       "zh": "人",
-      "e": "🧍"
+      "e": "🧍",
+      "pos": "n",
+      "ipa": "/ˈpərsən/",
+      "pu": 1
      }
     ]
    },
@@ -1417,126 +1677,150 @@ const POWERUP_LEVELS = [
       "zh": "田野",
       "e": "🌾",
       "ipa": "/fild/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "forest",
       "zh": "森林",
       "e": "🌲",
       "ipa": "/ˈfɔrəst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "grass",
       "zh": "草",
       "e": "🌱",
       "ipa": "/græs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "ground",
       "zh": "地，地面",
       "e": "",
       "ipa": "/graʊnd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "lake",
       "zh": "湖",
       "e": "",
       "ipa": "/leɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "leaves",
       "zh": "树叶，叶片",
       "e": "",
       "ipa": "/livz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "leaf 叶子变复数：f 变成 ves，一片 leaf、两片 leaves。"
      },
      {
       "w": "mountain",
       "zh": "大山",
       "e": "⛰️",
       "ipa": "/ˈmaʊntən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "river",
       "zh": "河",
       "e": "🏞️",
       "ipa": "/ˈrɪvər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "rock",
       "zh": "岩石",
       "e": "🪨",
       "ipa": "/rɑk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "tractor",
       "zh": "拖拉机，牵引机",
       "e": "",
       "ipa": "/ˈtræktər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "get dressed",
       "zh": "穿衣服",
-      "e": "",
+      "e": "👕",
       "ipa": "/gɛt drɛst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "get（变）+ dressed（穿戴好的）：穿好衣服"
      },
      {
       "w": "get up",
       "zh": "起立，站起身来",
-      "e": "",
+      "e": "⏰",
       "ipa": "/gɛt əp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "get（让）+ up（起来）——把身体从床上弄起来 = 起床"
      },
      {
       "w": "have a shower",
       "zh": "淋浴",
-      "e": "",
+      "e": "🚿",
       "ipa": "/hæv eɪ ʃaʊər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "have（有） + a + shower = 淋浴。"
      },
      {
       "w": "have breakfast",
       "zh": "吃早餐，吃早饭",
-      "e": "",
+      "e": "🍳",
       "ipa": "/hæv ˈbrɛkfəst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "have（有） + breakfast = 吃早餐，吃早饭。"
      },
      {
       "w": "toothbrush",
       "zh": "牙刷",
       "e": "🪥",
       "ipa": "/ˈtuθbrəʃ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "toothpaste",
       "zh": "牙膏",
       "e": "",
       "ipa": "/ˈtuθˌpeɪst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "towel",
       "zh": "毛巾",
       "e": "",
       "ipa": "/taʊl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "wake up",
       "zh": "醒来，睡醒，起床",
-      "e": "",
+      "e": "😴",
       "ipa": "/weɪk əp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "wake（醒）+ up（起来）：醒来"
      }
     ]
    },
@@ -1562,210 +1846,259 @@ const POWERUP_LEVELS = [
       "zh": "星期一",
       "e": "1️⃣",
       "ipa": "/ˈməndi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "Monday 周一：Mon + day（月亮日）；on Monday 在周一"
      },
      {
       "w": "Tuesday",
       "zh": "星期二",
       "e": "2️⃣",
       "ipa": "/ˈtjuzˌdeɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "北欧战神 Tiw 日——周二"
      },
      {
       "w": "Wednesday",
       "zh": "星期三",
       "e": "3️⃣",
       "ipa": "/ˈwɛnzdi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "Wodin（主神）日——周三，wed-nes-day 分三段记"
      },
      {
       "w": "Thursday",
       "zh": "星期四",
       "e": "4️⃣",
       "ipa": "/ˈθərzdi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "雷神 Thor 日——周四"
      },
      {
       "w": "Friday",
       "zh": "星期五",
       "e": "5️⃣",
       "ipa": "/ˈfraɪdi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "爱神 Frigg 日——周五"
      },
      {
       "w": "Saturday",
       "zh": "星期六",
       "e": "6️⃣",
       "ipa": "/ˈsætərdi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "土星 Saturn 日——周六"
      },
      {
       "w": "Sunday",
       "zh": "星期日",
       "e": "7️⃣",
       "ipa": "/ˈsənˌdeɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "Sunday 周日：Sun + day（太阳日）；on Sunday 在周日"
      },
      {
       "w": "go shopping",
       "zh": "购物",
-      "e": "",
+      "e": "🛒",
       "ipa": "/goʊ ˈʃɑpɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "go + shopping = 购物。"
      },
      {
       "w": "go skating",
       "zh": "去滑冰，去溜冰",
-      "e": "",
+      "e": "⛸️",
       "ipa": "/goʊ ˈskeɪtɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "go + skating = 去滑冰，去溜冰。"
      },
      {
       "w": "listen to music",
       "zh": "听音乐",
-      "e": "",
+      "e": "🎧",
       "ipa": "/ˈlɪsən tu mˈjuzɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "listen + to + music（音乐） = 听音乐。"
      },
      {
       "w": "read a comic",
       "zh": "看漫画",
-      "e": "",
+      "e": "📖",
       "ipa": "/rid eɪ ˈkɑmɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "read + a + comic = 看漫画。"
      },
      {
       "w": "watch a DVD",
       "zh": "看 DVD",
       "e": "",
       "ipa": "/wɑʧ eɪ ˌdiˌviˈdi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "watch + a + DVD = 看 DVD。"
      },
      {
       "w": "watch a film",
       "zh": "看电影",
-      "e": "",
+      "e": "🎬",
       "ipa": "/wɑʧ eɪ fɪlm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "watch + a + film = 看电影。"
      },
      {
       "w": "write an email",
       "zh": "写电子邮件",
-      "e": "",
+      "e": "✉️",
       "ipa": "/raɪt æn iˈmeɪl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "write（写） + an + email（电子邮件） = 写电子邮件。"
      },
      {
       "w": "always",
       "zh": "总是",
       "e": "♾️",
       "ipa": "/ˈɔlwiz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sometimes",
       "zh": "有时",
       "e": "🎲",
       "ipa": "/səmˈtaɪmz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "never",
       "zh": "从不",
       "e": "🚫",
       "ipa": "/ˈnɛvər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "often",
       "zh": "经常",
       "e": "",
       "ipa": "/ˈɔftən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "free time",
       "zh": "空闲时间，自由时间，闲暇时间",
-      "e": "",
+      "e": "⏳",
       "ipa": "/fri taɪm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "free + time = 空闲时间，自由时间，闲暇时间。"
      },
      {
       "w": "must",
       "zh": "必须",
       "e": "",
       "ipa": "/məst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "must 必须——四个字母个个顶用，没得商量"
      },
      {
       "w": "timetable",
       "zh": "时刻表",
       "e": "",
       "ipa": "/ˈtaɪmˌteɪbəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "favorite",
       "zh": "最受喜爱的，最中意的",
       "e": "",
       "ipa": "/ˈfeɪvrət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "goggles",
       "zh": "护目镜，防护眼镜",
       "e": "",
       "ipa": "/ˈgɑgəlz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "goggle（瞪眼）+ s：护目镜（瞪大眼看）"
      },
      {
       "w": "helmet",
       "zh": "头盔，安全帽",
       "e": "",
       "ipa": "/ˈhɛlmət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "helmet 来自古英语 helm（盖住）——helm 就是「盖住头」的"
      },
      {
       "w": "exercise",
       "zh": "锻炼",
       "e": "",
       "ipa": "/ˈɛksərˌsaɪz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "muscle",
       "zh": "肌肉",
       "e": "",
       "ipa": "/ˈməsəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "elbow",
       "zh": "肘，肘部",
       "e": "",
       "ipa": "/ˈɛlˌboʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "elbow 胳膊肘：el + bow 弯——胳膊能弯的地方。"
      },
      {
       "w": "knee",
       "zh": "膝盖",
       "e": "",
       "ipa": "/ni/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "protect",
       "zh": "保护",
       "e": "🛡️",
       "ipa": "/prəˈtɛkt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "health",
       "zh": "健康",
       "e": "💚",
       "ipa": "/hɛlθ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ]
    },
@@ -1789,184 +2122,225 @@ const POWERUP_LEVELS = [
      {
       "w": "pop star",
       "zh": "流行歌星",
-      "e": "",
+      "e": "🌟",
       "ipa": "/pɑp stɑr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "pop（流行音乐的） + star（星星） = 流行歌星。"
      },
      {
       "w": "film star",
       "zh": "电影明星，影星",
-      "e": "",
+      "e": "🎬",
       "ipa": "/fɪlm stɑr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "film + star（星星） = 电影明星，影星。"
      },
      {
       "w": "farmer",
       "zh": "农民",
       "e": "👨‍🌾",
       "ipa": "/ˈfɑrmər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cook",
       "zh": "厨师",
       "e": "👩‍🍳",
       "ipa": "/kʊk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "dentist",
       "zh": "牙医",
       "e": "",
       "ipa": "/ˈdɛntəst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "nurse",
       "zh": "护士",
       "e": "👩‍⚕️",
       "ipa": "/nərs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "clown",
       "zh": "小丑",
       "e": "",
       "ipa": "/klaʊn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "clown 来自北欧语（农夫/笨人）——clown 原是「乡下人」，后来才指小丑"
      },
      {
       "w": "costume",
       "zh": "服装，装束",
       "e": "",
       "ipa": "/kɑˈstum/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "costume 来自拉丁 consuetudo（习惯）——costume 就是「特定场合穿的习惯服饰」"
      },
      {
       "w": "pirate",
       "zh": "海盗，海上劫掠者",
       "e": "",
       "ipa": "/ˈpaɪrət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "pirate 来自希腊语 peirates（攻击者）——pirate 就是「海上攻击的人」"
      },
      {
       "w": "doctor",
       "zh": "医生",
       "e": "👨‍⚕️",
       "ipa": "/ˈdɑktər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "present",
       "zh": "礼物",
       "e": "🎁",
       "ipa": "/priˈzɛnt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "treasure",
       "zh": "金银财宝，珠宝，财富",
       "e": "",
       "ipa": "/ˈtrɛʒər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "treasure 来自希腊语 thesauros（宝库）——treasure 就是「宝库里的东西」"
      },
      {
       "w": "thin",
       "zh": "薄的，细的",
       "e": "",
       "ipa": "/θɪn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "thin 瘦：th 发 /θ/；比较级 thinner 双写 n"
      },
      {
       "w": "tall",
       "zh": "高的",
       "e": "",
       "ipa": "/tɔl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "straight hair",
       "zh": "直发",
-      "e": "",
+      "e": "👱",
       "ipa": "/streɪt hɛr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "straight（直的）+ hair（头发）：直头发"
      },
      {
       "w": "blonde hair",
       "zh": "金色头发",
-      "e": "",
+      "e": "👱‍♀️",
       "ipa": "/blɑnd hɛr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "blonde + hair（头发） = 金色头发。"
      },
      {
       "w": "short hair",
       "zh": "短毛",
-      "e": "",
+      "e": "💇",
       "ipa": "/ʃɔrt hɛr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "short（短的）+ hair（头发）：短头发"
      },
      {
       "w": "long hair",
       "zh": "长发",
-      "e": "",
+      "e": "👩‍🦰",
       "ipa": "/lɔŋ hɛr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "long（长的）+ hair（头发）：长头发"
      },
      {
       "w": "curly hair",
       "zh": "卷发",
-      "e": "",
+      "e": "👩‍🦱",
       "ipa": "/ˈkərli hɛr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "curly（卷的）+ hair（头发）：卷头发"
      },
      {
       "w": "fair hair",
       "zh": "金发，淡黄色头发，浅色头发",
-      "e": "",
+      "e": "👱‍♀️",
       "ipa": "/fɛr hɛr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "fair + hair（头发） = 金发，淡黄色头发，浅色头发。"
      },
      {
       "w": "fat",
       "zh": "肥的，肥胖的",
       "e": "",
       "ipa": "/fæt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "fat 胖：a 发 /æ/；比较级 fatter 双写 t"
      },
      {
       "w": "beard",
       "zh": "胡须，络腮胡子",
       "e": "",
       "ipa": "/bɪrd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "moustache",
       "zh": "髭，小胡子",
       "e": "",
       "ipa": "/ˈməˌstæʃ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "ugly",
       "zh": "丑陋的，难看的",
       "e": "",
       "ipa": "/ˈəgli/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "ugly 来自古诺斯语 uggligr（可怕的）——ugly 原意是「吓人的」"
      },
      {
       "w": "dirty",
       "zh": "脏的",
       "e": "",
       "ipa": "/ˈdərti/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "clothes",
       "zh": "衣服",
       "e": "🧺",
       "ipa": "/kloʊz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ]
    },
@@ -1992,147 +2366,178 @@ const POWERUP_LEVELS = [
       "zh": "叔叔",
       "e": "🧔",
       "ipa": "/ˈəŋkəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "aunt",
       "zh": "阿姨",
       "e": "👩‍🦰",
       "ipa": "/ænt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cousin",
       "zh": "堂兄弟，堂姐妹",
-      "e": "",
+      "e": "🧑‍🤝‍🧑",
       "ipa": "/ˈkəzən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "cousin 堂/表兄弟姐妹：ou 发 /ʌ/；英语不分堂表，都叫 cousin"
      },
      {
       "w": "son",
       "zh": "儿子",
       "e": "",
       "ipa": "/sən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "daughter",
       "zh": "女儿",
       "e": "",
       "ipa": "/ˈdɔtər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "grandson",
       "zh": "孙子",
       "e": "",
       "ipa": "/ˈgrændˌsən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "granddaughter",
       "zh": "孙女，外孙女",
       "e": "",
       "ipa": "/ˈgrænˌdɔtər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "parents",
       "zh": "父母，双亲",
       "e": "",
       "ipa": "/ˈpɛrənts/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "grandparents",
       "zh": "祖父母",
       "e": "",
       "ipa": "/ˈgrændˌpɛrənts/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "first floor",
       "zh": "一楼",
-      "e": "",
+      "e": "🏢",
       "ipa": "/fərst flɔr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "first 第一 + floor 楼层：一楼（英式）/二楼（美式），看地区判断。"
      },
      {
       "w": "second floor",
       "zh": "二楼，第二层",
-      "e": "",
+      "e": "🏢",
       "ipa": "/ˈsɛkənd flɔr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "second 第二 + floor 楼层：二楼（英式）/三楼（美式）。"
      },
      {
       "w": "third floor",
       "zh": "三楼",
-      "e": "",
+      "e": "🏢",
       "ipa": "/θərd flɔr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "third 第三 + floor 楼层：三楼（英式）/四楼（美式）。"
      },
      {
       "w": "lift",
       "zh": "提起，举起",
       "e": "",
       "ipa": "/lɪft/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "lift 来自古英语 lyftan（举起）"
      },
      {
       "w": "balcony",
       "zh": "露台，阳台",
       "e": "",
       "ipa": "/ˈbælkəni/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "basement",
       "zh": "地下室，地库",
       "e": "",
       "ipa": "/ˈbeɪsmənt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "base（底部）+ -ment（处所）：地下室"
      },
      {
       "w": "roof",
       "zh": "屋顶，车顶",
       "e": "",
       "ipa": "/ruf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "roof 屋顶：房子最上面盖着的那一层，复数 roofs。"
      },
      {
       "w": "stairs",
       "zh": "楼梯，一段阶梯",
       "e": "",
       "ipa": "/stɛrz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "stair（台阶）+ s 表复数"
      },
      {
       "w": "upstairs",
       "zh": "往楼上，在楼上",
       "e": "",
       "ipa": "/əpˈstɛrz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "up（上）+ stairs（楼梯）：楼上"
      },
      {
       "w": "downstairs",
       "zh": "顺楼梯而下，往楼下",
       "e": "",
       "ipa": "/ˈdaʊnˈstɛrz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "down（下）+ stairs（楼梯）：楼下"
      },
      {
       "w": "inside",
       "zh": "在里面",
       "e": "",
       "ipa": "/ˈɪnˌsaɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "prep"
      },
      {
       "w": "outside",
       "zh": "在外面",
       "e": "",
       "ipa": "/ˈaʊtˈsaɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "prep"
      }
     ]
    },
@@ -2158,154 +2563,177 @@ const POWERUP_LEVELS = [
       "zh": "蝙蝠",
       "e": "🦇",
       "ipa": "/bæt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "bear",
       "zh": "熊",
       "e": "🐻",
       "ipa": "/bɛr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cage",
       "zh": "笼子",
       "e": "",
       "ipa": "/keɪʤ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "dolphin",
       "zh": "海豚",
       "e": "🐬",
       "ipa": "/ˈdɑlfən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "kangaroo",
       "zh": "袋鼠",
       "e": "🦘",
       "ipa": "/ˌkæŋgərˈu/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "lion",
       "zh": "狮子",
       "e": "🦁",
       "ipa": "/laɪən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "panda",
       "zh": "熊猫",
       "e": "🐼",
       "ipa": "/ˈpændə/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "parrot",
       "zh": "鹦鹉",
       "e": "🦜",
       "ipa": "/ˈpɛrət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "penguin",
       "zh": "企鹅",
       "e": "🐧",
       "ipa": "/ˈpɛŋgwən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "rabbit",
       "zh": "兔子",
       "e": "🐰",
       "ipa": "/ˈræbət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "whale",
       "zh": "鲸鱼",
       "e": "🐳",
-      "ipa": "/hweɪl/",
-      "pu": 1
+      "ipa": "/weɪl/",
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "wildlife",
       "zh": "野生动植物",
       "e": "",
       "ipa": "/ˈwaɪlˌdlaɪf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "wild",
       "zh": "野性的",
       "e": "",
       "ipa": "/waɪld/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "fall",
       "zh": "秋天(美式)",
       "e": "🍂",
       "ipa": "/fɑl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "move",
       "zh": "移动",
       "e": "",
       "ipa": "/muv/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "walk",
       "zh": "走路",
       "e": "🚶",
       "ipa": "/wɑk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "run",
       "zh": "跑",
       "e": "🏃",
       "ipa": "/rən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "hide",
       "zh": "把……藏起来，隐藏",
       "e": "",
       "ipa": "/haɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "hide 来自古英语 hydan（藏）"
      },
      {
       "w": "climb",
       "zh": "爬",
       "e": "🧗",
       "ipa": "/klaɪm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "jump",
       "zh": "跳",
       "e": "🤸",
       "ipa": "/ʤəmp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "fly",
       "zh": "飞",
       "e": "🕊️",
       "ipa": "/flaɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "lose",
       "zh": "丢失",
       "e": "😵",
       "ipa": "/luz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ]
    },
@@ -2331,126 +2759,147 @@ const POWERUP_LEVELS = [
       "zh": "晴朗的",
       "e": "🔆",
       "ipa": "/ˈsəni/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "hot",
       "zh": "热",
       "e": "🥵",
       "ipa": "/hɑt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "cold",
       "zh": "冷",
       "e": "🥶",
       "ipa": "/koʊld/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "rain",
       "zh": "雨",
       "e": "🌧️",
       "ipa": "/reɪn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "snow",
       "zh": "雪",
       "e": "❄️",
       "ipa": "/snoʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "snowy",
       "zh": "下雪的",
       "e": "🌨️",
       "ipa": "/snoʊi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "cloudy",
       "zh": "多云的",
       "e": "⛅",
       "ipa": "/ˈklaʊdi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "windy",
       "zh": "刮风的",
       "e": "💨",
       "ipa": "/ˈwaɪndi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "rainbow",
       "zh": "彩虹",
       "e": "",
       "ipa": "/ˈreɪnˌboʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "weather",
       "zh": "天气",
       "e": "🌤️",
       "ipa": "/ˈwɛðər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "T-shirt",
       "zh": "T恤",
       "e": "👕",
       "ipa": "/ˈtiː ʃɜːrt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "字母 T 形状的衣服——T 恤衫"
      },
      {
       "w": "shorts",
       "zh": "短裤",
       "e": "🩳",
       "ipa": "/ʃɔrts/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "scarf",
       "zh": "围巾",
       "e": "🧣",
       "ipa": "/skɑrf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "boots",
       "zh": "靴子",
       "e": "",
       "ipa": "/buts/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "boot（靴子）+ s 表复数"
      },
      {
       "w": "coat",
       "zh": "大衣",
       "e": "🧥",
       "ipa": "/koʊt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sweater",
       "zh": "毛衣",
       "e": "🧶",
       "ipa": "/sˈwɛtər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "gloves",
       "zh": "手套",
       "e": "",
       "ipa": "/gləvz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "glove（手套）+ s 表复数"
      },
      {
       "w": "spring",
       "zh": "春天",
       "e": "🌼",
       "ipa": "/sprɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ]
    },
@@ -2476,133 +2925,159 @@ const POWERUP_LEVELS = [
       "zh": "杯子",
       "e": "☕",
       "ipa": "/kəp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "plate",
       "zh": "盘子",
       "e": "",
       "ipa": "/pleɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "bowl",
       "zh": "碗",
       "e": "🥣",
       "ipa": "/boʊl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "bottle",
       "zh": "瓶子",
       "e": "",
       "ipa": "/ˈbɑtəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "bottle 来自古法语 boteille（小桶），再往前是拉丁 buttis「桶」——装水的小桶就是瓶子；a bottle of water = 一瓶水，动词 bottle = 装瓶"
      },
      {
       "w": "glass",
       "zh": "玻璃",
       "e": "",
       "ipa": "/glæs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "gl（玻璃光泽）+ ass——玻璃；一杯（的量）"
      },
      {
       "w": "sandwich",
       "zh": "三明治，夹心面包片",
       "e": "",
       "ipa": "/ˈsæmwɪʧ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "pasta",
       "zh": "意大利面食",
       "e": "",
       "ipa": "/ˈpɑstə/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "pasta 来自意大利语（面团）——pasta 就是「面做的东西」"
      },
      {
       "w": "salad",
       "zh": "沙拉，色拉，沙律",
       "e": "",
       "ipa": "/ˈsæləd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "salad 沙拉：a 发 /æ/；salad 和 salt（盐）同源"
      },
      {
       "w": "vegetables",
       "zh": "蔬菜",
       "e": "",
       "ipa": "/ˈvɛʤtəbəlz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cheese",
       "zh": "干酪，奶酪",
       "e": "",
       "ipa": "/ʧiz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "cheese 奶酪——来自拉丁 caseus"
      },
      {
       "w": "soup",
       "zh": "汤",
       "e": "",
       "ipa": "/sup/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "boil",
       "zh": "沸腾，煮沸，烧开",
       "e": "",
       "ipa": "/bɔɪl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "carry",
       "zh": "搬运",
       "e": "",
       "ipa": "/ˈkæri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "cook",
       "zh": "厨师",
       "e": "👩‍🍳",
       "ipa": "/kʊk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "wash",
       "zh": "洗",
       "e": "🚿",
       "ipa": "/wɑʃ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "fry",
       "zh": "油煎，油炸",
       "e": "",
       "ipa": "/fraɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "drop",
       "zh": "投，丢",
       "e": "",
       "ipa": "/drɑp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "drop 来自古英语 dropian（滴落）"
      },
      {
       "w": "cut",
       "zh": "切，割，剪",
       "e": "",
       "ipa": "/kət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "cut 切：u 发 /ʌ/；cutting 双写 t"
      },
      {
       "w": "cry",
       "zh": "哭",
       "e": "😢",
       "ipa": "/kraɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      }
     ]
    },
@@ -2628,140 +3103,166 @@ const POWERUP_LEVELS = [
       "zh": "城市",
       "e": "🏙️",
       "ipa": "/ˈsɪti/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "city centre",
       "zh": "城市中心，市中心",
-      "e": "",
+      "e": "🏙️",
       "ipa": "/ˈsɪti ˈsɛntər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "city（城市） + centre = 城市中心，市中心。"
      },
      {
       "w": "car park",
       "zh": "停车场或车库，主要用于停放汽车",
-      "e": "",
+      "e": "🅿️",
       "ipa": "/kɑr pɑrk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "car（小汽车） + park（公园） = 停车场或车库，主要用于停放汽车。"
      },
      {
       "w": "funfair",
       "zh": "游乐场，游艺集市",
       "e": "",
       "ipa": "/ˈfʌnfer/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "map",
       "zh": "地图",
       "e": "🗺️",
       "ipa": "/mæp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "ride",
       "zh": "骑",
       "e": "🚴",
       "ipa": "/raɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "road",
       "zh": "马路",
       "e": "🛣️",
       "ipa": "/roʊd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "station",
       "zh": "车站",
       "e": "🚉",
       "ipa": "/ˈsteɪʃən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "ticket",
       "zh": "票",
       "e": "🎫",
       "ipa": "/ˈtɪkət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "square",
       "zh": "正方形",
       "e": "🟥",
       "ipa": "/skwɛr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "cafe",
       "zh": "咖啡馆，小餐馆",
       "e": "",
       "ipa": "/kæˈfeɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "library",
       "zh": "图书馆",
       "e": "",
       "ipa": "/ˈlaɪbrɛˌri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "market",
       "zh": "市场",
       "e": "",
       "ipa": "/ˈmɑrkət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cinema",
       "zh": "电影院",
       "e": "🎦",
       "ipa": "/ˈsɪnəmə/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "shopping centre",
       "zh": "购物中心，商场",
-      "e": "",
+      "e": "🏬",
       "ipa": "/ˈʃɑpɪŋ ˈsɛntər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "shopping + centre = 购物中心，商场。"
      },
      {
       "w": "bus station",
       "zh": "公交车站，公共汽车站，汽车站",
-      "e": "",
+      "e": "🚏",
       "ipa": "/bəs ˈsteɪʃən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "bus（公交车） + station（车站） = 公交车站，公共汽车站，汽车站。"
      },
      {
       "w": "swimming pool",
       "zh": "游泳池",
-      "e": "",
+      "e": "🏊",
       "ipa": "/sˈwɪmɪŋ pul/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "swimming（游泳）+ pool（池）：游泳池"
      },
      {
       "w": "sports centre",
       "zh": "体育中心，体育运动中心",
-      "e": "",
+      "e": "🏟️",
       "ipa": "/spɔrts ˈsɛntər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "sports（运动） + centre = 体育中心，体育运动中心。"
      },
      {
       "w": "hospital",
       "zh": "医院",
       "e": "🏥",
       "ipa": "/ˈhɑˌspɪtəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "supermarket",
       "zh": "超市",
       "e": "🛒",
       "ipa": "/ˈsupərˌmɑrkɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ]
    },
@@ -2787,203 +3288,238 @@ const POWERUP_LEVELS = [
       "zh": "害怕的",
       "e": "😨",
       "ipa": "/əˈfreɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "boring",
       "zh": "令人无聊的（事/物）",
       "e": "",
       "ipa": "/ˈbɔrɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "dangerous",
       "zh": "危险的",
       "e": "⚠️",
       "ipa": "/ˈdeɪnʤərəs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "difficult",
       "zh": "困难的，费力的",
       "e": "",
       "ipa": "/ˈdɪfəkəlt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "easy",
       "zh": "容易的",
       "e": "",
       "ipa": "/ˈizi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "exciting",
       "zh": "令人兴奋的，令人激动的",
       "e": "",
       "ipa": "/ɪkˈsaɪtɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "excite（使激动）+ ing——令人激动的（人感到激动用 excited）"
      },
      {
       "w": "frightened",
       "zh": "受惊的，害怕的",
       "e": "",
       "ipa": "/ˈfraɪtənd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "hungry",
       "zh": "饿的",
       "e": "",
       "ipa": "/ˈhəŋgri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "surprised",
       "zh": "惊讶的",
       "e": "😲",
       "ipa": "/sərˈpraɪzd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "thirsty",
       "zh": "渴的",
       "e": "",
       "ipa": "/ˈθərsti/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "tired",
       "zh": "累的",
       "e": "😪",
       "ipa": "/taɪərd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "travel",
       "zh": "旅行",
       "e": "",
       "ipa": "/ˈtrævəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "trip",
       "zh": "旅程",
       "e": "",
       "ipa": "/trɪp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "journey",
       "zh": "旅途",
       "e": "",
       "ipa": "/ˈʤərni/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "adventure",
       "zh": "冒险，奇遇",
       "e": "",
       "ipa": "/ædˈvɛnʧər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "world tour",
       "zh": "环球旅行",
-      "e": "",
+      "e": "🌍",
       "ipa": "/wərld tʊr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "world（世界） + tour（观光） = 环球旅行。"
      },
      {
       "w": "around the world",
       "zh": "环游世界",
-      "e": "",
+      "e": "🌐",
       "ipa": "/əraʊn ði wərld/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "around + the + world（世界） = 环游世界。"
      },
      {
       "w": "text",
       "zh": "课文",
       "e": "",
       "ipa": "/tɛkst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "email",
       "zh": "电子邮件",
       "e": "📧",
       "ipa": "/iˈmeɪl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "country",
       "zh": "国家",
       "e": "",
       "ipa": "/ˈkəntri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "video call",
       "zh": "视频通话，视频电话",
-      "e": "",
+      "e": "📹",
       "ipa": "/ˈvɪdioʊ kɔl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "video（视频） + call = 视频通话，视频电话。"
      },
      {
       "w": "natural",
       "zh": "天然的，非人为的",
       "e": "",
       "ipa": "/ˈnæʧrəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "manmade",
       "zh": "人造的，人工的，人为的",
       "e": "",
       "ipa": "/ˈmænˈmeɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "coral",
       "zh": "珊瑚",
       "e": "",
       "ipa": "/ˈkɔrəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "whale",
       "zh": "鲸鱼",
       "e": "🐳",
-      "ipa": "/hweɪl/",
-      "pu": 1
+      "ipa": "/weɪl/",
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "hide",
       "zh": "把……藏起来，隐藏",
       "e": "",
       "ipa": "/haɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "hide 来自古英语 hydan（藏）"
      },
      {
       "w": "plan",
       "zh": "计划",
       "e": "",
       "ipa": "/plæn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "carefully",
       "zh": "小心地，仔细地",
       "e": "",
       "ipa": "/ˈkɛrfəli/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adv"
      },
      {
       "w": "circus",
       "zh": "马戏团，马戏演员",
       "e": "",
       "ipa": "/ˈsərkəs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "circus 来自拉丁 circus（圆环）——马戏场是「圆形的」场地"
      }
     ]
    },
@@ -3070,72 +3606,114 @@ const POWERUP_LEVELS = [
      {
       "w": "hello",
       "zh": "你好",
-      "e": "👋"
+      "e": "👋",
+      "pos": "n",
+      "ipa": "/həˈloʊ/",
+      "pu": 1
      },
      {
       "w": "hi",
       "zh": "嗨",
-      "e": "🙋"
+      "e": "🙋",
+      "pos": "n",
+      "ipa": "/haɪ/",
+      "pu": 1
      },
      {
       "w": "meet",
       "zh": "遇见",
-      "e": ""
+      "e": "",
+      "pos": "v",
+      "ipa": "/mit/",
+      "pu": 1
      },
      {
       "w": "introduce",
       "zh": "介绍",
-      "e": ""
+      "e": "",
+      "pos": "n",
+      "ipa": "/ˌɪntroʊˈdus/",
+      "pu": 1
      },
      {
       "w": "greet",
       "zh": "问候",
-      "e": ""
+      "e": "",
+      "pos": "n",
+      "ipa": "/grit/",
+      "pu": 1
      },
      {
       "w": "name",
       "zh": "名字",
-      "e": ""
+      "e": "",
+      "pos": "n",
+      "ipa": "/neɪm/",
+      "pu": 1
      },
      {
       "w": "how",
       "zh": "怎样",
-      "e": ""
+      "e": "",
+      "pos": "qw",
+      "ipa": "/haʊ/",
+      "pu": 1
      },
      {
       "w": "what",
       "zh": "什么",
-      "e": ""
+      "e": "",
+      "pos": "qw",
+      "ipa": "/wʌt/",
+      "pu": 1
      },
      {
       "w": "when",
       "zh": "什么时候",
-      "e": ""
+      "e": "",
+      "pos": "qw",
+      "ipa": "/wen/",
+      "pu": 1
      },
      {
       "w": "where",
       "zh": "哪里",
-      "e": ""
+      "e": "",
+      "pos": "qw",
+      "ipa": "/wer/",
+      "pu": 1
      },
      {
       "w": "which",
       "zh": "哪一个",
-      "e": ""
+      "e": "",
+      "pos": "qw",
+      "ipa": "/wɪtʃ/",
+      "pu": 1
      },
      {
       "w": "who",
       "zh": "谁",
-      "e": ""
+      "e": "",
+      "pos": "qw",
+      "ipa": "/hu/",
+      "pu": 1
      },
      {
       "w": "why",
       "zh": "为什么",
-      "e": ""
+      "e": "",
+      "pos": "qw",
+      "ipa": "/waɪ/",
+      "pu": 1
      },
      {
       "w": "goodbye",
       "zh": "再见",
-      "e": "🤚"
+      "e": "🤚",
+      "pos": "n",
+      "ipa": "/ˌgʊdˈbaɪ/",
+      "pu": 1
      }
     ]
    },
@@ -3161,133 +3739,155 @@ const POWERUP_LEVELS = [
       "zh": "中午，正午",
       "e": "",
       "ipa": "/ˈmɪdˌdeɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "midnight",
       "zh": "午夜",
       "e": "🌃",
       "ipa": "/ˈmɪdˌnaɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "circus",
       "zh": "马戏团，马戏演员",
       "e": "",
       "ipa": "/ˈsərkəs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "circus 来自拉丁 circus（圆环）——马戏场是「圆形的」场地"
      },
      {
       "w": "acrobat",
       "zh": "杂技演员",
       "e": "",
       "ipa": "/ˈækrəˌbæt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "acro-（高）+ bat（走）：「在高处走」的人 = 杂技演员"
      },
      {
       "w": "country",
       "zh": "国家",
       "e": "",
       "ipa": "/ˈkəntri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "exercise",
       "zh": "锻炼",
       "e": "",
       "ipa": "/ˈɛksərˌsaɪz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "practise",
       "zh": "练习，实践",
       "e": "",
       "ipa": "/ˈpræktɪs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "dangerous",
       "zh": "危险的",
       "e": "⚠️",
       "ipa": "/ˈdeɪnʤərəs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "because",
       "zh": "因为",
       "e": "",
       "ipa": "/bɪkəz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "which",
       "zh": "哪一个",
       "e": "",
-      "ipa": "/hwɪʧ/",
-      "pu": 1
+      "ipa": "/wɪtʃ/",
+      "pu": 1,
+      "pos": "qw"
      },
      {
       "w": "costume",
       "zh": "服装，装束",
       "e": "",
       "ipa": "/kɑˈstum/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "costume 来自拉丁 consuetudo（习惯）——costume 就是「特定场合穿的习惯服饰」"
      },
      {
       "w": "hop",
       "zh": "单脚跳行",
       "e": "",
       "ipa": "/hɑp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "skip",
       "zh": "蹦蹦跳跳地走",
       "e": "",
       "ipa": "/skɪp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "schedule",
       "zh": "计划，进度表",
       "e": "",
       "ipa": "/ˈskɛʤul/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "organ",
       "zh": "器官",
       "e": "",
       "ipa": "/ˈɔrgən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "straight",
       "zh": "直的，笔直的",
       "e": "",
       "ipa": "/streɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "backwards",
       "zh": "向后",
       "e": "",
       "ipa": "/ˈbækwərdz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "gymnast",
       "zh": "体操运动员",
       "e": "",
       "ipa": "/ˈʤɪmnəst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "acrobatics",
       "zh": "杂技",
       "e": "",
       "ipa": "/ˌækrəˈbætɪks/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ]
    },
@@ -3313,154 +3913,184 @@ const POWERUP_LEVELS = [
       "zh": "汤",
       "e": "",
       "ipa": "/sup/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "yoghurt",
       "zh": "酸奶，酸乳酪",
       "e": "",
       "ipa": "/ˈjoʊɡərt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "strawberries",
       "zh": "草莓，士多啤梨",
       "e": "",
       "ipa": "/ˈstrɔˌbɛriz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "strawberry（草莓）→ y 变 ies 表复数"
      },
      {
       "w": "pancakes",
       "zh": "薄煎饼，薄烤饼，煎饼",
       "e": "",
       "ipa": "/ˈpænˌkeɪks/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "noodles",
       "zh": "面条，挂面",
       "e": "",
       "ipa": "/ˈnudəlz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "noodle（面条）+ s 表复数"
      },
      {
       "w": "glass",
       "zh": "玻璃",
       "e": "",
       "ipa": "/glæs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "gl（玻璃光泽）+ ass——玻璃；一杯（的量）"
      },
      {
       "w": "sauce",
       "zh": "酱，调味汁",
       "e": "",
       "ipa": "/sɔs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "coffee",
       "zh": "咖啡",
       "e": "",
       "ipa": "/ˈkɑfi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "coffee 来自阿拉伯语 qahwa（咖啡）"
      },
      {
       "w": "tea",
       "zh": "茶",
       "e": "🍵",
       "ipa": "/ti/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cup",
       "zh": "杯子",
       "e": "☕",
       "ipa": "/kəp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cereal",
       "zh": "谷类食物",
       "e": "",
       "ipa": "/ˈsɪriəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "cereal 来自罗马谷物女神 Ceres——cereal 就是「谷物女神的礼物」！"
      },
      {
       "w": "milkshake",
       "zh": "奶昔",
       "e": "",
       "ipa": "/ˈmɪlkˌʃeɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "build",
       "zh": "建造",
       "e": "🏗️",
       "ipa": "/bɪld/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "drive",
       "zh": "驾车送",
       "e": "",
       "ipa": "/draɪv/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "drive 驾驶——driver（司机）就是「开车的人」"
      },
      {
       "w": "give",
       "zh": "给",
       "e": "",
       "ipa": "/gɪv/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "get dressed up",
       "zh": "盛装打扮",
-      "e": "",
+      "e": "👗",
       "ipa": "/gɛt drɛst əp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "get + dressed + up = 盛装打扮。"
      },
      {
       "w": "grow up",
       "zh": "长大成人，成长",
-      "e": "",
+      "e": "🌱",
       "ipa": "/groʊ əp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "grow（生长） + up = 长大成人，成长。"
      },
      {
       "w": "have",
       "zh": "有",
       "e": "",
       "ipa": "/hæv/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "see",
       "zh": "看见",
       "e": "",
       "ipa": "/si/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "teach",
       "zh": "教",
       "e": "",
       "ipa": "/tiʧ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "take",
       "zh": "拿走",
       "e": "",
       "ipa": "/teɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "write",
       "zh": "写",
       "e": "✍️",
       "ipa": "/raɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      }
     ]
    },
@@ -3486,140 +4116,165 @@ const POWERUP_LEVELS = [
       "zh": "病的",
       "e": "",
       "ipa": "/ɪl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sick",
       "zh": "生病的",
       "e": "🤒",
       "ipa": "/sɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "elbow",
       "zh": "肘，肘部",
       "e": "",
       "ipa": "/ˈɛlˌboʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "elbow 胳膊肘：el + bow 弯——胳膊能弯的地方。"
      },
      {
       "w": "cold",
       "zh": "冷",
       "e": "🥶",
       "ipa": "/koʊld/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "stomach",
       "zh": "胃",
       "e": "",
       "ipa": "/ˈstəmək/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "stomach 来自希腊语 stomachos（嘴/食道）——stomach 原是「食物的入口」"
      },
      {
       "w": "knee",
       "zh": "膝盖",
       "e": "",
       "ipa": "/ni/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "toothache",
       "zh": "牙痛，牙疼",
       "e": "",
       "ipa": "/ˈtuːθeɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "tooth（牙）+ ache（痛）：牙痛"
      },
      {
       "w": "bandage",
       "zh": "绷带",
       "e": "",
       "ipa": "/ˈbændɪʤ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "temperature",
       "zh": "温度",
       "e": "",
       "ipa": "/ˈtɛmprəʧər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "toe",
       "zh": "脚趾，趾",
       "e": "",
       "ipa": "/toʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "headache",
       "zh": "头疼",
       "e": "🤕",
       "ipa": "/ˈhɛˌdeɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "finger",
       "zh": "手指",
       "e": "👆",
       "ipa": "/ˈfɪŋgər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cough",
       "zh": "咳嗽",
       "e": "",
       "ipa": "/kɑf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "cough 咳嗽——ou 咳嗽声 + gh"
      },
      {
       "w": "hurt",
       "zh": "受伤",
       "e": "🩹",
       "ipa": "/hərt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "backache",
       "zh": "背痛，腰痛",
       "e": "",
       "ipa": "/ˈbæˌkeɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "neck",
       "zh": "脖子",
       "e": "",
       "ipa": "/nɛk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "stomach-ache",
       "zh": "胃痛，肚子疼，腹痛",
       "e": "",
       "ipa": "/ˈstʌmək eɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "shoulder",
       "zh": "肩膀",
       "e": "",
       "ipa": "/ˈʃoʊldər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "back",
       "zh": "后面",
       "e": "⏪",
       "ipa": "/bæk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sore throat",
       "zh": "喉咙痛，咽喉痛，嗓子疼",
-      "e": "",
+      "e": "😷",
       "ipa": "/sɔr θroʊt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "sore（痛的）+ throat（喉咙）：嗓子痛"
      }
     ]
    },
@@ -3645,182 +4300,210 @@ const POWERUP_LEVELS = [
       "zh": "岛",
       "e": "🏝️",
       "ipa": "/ˈaɪlənd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "jungle",
       "zh": "丛林",
       "e": "",
       "ipa": "/ˈʤəŋgəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "moon",
       "zh": "月亮",
       "e": "🌙",
       "ipa": "/mun/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "plant",
       "zh": "植物",
       "e": "🪴",
       "ipa": "/plænt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sky",
       "zh": "天空",
       "e": "",
       "ipa": "/skaɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "star",
       "zh": "星星",
       "e": "⭐",
       "ipa": "/stɑr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "waterfall",
       "zh": "瀑布",
       "e": "",
       "ipa": "/ˈwɔtərˌfɔl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "wave",
       "zh": "波浪",
       "e": "",
       "ipa": "/weɪv/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "world",
       "zh": "世界",
       "e": "🌍",
       "ipa": "/wərld/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "bounce",
       "zh": "弹起，反弹",
       "e": "",
       "ipa": "/baʊns/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "catch",
       "zh": "接住",
       "e": "🥅",
       "ipa": "/kæʧ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "fish",
       "zh": "鱼",
       "e": "🐟",
       "ipa": "/fɪʃ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "fly",
       "zh": "飞",
       "e": "🕊️",
       "ipa": "/flaɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "hop",
       "zh": "单脚跳行",
       "e": "",
       "ipa": "/hɑp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "kick",
       "zh": "踢",
       "e": "",
       "ipa": "/kɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "learn",
       "zh": "学习",
       "e": "🧠",
       "ipa": "/lərn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "drums",
       "zh": "鼓，鼓类乐器",
       "e": "",
       "ipa": "/drəmz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "violin",
       "zh": "小提琴",
       "e": "🎻",
       "ipa": "/vaɪəˈlɪn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sound",
       "zh": "声音，声响",
       "e": "",
       "ipa": "/saʊnd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "throw",
       "zh": "扔",
       "e": "🤾",
       "ipa": "/θroʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "leaves",
       "zh": "树叶，叶片",
       "e": "",
       "ipa": "/livz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "leaf 叶子变复数：f 变成 ves，一片 leaf、两片 leaves。"
      },
      {
       "w": "stem",
       "zh": "茎，干",
       "e": "",
       "ipa": "/stɛm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "stem 茎：e 发 /e/；stem 也是「词干」"
      },
      {
       "w": "roots",
       "zh": "植物的根，根须",
       "e": "",
       "ipa": "/ruts/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "carnivorous",
       "zh": "食肉的，肉食性的",
       "e": "",
       "ipa": "/kɑrˈnɪvərəs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "herbivorous",
       "zh": "食草的，草食性的",
       "e": "",
       "ipa": "/hərˈbɪˌvɔrəs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "trap",
       "zh": "陷阱，网，夹子",
       "e": "",
       "ipa": "/træp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ]
    },
@@ -3846,126 +4529,152 @@ const POWERUP_LEVELS = [
       "zh": "明亮的",
       "e": "",
       "ipa": "/braɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "card",
       "zh": "卡片",
       "e": "🃏",
       "ipa": "/kɑrd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "dark",
       "zh": "黑暗的，昏暗的",
       "e": "",
       "ipa": "/dɑrk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "glass",
       "zh": "玻璃",
       "e": "",
       "ipa": "/glæs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "gl（玻璃光泽）+ ass——玻璃；一杯（的量）"
      },
      {
       "w": "gold",
       "zh": "金",
       "e": "",
       "ipa": "/goʊld/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "gold 和 yellow 是同根兄弟（都出自「黄、发亮」那一支）——gold 就是「黄色的金属」，不是从 yellow 变来的"
      },
      {
       "w": "light",
       "zh": "轻的",
       "e": "🪶",
       "ipa": "/laɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "metal",
       "zh": "重金属音乐",
       "e": "",
       "ipa": "/ˈmɛtəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "metal 来自希腊语 metallon（矿/金属）"
      },
      {
       "w": "paper",
       "zh": "纸",
       "e": "📄",
       "ipa": "/ˈpeɪpər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "spotted",
       "zh": "有斑点的，有圆点装饰的",
       "e": "",
       "ipa": "/ˈspɑtəd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "plastic",
       "zh": "塑料",
       "e": "",
       "ipa": "/ˈplæstɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "plastic 来自希腊语 plastos（可塑的）——plastic 就是「能塑形的」"
      },
      {
       "w": "rubber",
       "zh": "橡胶，合成橡胶",
       "e": "",
       "ipa": "/ˈrəbər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "silver",
       "zh": "银",
       "e": "",
       "ipa": "/ˈsɪlvər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "silver 来自古英语 seolfor（银）"
      },
      {
       "w": "spots",
       "zh": "点，斑点，污渍",
       "e": "",
       "ipa": "/spɑts/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "spot（斑点）+ s 表复数"
      },
      {
       "w": "striped",
       "zh": "有条纹的，有斑纹的",
       "e": "",
       "ipa": "/straɪpt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "stripes",
       "zh": "条子布",
       "e": "",
       "ipa": "/straɪps/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "wings",
       "zh": "翅膀",
       "e": "",
       "ipa": "/wɪŋz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "wing（翅膀）+ s 表复数"
      },
      {
       "w": "wool",
       "zh": "羊毛，动物毛",
       "e": "",
       "ipa": "/wʊl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "wool 来自古英语 wull（羊毛）"
      },
      {
       "w": "wood",
       "zh": "木头",
       "e": "🪵",
       "ipa": "/wʊd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ]
    },
@@ -3991,147 +4700,171 @@ const POWERUP_LEVELS = [
       "zh": "美术",
       "e": "",
       "ipa": "/ɑrt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "break",
       "zh": "打破，折断",
       "e": "",
       "ipa": "/breɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "geography",
       "zh": "地理，地理学",
       "e": "",
       "ipa": "/ʤiˈɑgrəfi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "history",
       "zh": "历史",
       "e": "📜",
       "ipa": "/ˈhɪstri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "IT",
       "zh": "它",
       "e": "",
       "ipa": "/ɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "pron"
      },
      {
       "w": "language",
       "zh": "语言",
-      "e": "",
-      "ipa": "/ˈlæŋgwəʤ/",
-      "pu": 1
+      "e": "🗣️",
+      "ipa": "/ˈlæŋɡwɪdʒ/",
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "maths",
       "zh": "数学",
       "e": "",
       "ipa": "/mæθs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "math + s：英式说法带 s——数学（mathematics 的缩写）"
      },
      {
       "w": "music",
       "zh": "音乐",
       "e": "🎵",
       "ipa": "/mˈjuzɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "science",
       "zh": "科学",
       "e": "",
       "ipa": "/saɪəns/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sport",
       "zh": "体育运动",
       "e": "",
       "ipa": "/spɔrt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "sport 运动：or 发 /ɔr/；do sports 做运动"
      },
      {
       "w": "timetable",
       "zh": "时刻表",
       "e": "",
       "ipa": "/ˈtaɪmˌteɪbəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "app",
       "zh": "应用程序，应用软件",
       "e": "",
       "ipa": "/æp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "application 的缩写——手机应用"
      },
      {
       "w": "bin",
       "zh": "垃圾桶",
       "e": "",
       "ipa": "/bɪn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "dictionary",
       "zh": "词典",
       "e": "📕",
       "ipa": "/ˈdɪkʃəˌnɛri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "e-book",
       "zh": "电子书，电子图书",
       "e": "",
       "ipa": "/ˈiː bʊk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "glue",
       "zh": "胶水",
       "e": "🧴",
       "ipa": "/glu/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "laptop",
       "zh": "膝上型计算机，便携式电脑",
       "e": "",
       "ipa": "/ˈlæpˌtɑp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "rucksack",
       "zh": "帆布背包，背囊，背包",
       "e": "",
       "ipa": "/ˈrəkˌsæk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "website",
       "zh": "网站",
       "e": "",
       "ipa": "/ˈwɛbˌsaɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "Internet",
       "zh": "互联网，因特网",
       "e": "",
       "ipa": "/ˈɪntərˌnɛt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "scissors",
       "zh": "剪刀",
       "e": "✂️",
       "ipa": "/ˈsɪzərz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ]
    },
@@ -4155,170 +4888,199 @@ const POWERUP_LEVELS = [
      {
       "w": "actor",
       "zh": "演员",
-      "e": "",
+      "e": "🎭",
       "ipa": "/ˈæktər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "act 表演 + or 人：演员。"
      },
      {
       "w": "cook",
       "zh": "厨师",
       "e": "👩‍🍳",
       "ipa": "/kʊk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "designer",
       "zh": "设计师，设计者",
       "e": "",
       "ipa": "/dɪˈzaɪnər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "journalist",
       "zh": "新闻工作者，新闻记者",
       "e": "",
       "ipa": "/ˈʤərnələst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "waiter",
       "zh": "服务员",
       "e": "",
       "ipa": "/ˈweɪtər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "photographer",
       "zh": "拍照者，摄影师",
       "e": "",
       "ipa": "/fəˈtɑgrəfər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "photo（光）+ grapher（写的人）：用光写字的人 = 摄影师"
      },
      {
       "w": "address",
       "zh": "地址，住址",
       "e": "",
       "ipa": "/æˈdrɛs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "artist",
       "zh": "画家",
       "e": "",
       "ipa": "/ˈɑrtəst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "hour",
       "zh": "小时",
       "e": "⏰",
       "ipa": "/aʊr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "driver",
       "zh": "司机",
       "e": "",
       "ipa": "/ˈdraɪvər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "singer",
       "zh": "歌手",
       "e": "",
       "ipa": "/ˈsɪŋər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "astronaut",
       "zh": "宇航员，太空人",
       "e": "",
       "ipa": "/ˈæstrəˌnɑt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "astro-（星）+ naut（航海者）：星球航海者 = 宇航员"
      },
      {
       "w": "nurse",
       "zh": "护士",
       "e": "👩‍⚕️",
       "ipa": "/nərs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "vet",
       "zh": "兽医",
       "e": "🐕",
       "ipa": "/vɛt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "clever",
       "zh": "机灵的",
       "e": "",
       "ipa": "/ˈklɛvər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "unfriendly",
       "zh": "不友好的，有敌意的",
       "e": "",
       "ipa": "/ənˈfrɛndli/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adv"
      },
      {
       "w": "lazy",
       "zh": "懒惰的",
       "e": "🦥",
       "ipa": "/ˈleɪzi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "popular",
       "zh": "受大众喜爱的，受欢迎的",
       "e": "",
       "ipa": "/ˈpɑpjələr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "popular 来自拉丁 populus（人民）——popular 就是「人民喜欢的」"
      },
      {
       "w": "brave",
       "zh": "勇敢的",
       "e": "",
       "ipa": "/breɪv/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "unkind",
       "zh": "不友善的，不亲切的",
       "e": "",
       "ipa": "/ənˈkaɪnd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "lovely",
       "zh": "可爱的，迷人的",
       "e": "",
       "ipa": "/ˈləvli/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "love（爱）+ ly——可爱的、美丽的"
      },
      {
       "w": "kind",
       "zh": "善良的",
       "e": "💞",
       "ipa": "/kaɪnd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "friendly",
       "zh": "友好的",
       "e": "",
       "ipa": "/ˈfrɛndli/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "interesting",
       "zh": "有趣的",
       "e": "",
       "ipa": "/ˈɪntəˌrɛstɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ]
    },
@@ -4344,133 +5106,154 @@ const POWERUP_LEVELS = [
       "zh": "银行",
       "e": "🏦",
       "ipa": "/bæŋk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "theatre",
       "zh": "剧场，戏院",
       "e": "",
       "ipa": "/ˈθiətər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "west",
       "zh": "西方",
       "e": "",
       "ipa": "/wɛst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "south",
       "zh": "南方",
       "e": "⬇️",
       "ipa": "/saʊθ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "restaurant",
       "zh": "餐馆",
       "e": "",
       "ipa": "/ˈrɛstərˌɑnt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "money",
       "zh": "钱",
       "e": "💰",
       "ipa": "/ˈməni/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "stamp",
       "zh": "邮票",
       "e": "",
       "ipa": "/stæmp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "building",
       "zh": "大楼",
       "e": "🏢",
       "ipa": "/ˈbɪldɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "right",
       "zh": "右边",
       "e": "➡️",
       "ipa": "/raɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "straight on",
       "zh": "直走",
-      "e": "",
+      "e": "➡️",
       "ipa": "/streɪt ɑn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "straight（直的，笔直的） + on = 直走。"
      },
      {
       "w": "east",
       "zh": "东方",
       "e": "",
       "ipa": "/ist/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "university",
       "zh": "大学，综合性大学",
       "e": "",
       "ipa": "/ˌjunəˈvərsəti/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "museum",
       "zh": "博物馆",
       "e": "🏛️",
       "ipa": "/mjuˈziəm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "left",
       "zh": "左边",
       "e": "⬅️",
       "ipa": "/lɛft/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "chemist's",
       "zh": "<英>药店，药房",
       "e": "",
       "ipa": "/ˈkemɪsts/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "north",
       "zh": "北方",
       "e": "⬆️",
       "ipa": "/nɔrθ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "airport",
       "zh": "机场",
       "e": "🛫",
       "ipa": "/ˈɛrˌpɔrt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "post office",
       "zh": "邮局",
       "e": "📮",
       "ipa": "/poʊst ˈɔfəs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "post + office（办公室） = 邮局。"
      },
      {
       "w": "hotel",
       "zh": "旅馆",
       "e": "🏨",
       "ipa": "/hoʊˈtɛl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ]
    },
@@ -4496,119 +5279,142 @@ const POWERUP_LEVELS = [
       "zh": "独自的",
       "e": "",
       "ipa": "/əˈloʊn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "alone 独自——all + one：全就一个"
      },
      {
       "w": "excellent",
       "zh": "极好的，卓越的",
       "e": "",
       "ipa": "/ˈɛksələnt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "horrible",
       "zh": "可怕的，令人恐惧的",
       "e": "",
       "ipa": "/ˈhɔrəbəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "huge",
       "zh": "庞大的，极大的",
       "e": "",
       "ipa": "/hjuʤ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "huge 来自古法语 ahuge（巨大的）"
      },
      {
       "w": "little",
       "zh": "小的",
       "e": "",
       "ipa": "/ˈlɪtəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "lucky",
       "zh": "幸运的，走运的",
       "e": "",
       "ipa": "/ˈləki/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "luck（运气）+ y——幸运的；lucky dog 幸运儿"
      },
      {
       "w": "noisy",
       "zh": "嗓门大的，聒噪的",
       "e": "",
       "ipa": "/ˈnɔɪzi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "noise（噪音）+ -y：吵的"
      },
      {
       "w": "special",
       "zh": "特别的",
       "e": "",
       "ipa": "/ˈspɛʃəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "strange",
       "zh": "奇怪的，不寻常的",
       "e": "",
       "ipa": "/streɪnʤ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "pack",
       "zh": "打包",
       "e": "",
       "ipa": "/pæk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "pyjamas",
       "zh": "睡衣裤",
       "e": "",
       "ipa": "/pəˈdʒæməz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sandcastle",
       "zh": "沙堡",
       "e": "",
       "ipa": "/ˈsændkæsəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "suitcase",
       "zh": "行李箱",
       "e": "🧳",
       "ipa": "/ˈsutˌkeɪs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "tent",
       "zh": "帐篷",
       "e": "",
       "ipa": "/tɛnt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "tent 来自拉丁 tendere（伸展）——tent 就是「撑开的」东西 = 帐篷"
      },
      {
       "w": "tour",
       "zh": "观光",
       "e": "",
       "ipa": "/tʊr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "trainers",
       "zh": "运动鞋",
       "e": "",
       "ipa": "/ˈtreɪnərz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "view",
       "zh": "观点，看法",
       "e": "",
       "ipa": "/vju/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "view 景色：ew 发 /uː/；re（再）+ view（看）= review 复习，pre（提前）+ view = preview 预览"
      }
     ]
    },
@@ -4693,42 +5499,65 @@ const POWERUP_LEVELS = [
      {
       "w": "welcome",
       "zh": "欢迎",
-      "e": "🎊"
+      "e": "🎊",
+      "pos": "n",
+      "ipa": "/ˈwɛlkəm/",
+      "pu": 1
      },
      {
       "w": "friend",
       "zh": "朋友",
-      "e": "🤝"
+      "e": "🤝",
+      "pos": "n",
+      "ipa": "/frɛnd/",
+      "pu": 1
      },
      {
       "w": "boy",
       "zh": "男孩",
-      "e": "👦"
+      "e": "👦",
+      "pos": "adj",
+      "ipa": "/bɔɪ/",
+      "pu": 1
      },
      {
       "w": "girl",
       "zh": "女孩",
-      "e": "👧"
+      "e": "👧",
+      "pos": "n",
+      "ipa": "/gərl/",
+      "pu": 1
      },
      {
       "w": "name",
       "zh": "名字",
-      "e": ""
+      "e": "",
+      "pos": "n",
+      "ipa": "/neɪm/",
+      "pu": 1
      },
      {
       "w": "happy",
       "zh": "开心的",
-      "e": "😄"
+      "e": "😄",
+      "pos": "adj",
+      "pu": 1
      },
      {
       "w": "twin",
       "zh": "双胞胎",
-      "e": ""
+      "e": "",
+      "pos": "n",
+      "ipa": "/twɪn/",
+      "pu": 1
      },
      {
       "w": "family",
       "zh": "家",
-      "e": "👨‍👩‍👧‍👦"
+      "e": "👨‍👩‍👧‍👦",
+      "pos": "adv",
+      "ipa": "/ˈfæmli/",
+      "pu": 1
      }
     ]
    },
@@ -4753,154 +5582,189 @@ const POWERUP_LEVELS = [
       "zh": "一月",
       "e": "1️⃣",
       "ipa": "/ˈʤænjuˌɛri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "门神 Janus 有两张脸，一张看旧年一张看新年——一月"
      },
      {
       "w": "February",
       "zh": "二月",
       "e": "2️⃣",
       "ipa": "/ˈfɛbjəˌwɛri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "February 二月——一年里最短的月份"
      },
      {
       "w": "March",
       "zh": "三月",
       "e": "3️⃣",
       "ipa": "/mɑrʧ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "战神 Mars 之月——三月，万物开战式生长"
      },
      {
       "w": "April",
       "zh": "四月",
       "e": "4️⃣",
       "ipa": "/ˈeɪprəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "April 四月——April showers 四月阵雨"
      },
      {
       "w": "May",
       "zh": "五月",
       "e": "5️⃣",
       "ipa": "/meɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "May 五月——五月花开（May Day 五一劳动节）"
      },
      {
       "w": "June",
       "zh": "六月",
       "e": "6️⃣",
       "ipa": "/ʤun/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "June 六月——Juno 神后之月，结婚月"
      },
      {
       "w": "July",
       "zh": "七月",
       "e": "7️⃣",
       "ipa": "/ʤəˈlaɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adv",
+      "dec": "July 七月——凯撒大帝（Julius Caesar）出生的月份"
      },
      {
       "w": "August",
       "zh": "八月",
       "e": "8️⃣",
       "ipa": "/ˈɑgəst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "August 八月——奥古斯都大帝（Augustus）的月份"
      },
      {
       "w": "September",
       "zh": "九月",
       "e": "9️⃣",
       "ipa": "/sɛpˈtɛmbər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "septem 是「七」——罗马旧历第七月，排到今天成了九月"
      },
      {
       "w": "October",
       "zh": "十月",
       "e": "🔟",
       "ipa": "/ɑkˈtoʊbər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "octo 是「八」——旧历第八月，现在十月（octopus 八爪鱼也八条腿）"
      },
      {
       "w": "November",
       "zh": "十一月",
       "e": "",
       "ipa": "/noʊˈvɛmbər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "novem 是「九」——旧历第九月，现在十一月"
      },
      {
       "w": "December",
       "zh": "十二月",
       "e": "",
       "ipa": "/dɪˈsɛmbər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "decem 是「十」——古罗马历第十月，排到今天成了十二月"
      },
      {
       "w": "ambulance",
       "zh": "救护车",
       "e": "🚑",
       "ipa": "/ˈæmbjələns/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "bicycle",
       "zh": "单车，自行车",
       "e": "",
       "ipa": "/ˈbaɪsɪkəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "bi-（二）+ cycle（轮）：两个轮子 = 自行车。bi- = 二：bilingual 双语"
      },
      {
       "w": "motorway",
       "zh": "高速公路",
       "e": "",
       "ipa": "/ˈmoʊtərweɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "passenger",
       "zh": "乘客，旅客",
       "e": "",
       "ipa": "/ˈpæsənʤər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "platform",
       "zh": "平台",
       "e": "",
       "ipa": "/ˈplætˌfɔrm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "railway",
       "zh": "<英>铁路，铁道",
       "e": "",
       "ipa": "/ˈreɪlˌweɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "taxi",
       "zh": "出租车",
       "e": "🚕",
       "ipa": "/ˈtæksi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "traffic",
       "zh": "交通",
       "e": "🚥",
       "ipa": "/ˈtræfɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "lorry",
       "zh": "卡车，货运汽车",
       "e": "",
       "ipa": "/ˈlɔri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "journey",
       "zh": "旅途",
       "e": "",
       "ipa": "/ˈʤərni/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      }
     ],
     "sentences": [
@@ -4939,147 +5803,170 @@ const POWERUP_LEVELS = [
       "zh": "石头",
       "e": "🪨",
       "ipa": "/stoʊn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cave",
       "zh": "山洞",
       "e": "🕳️",
       "ipa": "/keɪv/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "desert",
       "zh": "沙漠",
       "e": "",
       "ipa": "/dɪˈzərt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "environment",
       "zh": "环境",
       "e": "",
       "ipa": "/ɪnˈvaɪrənmənt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "fire",
       "zh": "火",
       "e": "🔥",
       "ipa": "/faɪr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "hill",
       "zh": "小山",
       "e": "",
       "ipa": "/hɪl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "land",
       "zh": "陆地",
       "e": "",
       "ipa": "/lænd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "ocean",
       "zh": "海洋",
       "e": "🌊",
       "ipa": "/ˈoʊʃən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "stream",
       "zh": "小河，小溪",
       "e": "",
       "ipa": "/strim/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "woods",
       "zh": "树林，森林",
       "e": "",
       "ipa": "/wʊdz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "beetle",
       "zh": "甲虫",
       "e": "",
       "ipa": "/ˈbitəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "butterfly",
       "zh": "蝴蝶",
       "e": "🦋",
       "ipa": "/ˈbətərˌflaɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adv"
      },
      {
       "w": "camel",
       "zh": "骆驼",
       "e": "🐫",
       "ipa": "/ˈkæməl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "creature",
       "zh": "生物，动物",
       "e": "",
       "ipa": "/ˈkriʧər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "dinosaur",
       "zh": "恐龙",
       "e": "",
       "ipa": "/ˈdaɪnəˌsɔr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "dino（可怕）+ saur（蜥蜴）——可怕的蜥蜴 = 恐龙"
      },
      {
       "w": "eagle",
       "zh": "老鹰",
       "e": "🦅",
       "ipa": "/ˈigəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "extinct",
       "zh": "灭绝的",
       "e": "",
       "ipa": "/ɪkˈstɪŋkt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "ex-（出）+ tinct（熄灭）：「熄灭了」= 灭绝的"
      },
      {
       "w": "octopus",
       "zh": "章鱼",
       "e": "🐙",
       "ipa": "/ˈɑktəˌpʊs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "swan",
       "zh": "天鹅",
       "e": "",
       "ipa": "/swɑn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "tortoise",
       "zh": "龟，龟",
       "e": "",
       "ipa": "/ˈtɔrtəs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "whale",
       "zh": "鲸鱼",
       "e": "🐳",
-      "ipa": "/hweɪl/",
-      "pu": 1
+      "ipa": "/weɪl/",
+      "pu": 1,
+      "pos": "n"
      }
     ],
     "sentences": [
@@ -5118,161 +6005,187 @@ const POWERUP_LEVELS = [
       "zh": "团队",
       "e": "",
       "ipa": "/tim/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "score",
       "zh": "得分，比分",
       "e": "",
       "ipa": "/skɔr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "match",
       "zh": "比赛，竞赛",
       "e": "",
       "ipa": "/mæʧ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "prize",
       "zh": "奖品，奖项",
       "e": "",
       "ipa": "/praɪz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "volleyball",
       "zh": "排球运动",
       "e": "",
       "ipa": "/ˈvɑliˌbɔl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "stadium",
       "zh": "体育场，运动场",
       "e": "",
       "ipa": "/ˈsteɪdiəm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "stadium 来自希腊语 stadion（跑道）——体育场就是「跑道」"
      },
      {
       "w": "puzzle",
       "zh": "拼图",
       "e": "🧩",
       "ipa": "/ˈpəzəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "quiz",
       "zh": "问答比赛，智力竞赛",
       "e": "",
       "ipa": "/kwɪz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "chess",
       "zh": "国际象棋，西洋棋",
       "e": "",
       "ipa": "/ʧɛs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "chess 国际象棋：ch 发 /tʃ/；play chess 下棋（不加 the）"
      },
      {
       "w": "race",
       "zh": "比赛",
       "e": "🏁",
       "ipa": "/reɪs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "winner",
       "zh": "获胜者",
       "e": "🏅",
       "ipa": "/ˈwɪnər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "concert",
       "zh": "音乐会",
       "e": "",
       "ipa": "/kənˈsərt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "drum",
       "zh": "鼓",
       "e": "🥁",
       "ipa": "/drəm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "festival",
       "zh": "节日",
       "e": "🎉",
       "ipa": "/ˈfɛstəvəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "flag",
       "zh": "旗帜",
       "e": "🚩",
       "ipa": "/flæg/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "instruments",
       "zh": "仪器，仪表",
       "e": "",
       "ipa": "/ˈɪnstrəmənts/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "musician",
       "zh": "音乐家，乐师，作曲家",
       "e": "",
       "ipa": "/mjuˈzɪʃən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "pop",
       "zh": "流行音乐的",
       "e": "",
       "ipa": "/pɑp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "pop 是 popular 的缩写：流行"
      },
      {
       "w": "rock",
       "zh": "岩石",
       "e": "🪨",
       "ipa": "/rɑk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "stage",
       "zh": "舞台",
       "e": "🎭",
       "ipa": "/steɪʤ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "tune",
       "zh": "曲调，曲子",
       "e": "",
       "ipa": "/tun/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "violin",
       "zh": "小提琴",
       "e": "🎻",
       "ipa": "/vaɪəˈlɪn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "whistle",
       "zh": "哨子",
       "e": "",
       "ipa": "/hˈwɪsəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ],
     "sentences": [
@@ -5310,85 +6223,122 @@ const POWERUP_LEVELS = [
       "w": "English",
       "zh": "英语",
       "e": "🔠",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "dec": "England（英国）人的语言——English 英语",
+      "ipa": "/ˈɪŋglɪʃ/",
+      "pu": 1
      },
      {
       "w": "math",
       "zh": "数学",
       "e": "➗",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/mæθ/",
+      "pu": 1
      },
      {
       "w": "science",
       "zh": "科学",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "homework",
       "zh": "作业",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈhoʊmˌwərk/",
+      "pu": 1
      },
      {
       "w": "subject",
       "zh": "学科",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/səˈbʤɛkt/",
+      "pu": 1
      },
      {
       "w": "hour",
       "zh": "小时",
       "e": "⏰",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "minute",
       "zh": "分钟",
       "e": "⏲️",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/maɪnˈjut/",
+      "pu": 1
      },
      {
       "w": "quarter",
       "zh": "一刻钟",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/kˈwɔrtər/",
+      "pu": 1
      },
      {
       "w": "whale",
       "zh": "鲸鱼",
       "e": "🐳",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1,
+      "ipa": "/weɪl/"
      },
      {
       "w": "dolphin",
       "zh": "海豚",
       "e": "🐬",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "shark",
       "zh": "鲨鱼",
       "e": "🦈",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ʃɑrk/",
+      "pu": 1
      },
      {
       "w": "octopus",
       "zh": "章鱼",
       "e": "🐙",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "sea",
       "zh": "大海",
       "e": "🌊",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "island",
       "zh": "岛",
       "e": "🏝️",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      }
     ]
    },
@@ -5413,84 +6363,104 @@ const POWERUP_LEVELS = [
       "zh": "拿来，找来",
       "e": "",
       "ipa": "/fɛʧ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "tidy",
       "zh": "整洁的，有条理的",
       "e": "",
       "ipa": "/ˈtaɪdi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "tidy 整洁：y 在词尾发 /i/；tidy up 收拾"
      },
      {
       "w": "repair",
       "zh": "修理，修补",
       "e": "",
       "ipa": "/rɪˈpɛr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "send",
       "zh": "邮寄，发送",
       "e": "",
       "ipa": "/sɛnd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "send 发送——send 发到 end（终点）"
      },
      {
       "w": "look after",
       "zh": "照顾，照料",
-      "e": "",
+      "e": "👶",
       "ipa": "/lʊk ˈæftər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "look 看 + after 在后面：照顾。"
      },
      {
       "w": "make sure",
       "zh": "确保，设法保证",
-      "e": "",
+      "e": "✅",
       "ipa": "/meɪk ʃʊr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "make + sure = 确保，设法保证。"
      },
      {
       "w": "meet",
       "zh": "遇见",
       "e": "",
       "ipa": "/mit/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "prepare",
       "zh": "准备",
       "e": "",
       "ipa": "/priˈpɛr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "five past three",
       "zh": "三点零五分",
-      "e": "",
+      "e": "🕒",
       "ipa": "/faɪv pæst θri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "five + past + three = 三点零五分。"
      },
      {
       "w": "ten past three",
       "zh": "三点十分",
-      "e": "",
+      "e": "🕒",
       "ipa": "/tɛn pæst θri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "ten + past + three = 三点十分。"
      },
      {
       "w": "quarter past three",
       "zh": "三点一刻",
-      "e": "",
+      "e": "🕒",
       "ipa": "/kˈwɔrtər pæst θri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "quarter（一刻钟） + past + three = 三点一刻。"
      },
      {
       "w": "quarter to three",
       "zh": "差一刻三点",
-      "e": "",
+      "e": "🕒",
       "ipa": "/kˈwɔrtər tu θri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "quarter（一刻钟） + to + three = 差一刻三点。"
      }
     ],
     "sentences": [
@@ -5529,133 +6499,154 @@ const POWERUP_LEVELS = [
       "zh": "春天",
       "e": "🌼",
       "ipa": "/sprɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "summer",
       "zh": "夏天",
       "e": "🌞",
       "ipa": "/ˈsəmər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "autumn",
       "zh": "秋天",
       "e": "🍁",
       "ipa": "/ˈɔtəm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "winter",
       "zh": "冬季，从冬至点到春分点的期间",
       "e": "",
       "ipa": "/ˈwɪntər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "winter 冬天：i 发 /ɪ/；winter 和 winner 差一个 t"
      },
      {
       "w": "fog",
       "zh": "雾",
       "e": "🌫️",
       "ipa": "/fɑg/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "foggy",
       "zh": "有雾的，雾气茫茫的",
       "e": "",
       "ipa": "/ˈfɑgi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "ice",
       "zh": "冰",
       "e": "🧊",
       "ipa": "/aɪs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "storm",
       "zh": "暴风雨",
       "e": "⛈️",
       "ipa": "/stɔrm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "stormy",
       "zh": "有暴风雨的，风暴的",
       "e": "",
       "ipa": "/ˈstɔrmi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "warm",
       "zh": "温暖",
       "e": "",
       "ipa": "/wɔrm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "glove",
       "zh": "手套",
       "e": "🧤",
       "ipa": "/gləv/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "pocket",
       "zh": "衣袋，口袋",
       "e": "",
       "ipa": "/ˈpɑkət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "pond",
       "zh": "池塘",
       "e": "",
       "ipa": "/pɑnd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "skiing",
       "zh": "滑雪运动，滑水运动",
       "e": "",
       "ipa": "/skiɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "ski（滑雪）+ -ing：滑雪（进行时）"
      },
      {
       "w": "sledge",
       "zh": "雪橇",
       "e": "",
       "ipa": "/slɛʤ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "snowball",
       "zh": "雪球",
       "e": "",
       "ipa": "/sˈnoʊˌbɔl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "snowboard",
       "zh": "滑雪板，滑雪单板",
       "e": "",
       "ipa": "/sˈnoʊˌbɔrd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "snowboarding",
       "zh": "单板滑雪，滑板滑雪",
       "e": "",
       "ipa": "/ˈsnoʊbɔːrdɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "snowman",
       "zh": "雪人",
       "e": "",
       "ipa": "/sˈnoʊˌmæn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ],
     "sentences": [
@@ -5694,119 +6685,146 @@ const POWERUP_LEVELS = [
       "zh": "工程师，设计师",
       "e": "",
       "ipa": "/ˈɛnʤəˈnɪr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "engine（引擎）+ -er（人）：造引擎的人 = 工程师"
      },
      {
       "w": "manager",
       "zh": "经理",
       "e": "",
       "ipa": "/ˈmænəʤər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "businessman",
       "zh": "商人，生意人",
       "e": "",
       "ipa": "/ˈbɪznəsˌmæn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "businesswoman",
       "zh": "女商人，女实业家，女企业家",
       "e": "",
       "ipa": "/ˈbɪznɪsˌwʊmən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "mechanic",
       "zh": "机械工，机修工",
       "e": "",
       "ipa": "/məˈkænɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "mechanic 来自希腊语 mēkhanē（机器）——mechanic 就是「管机器的人」"
      },
      {
       "w": "police officer",
       "zh": "警察，警官，警员",
-      "e": "",
+      "e": "👮",
       "ipa": "/pəˈlis ˈɔfəsər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "police + officer = 警察，警官，警员。"
      },
      {
       "w": "firefighter",
       "zh": "消防队员",
       "e": "",
       "ipa": "/ˈfaɪrˌfaɪtər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "fire（火）+ fighter（战士）：灭火的战士 = 消防员"
      },
      {
       "w": "pilot",
       "zh": "飞行员",
       "e": "👨‍✈️",
       "ipa": "/ˈpaɪlət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "uniform",
       "zh": "制服，校服",
       "e": "",
       "ipa": "/ˈjunəˌfɔrm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "uni-（一）+ form（形）：一个形状 = 制服"
      },
      {
       "w": "factory",
       "zh": "工厂，制造厂",
       "e": "",
       "ipa": "/ˈfæktəri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "factory 来自拉丁 facere（做）——factory 就是「做的地方」"
      },
      {
       "w": "fire engine",
       "zh": "消防车，救火车",
-      "e": "",
+      "e": "🚒",
       "ipa": "/faɪr ˈɛnʤən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "fire（火） + engine（发动机，引擎） = 消防车，救火车。"
      },
      {
       "w": "fire station",
       "zh": "消防站，消防局。",
-      "e": "",
+      "e": "🚒",
       "ipa": "/faɪr ˈsteɪʃən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "fire（火）+ station（站）：消防站"
      },
      {
       "w": "office",
       "zh": "办公室",
       "e": "",
       "ipa": "/ˈɔfəs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "office 来自拉丁 opus（工作）+ facere（做）：「做工作」的地方"
      },
      {
       "w": "meeting",
       "zh": "会议，集会",
       "e": "",
       "ipa": "/ˈmitɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "news",
       "zh": "新闻",
       "e": "📰",
       "ipa": "/njuz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "newspaper",
       "zh": "报纸，报",
       "e": "",
       "ipa": "/ˈnuzˌpeɪpər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "police station",
       "zh": "警察局，派出所，公安局",
-      "e": "",
+      "e": "🚓",
       "ipa": "/pəˈlis ˈsteɪʃən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "police + station（车站） = 警察局，派出所，公安局。"
      }
     ],
     "sentences": [
@@ -5844,85 +6862,119 @@ const POWERUP_LEVELS = [
       "w": "spring",
       "zh": "春天",
       "e": "🌼",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "summer",
       "zh": "夏天",
       "e": "🌞",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "autumn",
       "zh": "秋天",
       "e": "🍁",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "season",
       "zh": "季节",
       "e": "🔄",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈsizən/",
+      "pu": 1
      },
      {
       "w": "storm",
       "zh": "暴风雨",
       "e": "⛈️",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "temperature",
       "zh": "温度",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "raincoat",
       "zh": "雨衣",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈreɪnˌkoʊt/",
+      "pu": 1
      },
      {
       "w": "umbrella",
       "zh": "雨伞",
       "e": "☂️",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/əmˈbrɛlə/",
+      "pu": 1
      },
      {
       "w": "wash",
       "zh": "洗",
       "e": "🚿",
-      "reuse": true
+      "reuse": true,
+      "pos": "v",
+      "pu": 1
      },
      {
       "w": "cook",
       "zh": "厨师",
       "e": "👩‍🍳",
-      "reuse": true
+      "reuse": true,
+      "pos": "v",
+      "pu": 1
      },
      {
       "w": "kitchen",
       "zh": "厨房",
       "e": "🍳",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "clock",
       "zh": "钟",
       "e": "🕰️",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/klɑk/",
+      "pu": 1
      },
      {
       "w": "kind",
       "zh": "善良的",
       "e": "💞",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "ipa": "/kaɪnd/",
+      "pu": 1
      },
      {
       "w": "honest",
       "zh": "诚实的",
       "e": "🤞",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈɑnəst/",
+      "pu": 1
      }
     ]
    },
@@ -5947,196 +6999,229 @@ const POWERUP_LEVELS = [
       "zh": "画笔",
       "e": "🖌️",
       "ipa": "/brəʃ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "comb",
       "zh": "梳子",
       "e": "💇",
       "ipa": "/koʊm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "fridge",
       "zh": "冰箱",
       "e": "",
       "ipa": "/frɪʤ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "gate",
       "zh": "大门",
-      "e": "",
+      "e": "🚪",
       "ipa": "/geɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "gate 登机口：机场的“门”。"
      },
      {
       "w": "key",
       "zh": "钥匙",
       "e": "🔑",
       "ipa": "/ki/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "oven",
       "zh": "烤炉，烤箱",
       "e": "",
       "ipa": "/ˈəvən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "shampoo",
       "zh": "洗发剂，香波",
       "e": "",
       "ipa": "/ʃæmˈpu/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "shelf",
       "zh": "搁板，架子",
       "e": "",
       "ipa": "/ʃɛlf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "shelf 架子：复数 shelves，f 变 v；bookshelf 书架"
      },
      {
       "w": "soap",
       "zh": "香皂",
       "e": "🧼",
       "ipa": "/soʊp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "telephone",
       "zh": "电话通讯系统",
       "e": "",
       "ipa": "/ˈtɛləˌfoʊn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "toilet",
       "zh": "抽水马桶，坐便器",
       "e": "",
       "ipa": "/ˈtɔɪlət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "toilet 厕所——go to the toilet 去洗手间"
      },
      {
       "w": "broken",
       "zh": "损坏的，破碎的",
       "e": "",
       "ipa": "/ˈbroʊkən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "break（打破）的过去分词——破损的：a broken lamp 坏灯"
      },
      {
       "w": "cheap",
       "zh": "便宜的",
       "e": "",
       "ipa": "/ʧip/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "empty",
       "zh": "空的",
       "e": "",
       "ipa": "/ˈɛmpti/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "expensive",
       "zh": "昂贵的",
       "e": "💎",
       "ipa": "/ɪkˈspɛnsɪv/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "full",
       "zh": "饱的",
       "e": "",
       "ipa": "/fʊl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "sink",
       "zh": "下沉，沉没",
       "e": "",
       "ipa": "/sɪŋk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "ceiling",
       "zh": "天花板，吊顶",
       "e": "",
       "ipa": "/ˈsilɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "microwave",
       "zh": "微波炉",
       "e": "",
       "ipa": "/ˈmaɪkrəˌweɪv/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "towel",
       "zh": "毛巾",
       "e": "",
       "ipa": "/taʊl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "blanket",
       "zh": "毯子，毛毯",
       "e": "",
       "ipa": "/ˈblæŋkət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "floor",
       "zh": "地板",
       "e": "",
       "ipa": "/flɔr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "pillow",
       "zh": "枕头",
       "e": "",
       "ipa": "/ˈpɪloʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "toothbrush",
       "zh": "牙刷",
       "e": "🪥",
       "ipa": "/ˈtuθbrəʃ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "toothpaste",
       "zh": "牙膏",
       "e": "",
       "ipa": "/ˈtuθˌpeɪst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "mirror",
       "zh": "镜子",
       "e": "🪞",
       "ipa": "/ˈmɪrər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "bedroom",
       "zh": "卧室",
       "e": "🛌",
       "ipa": "/ˈbɛˌdrum/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "roof",
       "zh": "屋顶，车顶",
       "e": "",
       "ipa": "/ruf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "roof 屋顶：房子最上面盖着的那一层，复数 roofs。"
      }
     ],
     "sentences": [
@@ -6175,147 +7260,175 @@ const POWERUP_LEVELS = [
       "zh": "宇宙飞船",
       "e": "",
       "ipa": "/ˈspeɪsˌʃɪp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "space（太空）+ ship（船）——太空里的船 = 宇宙飞船"
      },
      {
       "w": "telescope",
       "zh": "望远镜",
       "e": "",
       "ipa": "/ˈtɛləˌskoʊp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "tele（远）+ scope（看）——看远处的镜 = 望远镜"
      },
      {
       "w": "deep",
       "zh": "深的",
       "e": "",
       "ipa": "/dip/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "turn on",
       "zh": "打开",
-      "e": "",
+      "e": "🔘",
       "ipa": "/tərn ɑn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "turn（转）+ on（开）：转到开 = 打开"
      },
      {
       "w": "rocket",
       "zh": "火箭",
       "e": "",
       "ipa": "/ˈrɑkət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "enter",
       "zh": "进入",
       "e": "",
       "ipa": "/ˈɛntər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "engine",
       "zh": "发动机，引擎",
       "e": "",
       "ipa": "/ˈɛnʤən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "enormous",
       "zh": "巨大的，极大的",
       "e": "",
       "ipa": "/iˈnɔrməs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "planet",
       "zh": "行星",
       "e": "🪐",
       "ipa": "/ˈplænət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "land",
       "zh": "陆地",
       "e": "",
       "ipa": "/lænd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "follow",
       "zh": "跟随",
       "e": "",
       "ipa": "/ˈfɑloʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "astronaut",
       "zh": "宇航员，太空人",
       "e": "",
       "ipa": "/ˈæstrəˌnɑt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "astro-（星）+ naut（航海者）：星球航海者 = 宇航员"
      },
      {
       "w": "space",
       "zh": "太空",
       "e": "🌌",
       "ipa": "/speɪs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "stay",
       "zh": "停留",
       "e": "⏸️",
       "ipa": "/steɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "turn off",
       "zh": "关闭，关掉",
-      "e": "",
+      "e": "⚫",
       "ipa": "/tərn ɔf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "turn（转）+ off（关）：转到关闭 = 关掉"
      },
      {
       "w": "touch",
       "zh": "触摸，碰",
       "e": "",
       "ipa": "/təʧ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "touch 摸：ou 发 /ʌ/；keep in touch 保持联系"
      },
      {
       "w": "exit",
       "zh": "出口，通道，太平门",
       "e": "",
       "ipa": "/ˈɛgzɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "entrance",
       "zh": "入口，进口",
       "e": "",
       "ipa": "/ˈɛntrəns/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "save",
       "zh": "拯救",
       "e": "🦸",
       "ipa": "/seɪv/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "frightening",
       "zh": "可怕的，骇人的",
       "e": "",
       "ipa": "/ˈfraɪtnɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "the Milky Way",
       "zh": "银河",
-      "e": "",
+      "e": "🌌",
       "ipa": "/ðə ˈmɪlki weɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "the + Milky + Way = 银河。"
      }
     ],
     "sentences": [
@@ -6354,140 +7467,166 @@ const POWERUP_LEVELS = [
       "zh": "美味的",
       "e": "😋",
       "ipa": "/dɪˈlɪʃəs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "fork",
       "zh": "叉子",
       "e": "🍴",
       "ipa": "/fɔrk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "knife",
       "zh": "刀",
       "e": "🔪",
       "ipa": "/naɪf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "olives",
       "zh": "橄榄",
       "e": "",
       "ipa": "/ˈɑlɪvz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "pepper",
       "zh": "辣椒",
       "e": "🌶️",
       "ipa": "/ˈpɛpər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "piece",
       "zh": "块，张，片，段",
       "e": "",
       "ipa": "/pis/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "pizza",
       "zh": "比萨饼，披萨",
       "e": "",
       "ipa": "/ˈpitsə/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "pizza 来自意大利语（派/饼）——这个词跟着意大利美食走遍世界"
      },
      {
       "w": "salt",
       "zh": "盐，食盐",
       "e": "",
       "ipa": "/sɔlt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "snacks",
       "zh": "零食，小吃，零嘴",
       "e": "",
       "ipa": "/snæks/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "spoon",
       "zh": "勺子",
       "e": "🥄",
       "ipa": "/spun/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "bake",
       "zh": "炎热，灼热",
       "e": "",
       "ipa": "/beɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "biscuit",
       "zh": "饼干",
       "e": "🍪",
       "ipa": "/ˈbɪskət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "butter",
       "zh": "黄油，牛油",
       "e": "",
       "ipa": "/ˈbətər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "butter 黄油——来自希腊语「牛酪」"
      },
      {
       "w": "cooker",
       "zh": "<英>炊具，锅，厨灶",
       "e": "",
       "ipa": "/ˈkʊkər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "egg",
       "zh": "鸡蛋",
       "e": "🥚",
       "ipa": "/ɛg/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "flour",
       "zh": "面粉，粉",
       "e": "",
       "ipa": "/flaʊr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "flour 和 flower 是亲兄弟——flour（面粉）原是「花朵的精华」"
      },
      {
       "w": "honey",
       "zh": "蜂蜜",
       "e": "",
       "ipa": "/ˈhəni/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "honey 来自古英语 hunig（蜂蜜）"
      },
      {
       "w": "jam",
       "zh": "果酱",
       "e": "",
       "ipa": "/ʤæm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sugar",
       "zh": "食糖",
       "e": "",
       "ipa": "/ˈʃʊgər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "sugar 糖——来自梵语 śarkarā（糖块），经阿拉伯语、拉丁语传入英语"
      },
      {
       "w": "wash up",
       "zh": "用肥皂和水洗手、洗脸",
-      "e": "",
+      "e": "🧼",
       "ipa": "/wɑʃ əp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "wash（洗） + up = 用肥皂和水洗手、洗脸。"
      }
     ],
     "sentences": [
@@ -6525,85 +7664,123 @@ const POWERUP_LEVELS = [
       "w": "money",
       "zh": "钱",
       "e": "💰",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "ipa": "/ˈməni/",
+      "pu": 1
      },
      {
       "w": "price",
       "zh": "价格",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/praɪs/",
+      "pu": 1
      },
      {
       "w": "expensive",
       "zh": "昂贵的",
       "e": "💎",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "pu": 1
      },
      {
       "w": "market",
       "zh": "市场",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "size",
       "zh": "尺码",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/saɪz/",
+      "pu": 1
      },
      {
       "w": "travel",
       "zh": "旅行",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "ticket",
       "zh": "票",
       "e": "🎫",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "beach",
       "zh": "海滩",
       "e": "🏖️",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/biʧ/",
+      "pu": 1
      },
      {
       "w": "photo",
       "zh": "照片",
       "e": "📷",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈfoʊˌtoʊ/",
+      "pu": 1
      },
      {
       "w": "TV",
       "zh": "电视",
       "e": "📺",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "dec": "television 的缩写——电视",
+      "ipa": "/ˌtiː ˈviː/",
+      "pu": 1
      },
      {
       "w": "phone",
       "zh": "电话",
       "e": "📱",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/foʊn/",
+      "pu": 1
      },
      {
       "w": "piano",
       "zh": "钢琴",
       "e": "🎹",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/piˈænoʊ/",
+      "pu": 1
      },
      {
       "w": "concert",
       "zh": "音乐会",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "cartoon",
       "zh": "动画片",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/kɑrˈtun/",
+      "pu": 1
      }
     ]
    }
@@ -6634,156 +7811,183 @@ const POWERUP_LEVELS = [
      {
       "w": "swimming costume",
       "zh": "泳衣",
-      "e": "",
+      "e": "🩱",
       "ipa": "/sˈwɪmɪŋ kɑˈstum/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "swimming + costume（服装，装束） = 泳衣。"
      },
      {
       "w": "jumper",
       "zh": "跳跃运动员",
       "e": "",
       "ipa": "/ˈʤəmpər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "blouse",
       "zh": "短上衣，衬衫",
       "e": "",
       "ipa": "/blaʊs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "jewellery",
       "zh": "珠宝，首饰",
       "e": "",
       "ipa": "/ˈdʒuːəlri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "raincoat",
       "zh": "雨衣",
       "e": "",
       "ipa": "/ˈreɪnˌkoʊt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "trainers",
       "zh": "运动鞋",
       "e": "",
       "ipa": "/ˈtreɪnərz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "tracksuit",
       "zh": "运动服，运动套装",
       "e": "",
       "ipa": "/ˈtræksuːt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "suit",
       "zh": "套装，西装",
       "e": "",
       "ipa": "/sut/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "tie",
       "zh": "系，扎，捆",
       "e": "",
       "ipa": "/taɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "tights",
       "zh": "紧身裤袜",
       "e": "",
       "ipa": "/taɪts/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "handbag",
       "zh": "手提包",
       "e": "",
       "ipa": "/ˈhændˌbæg/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "earrings",
       "zh": "耳环，耳饰",
       "e": "",
       "ipa": "/ˈirɪŋz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cotton",
       "zh": "棉，棉花",
       "e": "",
       "ipa": "/ˈkɑtən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "cotton 来自阿拉伯语 qutn（棉花）"
      },
      {
       "w": "leather",
       "zh": "皮，皮革",
       "e": "",
       "ipa": "/ˈlɛðər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "leather 来自古英语 leðer（皮革）"
      },
      {
       "w": "collar",
       "zh": "衣领，领口",
       "e": "",
       "ipa": "/ˈkɑlər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "silk",
       "zh": "丝绸，丝线",
       "e": "",
       "ipa": "/sɪlk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "silk 来自拉丁 sericum（丝）——丝绸是中国传出去的"
      },
      {
       "w": "buttons",
       "zh": "按钮，按键",
       "e": "",
       "ipa": "/ˈbətənz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "pattern",
       "zh": "模式，方式",
       "e": "",
       "ipa": "/ˈpætərn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "size",
       "zh": "尺码",
       "e": "",
       "ipa": "/saɪz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sleeves",
       "zh": "袖子，衣袖",
       "e": "",
       "ipa": "/slivz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "label",
       "zh": "标签，标牌",
       "e": "",
       "ipa": "/ˈleɪbəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "chain",
       "zh": "链，链条",
       "e": "",
       "ipa": "/ʧeɪn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "chain 来自拉丁 catena（链）"
      }
     ],
     "sentences": [
@@ -6822,126 +8026,150 @@ const POWERUP_LEVELS = [
       "zh": "硬件",
       "e": "",
       "ipa": "/ˈhɑrdˌwɛr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "software",
       "zh": "软件",
       "e": "",
       "ipa": "/ˈsɔftˌwɛr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "mouse",
       "zh": "老鼠",
       "e": "🐭",
       "ipa": "/maʊs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "keyboard",
       "zh": "键盘",
       "e": "",
       "ipa": "/ˈkiˌbɔrd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "key（键）+ board（板）：键的板 = 键盘"
      },
      {
       "w": "mobile phone",
       "zh": "移动电话，即手机",
-      "e": "",
+      "e": "📱",
       "ipa": "/ˈmoʊbəl foʊn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "mobile + phone（电话） = 移动电话，即手机。"
      },
      {
       "w": "program",
       "zh": "节目",
       "e": "🎙️",
       "ipa": "/ˈproʊˌgræm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "click",
       "zh": "点击",
       "e": "",
       "ipa": "/klɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "email",
       "zh": "电子邮件",
       "e": "📧",
       "ipa": "/iˈmeɪl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "download",
       "zh": "下载",
       "e": "",
       "ipa": "/ˈdaʊnˌloʊd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "down（下）+ load（载）：下载"
      },
      {
       "w": "chat",
       "zh": "闲聊，聊天",
       "e": "",
       "ipa": "/ʧæt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "text",
       "zh": "课文",
       "e": "",
       "ipa": "/tɛkst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "upload",
       "zh": "上载，上传",
       "e": "",
       "ipa": "/ˈəˌploʊd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "install",
       "zh": "安装，设置",
       "e": "",
       "ipa": "/ˌɪnˈstɔl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "turn on",
       "zh": "打开",
-      "e": "",
+      "e": "🔘",
       "ipa": "/tərn ɑn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "turn（转）+ on（开）：转到开 = 打开"
      },
      {
       "w": "turn off",
       "zh": "关闭，关掉",
-      "e": "",
+      "e": "⚫",
       "ipa": "/tərn ɔf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "turn（转）+ off（关）：转到关闭 = 关掉"
      },
      {
       "w": "screen",
       "zh": "屏幕",
       "e": "🖥️",
       "ipa": "/skrin/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "laptop",
       "zh": "膝上型计算机，便携式电脑",
       "e": "",
       "ipa": "/ˈlæpˌtɑp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "printer",
       "zh": "打印机",
       "e": "",
       "ipa": "/ˈprɪntər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "print（打印）+ -er（机器）：打印机"
      }
     ],
     "sentences": [
@@ -6980,154 +8208,183 @@ const POWERUP_LEVELS = [
       "zh": "蟋蟀",
       "e": "",
       "ipa": "/ˈkrɪkɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "cricket 来自法语 criquet（棍子）——板球就是「用棍子打的」"
      },
      {
       "w": "diving",
       "zh": "跳水，跳水运动",
       "e": "",
       "ipa": "/ˈdaɪvɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "boxing",
       "zh": "拳击",
       "e": "",
       "ipa": "/ˈbɑksɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "box（拳击）+ -ing：拳击运动"
      },
      {
       "w": "rugby",
       "zh": "英式橄榄球",
       "e": "",
       "ipa": "/ˈrəgbi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "athletics",
       "zh": "田径运动，田径",
       "e": "",
       "ipa": "/æθˈlɛtɪks/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cycling",
       "zh": "骑自行车",
       "e": "",
       "ipa": "/ˈsaɪklɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "cycle（自行车）+ ing——骑自行车运动"
      },
      {
       "w": "golf",
       "zh": "高尔夫",
       "e": "⛳",
       "ipa": "/gɑlf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "ice-hockey",
       "zh": "冰球，冰上曲棍球",
       "e": "",
       "ipa": "/ˈaɪs ˌhɑːki/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "water-skiing",
       "zh": "滑水运动",
       "e": "",
       "ipa": "/ˈwɔːtər ˌskiːɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "water（水）+ skiing（滑）：滑水"
      },
      {
       "w": "surfing",
       "zh": "冲浪运动",
       "e": "",
       "ipa": "/ˈsərfɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "surf（冲浪）+ -ing：冲浪"
      },
      {
       "w": "gymnastics",
       "zh": "体操，体操训练",
       "e": "",
       "ipa": "/ʤɪmˈnæstɪks/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "coach",
       "zh": "教练",
       "e": "🥇",
       "ipa": "/koʊʧ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "training",
       "zh": "训练，培训",
       "e": "",
       "ipa": "/ˈtreɪnɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "court",
       "zh": "法院，法庭",
       "e": "",
       "ipa": "/kɔrt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cyclist",
       "zh": "骑自行车的人",
       "e": "",
       "ipa": "/ˈsaɪklɪst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "helmet",
       "zh": "头盔，安全帽",
       "e": "",
       "ipa": "/ˈhɛlmət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "helmet 来自古英语 helm（盖住）——helm 就是「盖住头」的"
      },
      {
       "w": "surfboard",
       "zh": "冲浪板",
       "e": "",
       "ipa": "/ˈsərfˌbɔrd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "goal",
       "zh": "目标",
       "e": "",
       "ipa": "/goʊl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "hitting",
       "zh": "击中，击打或碰撞的动作",
       "e": "",
       "ipa": "/ˈhɪtɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "net",
       "zh": "网，网状物",
       "e": "",
       "ipa": "/nɛt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "net 来自古英语 nett（网）"
      },
      {
       "w": "racket",
       "zh": "球拍",
       "e": "",
       "ipa": "/ˈrækɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "track",
       "zh": "小道，小径",
       "e": "",
       "ipa": "/træk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ],
     "sentences": [
@@ -7165,85 +8422,123 @@ const POWERUP_LEVELS = [
       "w": "earth",
       "zh": "地球",
       "e": "🌍",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ərθ/",
+      "pu": 1
      },
      {
       "w": "space",
       "zh": "太空",
       "e": "🌌",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "plant",
       "zh": "植物",
       "e": "🪴",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "air",
       "zh": "空气",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ɛr/",
+      "pu": 1
      },
      {
       "w": "environment",
       "zh": "环境",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ɪnˈvaɪrənmənt/",
+      "pu": 1
      },
      {
       "w": "pollution",
       "zh": "污染",
       "e": "🏭",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/pəˈluʃən/",
+      "pu": 1
      },
      {
       "w": "rubbish",
       "zh": "垃圾",
       "e": "🗑️",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "ipa": "/ˈrəbɪʃ/",
+      "pu": 1
      },
      {
       "w": "recycle",
       "zh": "回收利用",
       "e": "♻️",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/riˈsaɪkəl/",
+      "pu": 1
      },
      {
       "w": "energy",
       "zh": "能源",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "ipa": "/ˈɛnərʤi/",
+      "pu": 1
      },
      {
       "w": "shape",
       "zh": "形状",
       "e": "🔷",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ʃeɪp/",
+      "pu": 1
      },
      {
       "w": "round",
       "zh": "圆的",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "ipa": "/raʊnd/",
+      "pu": 1
      },
      {
       "w": "heavy",
       "zh": "重的",
       "e": "🏋️",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "ipa": "/ˈhɛvi/",
+      "pu": 1
      },
      {
       "w": "health",
       "zh": "健康",
       "e": "💚",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "exercise",
       "zh": "锻炼",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      }
     ]
    },
@@ -7268,126 +8563,149 @@ const POWERUP_LEVELS = [
       "zh": "耐心的",
       "e": "",
       "ipa": "/ˈpeɪʃənt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "ankle",
       "zh": "脚踝，踝关节",
       "e": "",
       "ipa": "/ˈæŋkəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "ankle 来自古英语 ancleow（踝）"
      },
      {
       "w": "heart",
       "zh": "心形",
       "e": "💖",
       "ipa": "/hɑrt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "injury",
       "zh": "伤，损害",
       "e": "",
       "ipa": "/ˈɪnʤəri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "painful",
       "zh": "疼痛的",
       "e": "",
       "ipa": "/ˈpeɪnfəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "appointment",
       "zh": "约会，约定",
       "e": "",
       "ipa": "/əˈpɔɪntmənt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "bandage",
       "zh": "绷带",
       "e": "",
       "ipa": "/ˈbændɪʤ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "pills",
       "zh": "药丸",
       "e": "",
       "ipa": "/pɪlz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "pill（药丸）+ s 表复数"
      },
      {
       "w": "prescription",
       "zh": "处方，药方",
       "e": "",
       "ipa": "/prəˈskrɪpʃən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "operation",
       "zh": "运作，实施",
       "e": "",
       "ipa": "/ˌɑpərˈeɪʃən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cough",
       "zh": "咳嗽",
       "e": "",
       "ipa": "/kɑf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "cough 咳嗽——ou 咳嗽声 + gh"
      },
      {
       "w": "cold",
       "zh": "冷",
       "e": "🥶",
       "ipa": "/koʊld/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "temperature",
       "zh": "温度",
       "e": "",
       "ipa": "/ˈtɛmprəʧər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "toothache",
       "zh": "牙痛，牙疼",
       "e": "",
       "ipa": "/ˈtuːθeɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "tooth（牙）+ ache（痛）：牙痛"
      },
      {
       "w": "headache",
       "zh": "头疼",
       "e": "🤕",
       "ipa": "/ˈhɛˌdeɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "stomach-ache",
       "zh": "胃痛，肚子疼，腹痛",
       "e": "",
       "ipa": "/ˈstʌmək eɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sore throat",
       "zh": "喉咙痛，咽喉痛，嗓子疼",
-      "e": "",
+      "e": "😷",
       "ipa": "/sɔr θroʊt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "sore（痛的）+ throat（喉咙）：嗓子痛"
      },
      {
       "w": "medicine",
       "zh": "药",
       "e": "💊",
       "ipa": "/ˈmɛdəsən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ],
     "sentences": [
@@ -7426,140 +8744,163 @@ const POWERUP_LEVELS = [
       "zh": "花茎甘蓝，西兰花菜",
       "e": "",
       "ipa": "/ˈbrɑkli/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "oil",
       "zh": "燃油，润滑油",
       "e": "",
       "ipa": "/ɔɪl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "garlic",
       "zh": "大蒜",
       "e": "",
       "ipa": "/ˈgɑrlɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "lamb",
       "zh": "羔羊，小羊",
       "e": "",
       "ipa": "/læm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "herbs",
       "zh": "香草，药草，草药",
       "e": "",
       "ipa": "/ərbz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "steak",
       "zh": "肉排，牛排",
       "e": "",
       "ipa": "/steɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "fruit",
       "zh": "水果",
       "e": "🍏",
       "ipa": "/frut/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "vegetables",
       "zh": "蔬菜",
       "e": "",
       "ipa": "/ˈvɛʤtəbəlz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sauce",
       "zh": "酱，调味汁",
       "e": "",
       "ipa": "/sɔs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "carrot",
       "zh": "胡萝卜",
       "e": "🥕",
       "ipa": "/ˈkærət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "roast",
       "zh": "炙，烘",
       "e": "",
       "ipa": "/roʊst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "boil",
       "zh": "沸腾，煮沸，烧开",
       "e": "",
       "ipa": "/bɔɪl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "slice",
       "zh": "薄片，片",
       "e": "",
       "ipa": "/slaɪs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "melt",
       "zh": "熔化，融化",
       "e": "",
       "ipa": "/mɛlt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "melt 来自古英语 meltan（融化）"
      },
      {
       "w": "dessert",
       "zh": "甜点",
-      "e": "",
+      "e": "🍰",
       "ipa": "/dɪˈzərt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "dessert 来自法语 desservir（收拾桌子）——dessert 是「收拾完桌子后上的」甜点"
      },
      {
       "w": "calcium",
       "zh": "钙",
       "e": "",
       "ipa": "/ˈkælsiəm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "protein",
       "zh": "蛋白质，朊",
       "e": "",
       "ipa": "/ˈproʊˌtin/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "vitamin A",
       "zh": "维生素 A",
-      "e": "",
+      "e": "🥕",
       "ipa": "/ˈvaɪtəmən eɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "vitamin + A = 维生素 A。"
      },
      {
       "w": "carbohydrates",
       "zh": "碳水化合物，糖类，碳水化物",
       "e": "",
       "ipa": "/ˌkɑrboʊˈhaɪdreɪts/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "fibre",
       "zh": "纤维素",
       "e": "",
       "ipa": "/ˈfaɪbər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ],
     "sentences": [
@@ -7596,149 +8937,177 @@ const POWERUP_LEVELS = [
      {
       "w": "air conditioner",
       "zh": "空调",
-      "e": "",
+      "e": "❄️",
       "ipa": "/ɛr kənˈdɪʃənər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "air（空气） + conditioner = 空调。"
      },
      {
       "w": "light bulb",
       "zh": "灯泡，电灯泡",
-      "e": "",
+      "e": "💡",
       "ipa": "/laɪt bəlb/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "light（轻的） + bulb = 灯泡，电灯泡。"
      },
      {
       "w": "candle",
       "zh": "蜡烛",
       "e": "🕯️",
       "ipa": "/ˈkændəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "dishwasher",
       "zh": "洗碗机，洗碟机",
       "e": "",
       "ipa": "/ˈdɪʃˌwɑʃər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "dustbin",
       "zh": "垃圾箱",
       "e": "",
       "ipa": "/ˈdəstbɪn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "electricity",
       "zh": "电，电流，电力",
       "e": "",
       "ipa": "/ɪˌlɛkˈtrɪsəti/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "electric（电的）+ ity——电（不可数）"
      },
      {
       "w": "heating",
       "zh": "供暖，暖气供应",
       "e": "",
       "ipa": "/ˈhitɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "plug",
       "zh": "插头",
       "e": "",
       "ipa": "/pləg/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "rubbish",
       "zh": "垃圾",
       "e": "🗑️",
       "ipa": "/ˈrəbɪʃ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "sink",
       "zh": "下沉，沉没",
       "e": "",
       "ipa": "/sɪŋk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "tap",
       "zh": "轻拍，轻扣，轻敲",
       "e": "",
       "ipa": "/tæp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "curtain",
       "zh": "窗帘，门帘",
       "e": "",
       "ipa": "/ˈkərtən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "path",
       "zh": "小径，小道",
       "e": "",
       "ipa": "/pæθ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "area",
       "zh": "地区，区域",
       "e": "",
       "ipa": "/ˈɛriə/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "area 来自拉丁 area（空地）"
      },
      {
       "w": "litter",
       "zh": "垃圾，废弃物",
       "e": "",
       "ipa": "/ˈlɪtər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "litter 垃圾：tt 只读一个 /t/；litter 作动词是「乱扔」"
      },
      {
       "w": "pollution",
       "zh": "污染",
       "e": "🏭",
       "ipa": "/pəˈluʃən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "recycle",
       "zh": "回收利用",
       "e": "♻️",
       "ipa": "/riˈsaɪkəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "rainforest",
       "zh": "雨林",
       "e": "",
       "ipa": "/ˈraɪnˌfɔrəst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "petrol",
       "zh": "<英>汽油",
       "e": "",
       "ipa": "/ˈpɛtroʊl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "traffic jam",
       "zh": "交通堵塞、塞车、交通阻塞",
-      "e": "",
+      "e": "🚗",
       "ipa": "/ˈtræfɪk ʤæm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "traffic（交通） + jam（果酱） = 交通堵塞、塞车、交通阻塞。"
      },
      {
       "w": "public transport",
       "zh": "公共交通",
-      "e": "",
+      "e": "🚌",
       "ipa": "/ˈpəblɪk trænˈspɔrt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "public + transport = 公共交通。"
      }
     ],
     "sentences": [
@@ -7776,85 +9145,119 @@ const POWERUP_LEVELS = [
       "w": "map",
       "zh": "地图",
       "e": "🗺️",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "south",
       "zh": "南方",
       "e": "⬇️",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "direction",
       "zh": "方向",
       "e": "🧭",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/daɪˈrɛkʃɪn/",
+      "pu": 1
      },
      {
       "w": "left",
       "zh": "左边",
       "e": "⬅️",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "right",
       "zh": "右边",
       "e": "➡️",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "piano",
       "zh": "钢琴",
       "e": "🎹",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/piˈænoʊ/",
+      "pu": 1
      },
      {
       "w": "guitar",
       "zh": "吉他",
       "e": "🎸",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/gɪˈtɑr/",
+      "pu": 1
      },
      {
       "w": "violin",
       "zh": "小提琴",
       "e": "🎻",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "song",
       "zh": "歌曲",
       "e": "🎶",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/sɔŋ/",
+      "pu": 1
      },
      {
       "w": "concert",
       "zh": "音乐会",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "phone",
       "zh": "电话",
       "e": "📱",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/foʊn/",
+      "pu": 1
      },
      {
       "w": "email",
       "zh": "电子邮件",
       "e": "📧",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "video",
       "zh": "视频",
       "e": "📹",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈvɪdioʊ/",
+      "pu": 1
      },
      {
       "w": "news",
       "zh": "新闻",
       "e": "📰",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      }
     ]
    },
@@ -7879,126 +9282,148 @@ const POWERUP_LEVELS = [
       "zh": "惊奇的，惊讶的",
       "e": "",
       "ipa": "/əˈmeɪzd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "amaze（惊叹）+ -ed：惊叹的"
      },
      {
       "w": "bored",
       "zh": "感到无聊的（人）",
       "e": "",
       "ipa": "/bɔrd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "stressed",
       "zh": "焦虑的，紧张的",
       "e": "",
       "ipa": "/strɛst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "interested",
       "zh": "感兴趣的，关心的",
-      "e": "",
+      "e": "🤔",
       "ipa": "/ˈɪntəˌrɛstɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "interest 兴趣 + ed：感兴趣的。"
      },
      {
       "w": "worried",
       "zh": "担心的",
       "e": "😟",
       "ipa": "/ˈwərid/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "embarrassed",
       "zh": "尴尬的，窘迫的",
       "e": "",
       "ipa": "/ɪmˈbɛrəst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "miserable",
       "zh": "痛苦的，使人难受的",
       "e": "",
       "ipa": "/ˈmɪzrəbəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "relaxed",
       "zh": "放松的，轻松的",
       "e": "",
       "ipa": "/riˈlækst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "satisfied",
       "zh": "满意的，满足的",
       "e": "",
       "ipa": "/ˈsætəsˌfaɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "annoyed",
       "zh": "恼怒的，烦恼的",
       "e": "",
       "ipa": "/əˈnɔɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "sad",
       "zh": "难过的",
       "e": "😔",
       "ipa": "/sæd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "angry",
       "zh": "生气的",
       "e": "😠",
       "ipa": "/ˈæŋgri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "positive",
       "zh": "乐观的，有信心的",
       "e": "",
       "ipa": "/ˈpɑzətɪv/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "negative",
       "zh": "有害的，负面的",
       "e": "",
       "ipa": "/ˈnɛgətɪv/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "stressful",
       "zh": "紧张的，压力大的",
       "e": "",
       "ipa": "/ˈstrɛsfəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "diet",
       "zh": "规定饮食",
       "e": "",
       "ipa": "/daɪət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "diet 日常饮食——你天天吃什么就是你的 diet"
      },
      {
       "w": "relax",
       "zh": "休息，放松",
       "e": "",
       "ipa": "/riˈlæks/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "re-（再）+ lax（松）：再松下来 = 放松。lax 松弛的同根"
      },
      {
       "w": "recover",
       "zh": "恢复",
       "e": "",
       "ipa": "/rɪˈkəvər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      }
     ],
     "sentences": [
@@ -8037,119 +9462,143 @@ const POWERUP_LEVELS = [
       "zh": "<英>环岛，环形交叉路口",
       "e": "",
       "ipa": "/ˈraʊndəˌbaʊt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "booking office",
       "zh": "售票处，订票处",
-      "e": "",
+      "e": "🎫",
       "ipa": "/ˈbʊkɪŋ ˈɔfəs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "booking + office（办公室） = 售票处，订票处。"
      },
      {
       "w": "signpost",
       "zh": "路标",
       "e": "",
       "ipa": "/ˈsaɪnˌpoʊst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cash machine",
       "zh": "<英>自动取款机，提款机，自动柜员机",
-      "e": "",
+      "e": "🏧",
       "ipa": "/kæʃ məˈʃin/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "cash（现款，现金） + machine = <英>自动取款机，提款机，自动柜员机。"
      },
      {
       "w": "tourist information centre",
       "zh": "旅游信息中心",
-      "e": "",
+      "e": "ℹ️",
       "ipa": "/ˈtʊrəst ˌɪnˌfɔrˈmeɪʃən ˈsɛntər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "tourist + information（消息，资料，情报） + centre = 旅游信息中心。"
      },
      {
       "w": "opening hours",
       "zh": "营业时间，开放时间。",
-      "e": "",
+      "e": "🕘",
       "ipa": "/ˈoʊpənɪŋ aʊrz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "opening + hours = 营业时间，开放时间。。"
      },
      {
       "w": "car park",
       "zh": "停车场或车库，主要用于停放汽车",
-      "e": "",
+      "e": "🅿️",
       "ipa": "/kɑr pɑrk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "car（小汽车） + park（公园） = 停车场或车库，主要用于停放汽车。"
      },
      {
       "w": "pavement",
       "zh": "<英>人行道",
       "e": "",
       "ipa": "/ˈpeɪvmənt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "underground",
       "zh": "在地下",
       "e": "",
       "ipa": "/ˈəndərˌgraʊnd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "notice",
       "zh": "注意，察觉",
       "e": "",
       "ipa": "/ˈnoʊtəs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "not（让大家知道）+ ice——通知"
      },
      {
       "w": "gallery",
       "zh": "美术馆，画廊",
       "e": "",
       "ipa": "/ˈgæləri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "monument",
       "zh": "纪念碑，纪念馆，纪念物",
       "e": "",
       "ipa": "/ˈmɑnjumənt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sculpture",
       "zh": "雕像，雕塑作品",
       "e": "",
       "ipa": "/ˈskəlpʧər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "collection",
       "zh": "收藏品，收集物",
       "e": "",
       "ipa": "/kəˈlɛkʃən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "festival",
       "zh": "节日",
       "e": "🎉",
       "ipa": "/ˈfɛstəvəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "department store",
       "zh": "百货商店，百货公司，百货商场",
-      "e": "",
+      "e": "🏬",
       "ipa": "/dɪˈpɑrtmənt stɔr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "department + store = 百货商店，百货公司，百货商场。"
      },
      {
       "w": "sightseeing",
       "zh": "观光，游览",
       "e": "",
       "ipa": "/ˈsaɪtˈsiɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ],
     "sentences": [
@@ -8188,140 +9637,166 @@ const POWERUP_LEVELS = [
       "zh": "纪实节目，纪录片",
       "e": "",
       "ipa": "/ˌdɑkjuˈmɛntəri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "comedy",
       "zh": "喜剧，喜剧片",
       "e": "",
       "ipa": "/ˈkɑmədi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "chat show",
       "zh": "脱口秀，访谈节目",
-      "e": "",
+      "e": "🎤",
       "ipa": "/ʧæt ʃoʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "chat（闲聊，聊天） + show = 脱口秀，访谈节目。"
      },
      {
       "w": "action film",
       "zh": "动作片",
-      "e": "",
+      "e": "💥",
       "ipa": "/ˈækʃən fɪlm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "action + film = 动作片。"
      },
      {
       "w": "horror film",
       "zh": "恐怖电影，恐怖片",
-      "e": "",
+      "e": "👻",
       "ipa": "/ˈhɔrər fɪlm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "horror + film = 恐怖电影，恐怖片。"
      },
      {
       "w": "cartoon",
       "zh": "动画片",
       "e": "",
       "ipa": "/kɑrˈtun/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "series",
       "zh": "连续，一系列",
       "e": "",
       "ipa": "/ˈsɪriz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "channel",
       "zh": "频道",
       "e": "📡",
       "ipa": "/ˈʧænəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "programmes",
       "zh": "英国英语 programme 的复数",
       "e": "",
       "ipa": "/ˈproʊɡræmz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "performance",
       "zh": "表演，演出",
       "e": "",
       "ipa": "/pərˈfɔrməns/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "perform（表演）+ -ance：演出"
      },
      {
       "w": "celebrity",
       "zh": "名声，名望",
       "e": "",
       "ipa": "/səˈlɛbrɪti/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "adverts",
       "zh": "广告",
       "e": "",
       "ipa": "/ˈædvɜːrts/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "news",
       "zh": "新闻",
       "e": "📰",
       "ipa": "/njuz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "interviewer",
       "zh": "采访者，面试官，接见者",
       "e": "",
       "ipa": "/ˈɪntərvˌjuər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "audience",
       "zh": "观众，听众",
       "e": "",
       "ipa": "/ˈɑdiəns/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "costume",
       "zh": "服装，装束",
       "e": "",
       "ipa": "/kɑˈstum/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "costume 来自拉丁 consuetudo（习惯）——costume 就是「特定场合穿的习惯服饰」"
      },
      {
       "w": "stage",
       "zh": "舞台",
       "e": "🎭",
       "ipa": "/steɪʤ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "script",
       "zh": "剧本，讲稿",
       "e": "",
       "ipa": "/skrɪpt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "scene",
       "zh": "事发地，现场",
       "e": "",
       "ipa": "/sin/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "actor",
       "zh": "演员",
-      "e": "",
+      "e": "🎭",
       "ipa": "/ˈæktər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "act 表演 + or 人：演员。"
      }
     ],
     "sentences": [
@@ -8359,85 +9834,124 @@ const POWERUP_LEVELS = [
       "w": "job",
       "zh": "工作",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ʤoʊb/",
+      "pu": 1
      },
      {
       "w": "dream",
       "zh": "梦想",
       "e": "💫",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "dec": "dream 梦——dr（睡）+ eam：睡觉时放的电影",
+      "ipa": "/drim/",
+      "pu": 1
      },
      {
       "w": "goal",
       "zh": "目标",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "pu": 1
      },
      {
       "w": "success",
       "zh": "成功",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/səkˈsɛs/",
+      "pu": 1
      },
      {
       "w": "effort",
       "zh": "努力",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈɛfərt/",
+      "pu": 1
      },
      {
       "w": "college",
       "zh": "大学",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈkɑlɪʤ/",
+      "pu": 1
      },
      {
       "w": "festival",
       "zh": "节日",
       "e": "🎉",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "pu": 1
      },
      {
       "w": "Christmas",
       "zh": "圣诞节",
       "e": "🎄",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "dec": "Christ（基督）+ mas（弥撒）——圣诞节 Xmas 的 X 是希腊字母 Chi",
+      "ipa": "/ˈkrɪsməs/",
+      "pu": 1
      },
      {
       "w": "present",
       "zh": "礼物",
       "e": "🎁",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "celebrate",
       "zh": "庆祝",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "v",
+      "ipa": "/ˈsɛləˌbreɪt/",
+      "pu": 1
      },
      {
       "w": "country",
       "zh": "国家",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "pu": 1
      },
      {
       "w": "language",
       "zh": "语言",
-      "e": "",
-      "reuse": true
+      "e": "🗣️",
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈlæŋɡwɪdʒ/",
+      "pu": 1
      },
      {
       "w": "flag",
       "zh": "旗帜",
       "e": "🚩",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "friendship",
       "zh": "友谊",
       "e": "🤝",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈfrɛndʃɪp/",
+      "pu": 1
      }
     ]
    }
@@ -8467,206 +9981,254 @@ const POWERUP_LEVELS = [
     "words": [
      {
       "w": "pounds",
-      "zh": "磅",
-      "e": "",
+      "zh": "英镑",
+      "e": "💷",
       "ipa": "/paʊndz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "pound 英镑；也指“磅”（重量）。"
      },
      {
       "w": "shop assistant",
       "zh": "店员",
-      "e": "",
+      "e": "🛍️",
       "ipa": "/ʃɑp əˈsɪstənt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "shop 商店 + assistant 助手：店员。"
      },
      {
       "w": "euros",
-      "zh": "欧洛斯风",
-      "e": "",
+      "zh": "欧元",
+      "e": "💶",
       "ipa": "/ˈjuˌroʊz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "euro 欧元 + s。"
      },
      {
       "w": "change",
       "zh": "改变",
       "e": "",
       "ipa": "/ʧeɪnʤ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "price",
       "zh": "价格",
       "e": "",
       "ipa": "/praɪs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cost",
       "zh": "花费",
       "e": "💸",
       "ipa": "/kɑst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "return",
-      "zh": "回来，回去",
-      "e": "",
+      "zh": "退货",
+      "e": "↩️",
       "ipa": "/riˈtərn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "re（回）+ turn（转）——转回去 = 归还；返回"
      },
      {
       "w": "sell",
       "zh": "卖",
       "e": "🏷️",
       "ipa": "/sɛl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "spend",
       "zh": "花费",
       "e": "",
       "ipa": "/spɛnd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "exchange",
       "zh": "交换，互换",
-      "e": "",
+      "e": "🔄",
       "ipa": "/ɪksˈʧeɪnʤ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "ex 出 + change 换：交换。"
      },
      {
       "w": "sale",
       "zh": "出售，销售",
-      "e": "",
+      "e": "🏷️",
       "ipa": "/seɪl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "sale 特价——sell（卖）的名词；on sale 打折中"
      },
      {
       "w": "for sale",
       "zh": "待售，出售",
-      "e": "",
+      "e": "🏷️",
       "ipa": "/frər seɪl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "for 为了 + sale 出售：待售。"
      },
      {
       "w": "reduce",
       "zh": "减少，降低",
-      "e": "",
+      "e": "📉",
       "ipa": "/rɪˈdus/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "re（往回）+ duce（引导）——往回收 = 减少"
      },
      {
       "w": "second-hand",
       "zh": "旧的，二手的",
-      "e": "",
+      "e": "♻️",
       "ipa": "/ˌsekənd ˈhænd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "second 第二 + hand 手：经过第二个人手的，二手的。"
      },
      {
       "w": "damage",
       "zh": "损坏，损失",
-      "e": "",
+      "e": "💔",
       "ipa": "/ˈdæməʤ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "damage 损坏：dam 像“大坝”裂了。"
      },
      {
       "w": "reasonable",
       "zh": "有道理的，合情理的",
-      "e": "",
+      "e": "⚖️",
       "ipa": "/ˈriznəbəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "reason 道理 + able：有道理的。"
      },
      {
       "w": "interested",
       "zh": "感兴趣的，关心的",
-      "e": "",
+      "e": "🤔",
       "ipa": "/ˈɪntəˌrɛstɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "interest 兴趣 + ed：感兴趣的。"
      },
      {
       "w": "afraid",
       "zh": "害怕的",
       "e": "😨",
       "ipa": "/əˈfreɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "proud",
       "zh": "自豪的",
       "e": "😎",
       "ipa": "/praʊd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "keen",
       "zh": "渴望的，热衷的",
-      "e": "",
+      "e": "🔥",
       "ipa": "/kin/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "keen 热衷的：keen on 热衷于。"
      },
      {
       "w": "famous",
       "zh": "著名的",
       "e": "🌟",
       "ipa": "/ˈfeɪməs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "review",
       "zh": "复习",
       "e": "",
       "ipa": "/ˌrivˈju/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "recording",
       "zh": "录音，录像",
-      "e": "",
+      "e": "🎙️",
       "ipa": "/rəˈkɔrdɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "record 录音 + ing：录音。"
      },
      {
       "w": "stage",
       "zh": "舞台",
       "e": "🎭",
       "ipa": "/steɪʤ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "spectacular",
       "zh": "壮观的，令人惊叹的",
-      "e": "",
+      "e": "✨",
       "ipa": "/spɛkˈtækjələr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "spectacle 壮观景象 + ar：壮观的。"
      },
      {
       "w": "string",
       "zh": "线，细绳，带子",
-      "e": "",
+      "e": "🧵",
       "ipa": "/strɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "string 细绳：一串串起来。"
      },
      {
       "w": "upset",
       "zh": "使心烦意乱，使生气",
-      "e": "",
+      "e": "😢",
       "ipa": "/əpˈsɛt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "up 上 + set 放：心情被“翻上来”了，心烦。"
      },
      {
       "w": "bossy",
       "zh": "好指挥人的，专横的",
-      "e": "",
+      "e": "👑",
       "ipa": "/ˈbɔsi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "boss 老板 + y：老爱指挥别人，专横的。"
      },
      {
       "w": "reliable",
       "zh": "可靠的，可信赖的",
-      "e": "",
+      "e": "🤝",
       "ipa": "/riˈlaɪəbəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "rely 依靠 + able：可靠的。"
      }
     ],
     "sentences": [
@@ -8703,184 +10265,232 @@ const POWERUP_LEVELS = [
      {
       "w": "harbour",
       "zh": "港口",
-      "e": "",
+      "e": "⚓",
       "ipa": "/ˈhɑrbər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "harbour 港口：船停的地方。"
      },
      {
       "w": "hike",
       "zh": "徒步",
       "e": "🥾",
       "ipa": "/haɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cliff",
       "zh": "悬崖，峭壁",
-      "e": "",
+      "e": "🧗",
       "ipa": "/klɪf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "cliff 悬崖：陡陡的山边。"
      },
      {
       "w": "fancy",
       "zh": "<英，非正式> 喜欢，想要",
-      "e": "",
+      "e": "💭",
       "ipa": "/ˈfænsi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "fancy 喜欢、想要：Do you fancy a game? 英式口语。"
      },
      {
       "w": "stalls",
       "zh": "摊位，货摊",
-      "e": "",
+      "e": "🎪",
       "ipa": "/stɔlz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "stall 摊位 + s：集市上的小摊。"
      },
      {
       "w": "narrow",
       "zh": "狭窄的，狭小的",
-      "e": "",
+      "e": "↔️",
       "ipa": "/ˈnæroʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "narrow 窄的：和 wide 宽的相对。"
      },
      {
       "w": "however",
       "zh": "然而",
-      "e": "",
+      "e": "🔀",
       "ipa": "/ˌhaʊˈɛvər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "used to",
-      "zh": "习惯于",
-      "e": "",
+      "zh": "过去常常",
+      "e": "⏳",
       "ipa": "/juzd tu/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "used to 过去常常：注意 used 后面没有 d 的否定是 didn't use to。"
      },
      {
       "w": "climate change",
       "zh": "气候变化，气候变迁",
-      "e": "",
+      "e": "🌍",
       "ipa": "/ˈklaɪmət ʧeɪnʤ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "climate 气候 + change 变化：气候变化。"
      },
      {
       "w": "costumes",
       "zh": "服装",
-      "e": "",
+      "e": "👗",
       "ipa": "/kɑˈstumz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "costume 服装 + s：戏服。"
      },
      {
       "w": "landscape",
       "zh": "风景，景色",
-      "e": "",
+      "e": "🏞️",
       "ipa": "/ˈlændˌskeɪp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "land 土地 + scope 看：看到的整片景色。"
      },
      {
       "w": "look after",
       "zh": "照顾，照料",
-      "e": "",
+      "e": "👶",
       "ipa": "/lʊk ˈæftər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "look 看 + after 在后面：照顾。"
      },
      {
       "w": "bay",
       "zh": "湾",
-      "e": "",
+      "e": "🌊",
       "ipa": "/beɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "bay 海湾：海岸凹进去的一块。"
      },
      {
       "w": "campsite",
       "zh": "露营地，营地",
-      "e": "",
+      "e": "⛺",
       "ipa": "/ˈkæmpˌsaɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "camp 露营 + site 地点：露营地。"
      },
      {
       "w": "canal boat",
       "zh": "运河船",
-      "e": "",
+      "e": "🛶",
       "ipa": "/kəˈnæl boʊt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "canal 运河 + boat 船：运河船。"
      },
      {
       "w": "seaside",
       "zh": "海边",
       "e": "",
       "ipa": "/ˈsiˌsaɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "valley",
       "zh": "山谷，溪谷，谷地",
-      "e": "",
+      "e": "🏔️",
       "ipa": "/ˈvæli/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "valley 山谷：两座山之间低低的地方。"
      },
      {
       "w": "scenery",
       "zh": "风景，景色",
-      "e": "",
+      "e": "🏞️",
       "ipa": "/ˈsinəri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "scene 景色 + ry：风景。"
      },
      {
       "w": "cheerful",
       "zh": "欢快的，高兴的",
-      "e": "",
+      "e": "😄",
       "ipa": "/ˈʧɪrfəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "cheer 欢呼 + ful：欢快的。"
      },
      {
       "w": "classical music",
       "zh": "古典音乐",
-      "e": "",
+      "e": "🎼",
       "ipa": "/ˈklæsɪkəl mˈjuzɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "classical 古典的 + music 音乐。"
      },
      {
       "w": "DJ",
       "zh": "流行音乐播音员，流行音乐节目主持人",
-      "e": "",
+      "e": "🎧",
       "ipa": "/ˈdiː dʒeɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "DJ = Disc Jockey：打碟的主持人。"
      },
      {
       "w": "disco",
       "zh": "迪斯科，的士高，迪斯科舞曲",
-      "e": "",
+      "e": "🕺",
       "ipa": "/ˈdɪskoʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "disco 迪斯科：disc 唱片 + o。"
      },
      {
       "w": "hip-hop",
       "zh": "嘻哈",
-      "e": "",
+      "e": "🎤",
       "ipa": "/ˈhɪˌphɔp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "hip-hop 嘻哈：hip 和 hop 一高一跳。"
      },
      {
       "w": "opera",
       "zh": "歌剧",
       "e": "🎼",
       "ipa": "/ˈɑprə/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "studio",
       "zh": "录音室，播音室，演播室",
-      "e": "",
+      "e": "🎚️",
       "ipa": "/ˈstudiˌoʊ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "studio 录音室：录节目、画画的小房间。"
      },
      {
       "w": "folk music",
       "zh": "民间音乐",
-      "e": "",
+      "e": "🪕",
       "ipa": "/foʊk mˈjuzɪk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "folk 民间的 + music 音乐：民间音乐。"
      }
     ],
     "sentences": [
@@ -8917,44 +10527,55 @@ const POWERUP_LEVELS = [
      {
       "w": "bargain",
       "zh": "便宜货，减价品",
-      "e": "",
+      "e": "🏷️",
       "ipa": "/ˈbɑrgən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "bargain 便宜货：买到“ bargain ”就是捡便宜。"
      },
      {
       "w": "price",
       "zh": "价格",
       "e": "",
       "ipa": "/praɪs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cash",
       "zh": "现款，现金",
-      "e": "",
+      "e": "💵",
       "ipa": "/kæʃ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "cash 现金：cash machine 取款机。"
      },
      {
       "w": "dollars",
       "zh": "美元",
-      "e": "",
+      "e": "💵",
       "ipa": "/ˈdɑlərz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "dollar 美元 + s。"
      },
      {
       "w": "cents",
       "zh": "cent 的复数形式",
-      "e": "",
+      "e": "🪙",
       "ipa": "/sɛns/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "cent 美分 + s：一百 cents 是一 dollar。"
      },
      {
       "w": "discount",
       "zh": "减价，折扣",
-      "e": "",
+      "e": "🏷️",
       "ipa": "/dɪˈskaʊnt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "dis 去掉 + count 数：把价钱“数掉”一部分。"
      }
     ],
     "sentences": [
@@ -8992,85 +10613,127 @@ const POWERUP_LEVELS = [
       "w": "learn",
       "zh": "学习",
       "e": "🧠",
-      "reuse": true
+      "reuse": true,
+      "pos": "v",
+      "ipa": "/lərn/",
+      "pu": 1
      },
      {
       "w": "understand",
       "zh": "明白",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "v",
+      "ipa": "/ˌəndərˈstænd/",
+      "pu": 1
      },
      {
       "w": "remember",
       "zh": "记住",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "v",
+      "ipa": "/riˈmɛmbər/",
+      "pu": 1
      },
      {
       "w": "forget",
       "zh": "忘记",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "v",
+      "ipa": "/fɔrˈgɛt/",
+      "pu": 1
      },
      {
       "w": "spell",
       "zh": "拼写",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "v",
+      "ipa": "/spɛl/",
+      "pu": 1
      },
      {
       "w": "question",
       "zh": "问题",
       "e": "❓",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/kˈwɛsʧən/",
+      "pu": 1
      },
      {
       "w": "rule",
       "zh": "规则",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/rul/",
+      "pu": 1
      },
      {
       "w": "protect",
       "zh": "保护",
       "e": "🛡️",
-      "reuse": true
+      "reuse": true,
+      "pos": "v",
+      "ipa": "/prəˈtɛkt/",
+      "pu": 1
      },
      {
       "w": "team",
       "zh": "团队",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/tim/",
+      "pu": 1
      },
      {
       "w": "volunteer",
       "zh": "志愿者",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "v",
+      "ipa": "/ˌvɑlənˈtɪr/",
+      "pu": 1
      },
      {
       "w": "kind",
       "zh": "善良的",
       "e": "💞",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "ipa": "/kaɪnd/",
+      "pu": 1
      },
      {
       "w": "honest",
       "zh": "诚实的",
       "e": "🤞",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈɑnəst/",
+      "pu": 1
      },
      {
       "w": "patient",
       "zh": "耐心的",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈpeɪʃənt/",
+      "pu": 1
      },
      {
       "w": "careful",
       "zh": "小心的",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "ipa": "/ˈkɛrfəl/",
+      "pu": 1
      }
     ]
    },
@@ -9095,168 +10758,212 @@ const POWERUP_LEVELS = [
       "zh": "机场",
       "e": "🛫",
       "ipa": "/ˈɛrˌpɔrt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "boarding pass",
       "zh": "登机牌，登机证，登机卡（乘客登机前须出示的有效凭证",
-      "e": "",
+      "e": "🎫",
       "ipa": "/ˈbɔrdɪŋ pæs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "boarding 登机 + pass 通行证：登机牌。"
      },
      {
       "w": "check-in",
       "zh": "办理登机、入住等手续，报到，登记",
-      "e": "",
+      "e": "🛎️",
       "ipa": "/ˈtʃek ɪn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "check 检查 + in 进入：办理登机、入住手续。"
      },
      {
       "w": "departures",
       "zh": "出发，离开，启程",
-      "e": "",
+      "e": "🛫",
       "ipa": "/dɪˈpɑrʧərz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "depart 出发 + ures：航班出发。"
      },
      {
       "w": "arrivals",
       "zh": "到达，抵达",
-      "e": "",
+      "e": "🛬",
       "ipa": "/ərˈaɪvəlz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "arrive 到达 + als：航班到达。"
      },
      {
       "w": "duty-free",
       "zh": "免税的，免关税的",
-      "e": "",
+      "e": "🛃",
       "ipa": "/ˌduːti ˈfriː/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "duty 税 + free 免：免税的。"
      },
      {
       "w": "gate",
       "zh": "大门",
-      "e": "",
+      "e": "🚪",
       "ipa": "/geɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "gate 登机口：机场的“门”。"
      },
      {
       "w": "take off",
       "zh": "脱下，取下，拆下",
-      "e": "",
+      "e": "🛫",
       "ipa": "/teɪk ɔf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "take（拿）+ off（掉）：拿掉 = 脱下"
      },
      {
       "w": "land",
       "zh": "陆地",
       "e": "",
       "ipa": "/lænd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "exchange rate",
       "zh": "汇率，兑换率，汇价",
-      "e": "",
+      "e": "💱",
       "ipa": "/ɪksˈʧeɪnʤ reɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "exchange 兑换 + rate 比率：汇率。"
      },
      {
       "w": "announcement",
       "zh": "公告",
-      "e": "",
+      "e": "📢",
       "ipa": "/əˈnaʊnsmɛnt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "announce 宣布 + ment：广播通知。"
      },
      {
       "w": "security",
       "zh": "保护措施，安全工作",
-      "e": "",
+      "e": "🛡️",
       "ipa": "/sɪˈkjʊrəti/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "secure 安全的 + ity：安检、安保。"
      },
      {
       "w": "hot air balloon",
       "zh": "热气球",
-      "e": "",
+      "e": "🎈",
       "ipa": "/hɑt ɛr bəˈlun/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "hot 热 + air 空气 + balloon 气球：热气球。"
      },
      {
       "w": "airship",
       "zh": "飞艇，飞船",
-      "e": "",
+      "e": "🛰️",
       "ipa": "/ˈɛrˌʃɪp/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "air 空气 + ship 船：飞艇。"
      },
      {
       "w": "spaceport",
       "zh": "宇航中心，航天发射场",
-      "e": "",
+      "e": "🚀",
       "ipa": "/ˈspeɪˌspɔrt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "space 太空 + port 港口：航天发射场。"
      },
      {
       "w": "ferry",
       "zh": "渡船，摆渡",
-      "e": "",
+      "e": "⛴️",
       "ipa": "/ˈfɛri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "ferry 渡船：载人过河的船。"
      },
      {
       "w": "passport",
       "zh": "护照",
       "e": "🛂",
       "ipa": "/ˈpæˌspɔrt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "luggage",
       "zh": "行李",
       "e": "",
       "ipa": "/ˈləgəʤ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "tunnel",
       "zh": "隧道，地道",
-      "e": "",
+      "e": "🚇",
       "ipa": "/ˈtənəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "tunnel 来自法语 tonnel（桶）——隧道就是「桶形的」通道"
      },
      {
       "w": "tram",
       "zh": "<英>有轨电车",
-      "e": "",
+      "e": "🚋",
       "ipa": "/træm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "tram 有轨电车：track 轨道 + am。"
      },
      {
       "w": "tour guide",
       "zh": "导游",
-      "e": "",
+      "e": "🧭",
       "ipa": "/tʊr gaɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "tour 旅行 + guide 向导：导游。"
      },
      {
       "w": "guide book",
       "zh": "指南书，旅行指南",
-      "e": "",
+      "e": "📖",
       "ipa": "/gaɪd bʊk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "guide 引导 + book 书：旅行指南。"
      },
      {
       "w": "backpacker",
       "zh": "背包旅行者，背包客",
-      "e": "",
+      "e": "🎒",
       "ipa": "/ˈbækˌpækər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "back 背 + pack 包 + er 人：背包客。"
      },
      {
       "w": "waiting room",
       "zh": "等候室，候诊室",
-      "e": "",
+      "e": "🪑",
       "ipa": "/ˈweɪtɪŋ rum/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "wait 等待 + room 房间：候车室、候诊室。"
      }
     ],
     "sentences": [
@@ -9293,65 +11000,81 @@ const POWERUP_LEVELS = [
      {
       "w": "certificate",
       "zh": "证明，证书",
-      "e": "",
+      "e": "📜",
       "ipa": "/sərˈtɪfɪkət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "cert 确定 + ificate：证明你学会了的证书。"
      },
      {
       "w": "instructions",
       "zh": "用法说明，操作指南",
-      "e": "",
+      "e": "📋",
       "ipa": "/ˌɪnˈstrəkʃənz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "instruct（指导）+ -ion + s：指示"
      },
      {
       "w": "essay",
       "zh": "短文，论说文",
-      "e": "",
+      "e": "✍️",
       "ipa": "/ɛˈseɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "essay 短文：考试里写的一篇文章。"
      },
      {
       "w": "information",
       "zh": "消息，资料，情报",
-      "e": "",
+      "e": "ℹ️",
       "ipa": "/ˌɪnˌfɔrˈmeɪʃən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "inform（告知）+ ation——告知你的东西 = 信息（不可数）"
      },
      {
       "w": "level",
-      "zh": "数量，程度",
-      "e": "",
+      "zh": "水平",
+      "e": "📊",
       "ipa": "/ˈlɛvəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "level 水平、等级：一层一层往上。"
      },
      {
       "w": "mark",
-      "zh": "痕迹，污点",
-      "e": "",
+      "zh": "分数",
+      "e": "✅",
       "ipa": "/mɑrk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "mark 分数；也指“记号”，老师打在试卷上的记号就是分数。"
      },
      {
       "w": "project",
       "zh": "项目，计划",
-      "e": "",
+      "e": "📐",
       "ipa": "/prɑˈʤɛkt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "pro（向前）+ ject（投）——向前推进的事 = 项目"
      },
      {
       "w": "term",
       "zh": "学期",
-      "e": "",
+      "e": "📅",
       "ipa": "/tərm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "test",
       "zh": "测验",
       "e": "",
       "ipa": "/tɛst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      }
     ],
     "sentences": [
@@ -9388,149 +11111,189 @@ const POWERUP_LEVELS = [
      {
       "w": "architect",
       "zh": "建筑师",
-      "e": "",
+      "e": "🏗️",
       "ipa": "/ˈɑrkəˌtɛkt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "archi-（主要的）+ tect（建造者）：主要的建造者 = 建筑师"
      },
      {
       "w": "programmer",
       "zh": "程序员，程序设计员",
-      "e": "",
+      "e": "💻",
       "ipa": "/ˈproʊˌgræmər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "program 程序 + er 人：程序员。"
      },
      {
       "w": "postal worker",
       "zh": "邮递员",
-      "e": "",
+      "e": "📮",
       "ipa": "/ˈpoʊstəl ˈwərkər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "postal 邮政的 + worker 工作人员。"
      },
      {
       "w": "hairdresser",
       "zh": "美发师，理发师",
-      "e": "",
+      "e": "💇",
       "ipa": "/ˈhɛrˌdrɛsər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "hair 头发 + dresser 整理的人：理发师。"
      },
      {
       "w": "actor",
       "zh": "演员",
-      "e": "",
+      "e": "🎭",
       "ipa": "/ˈæktər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "act 表演 + or 人：演员。"
      },
      {
       "w": "librarian",
       "zh": "图书馆馆长，图书馆管理员",
-      "e": "",
+      "e": "📚",
       "ipa": "/laɪˈbrɛˌriən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "library 图书馆 + an 人：图书管理员。"
      },
      {
       "w": "scientist",
       "zh": "科学家",
       "e": "🔬",
       "ipa": "/ˈsaɪəntɪst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "sailor",
       "zh": "水手",
       "e": "⚓",
       "ipa": "/ˈseɪlər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "publisher",
       "zh": "出版者，出版商，出版社",
-      "e": "",
+      "e": "📖",
       "ipa": "/ˈpəblɪʃər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "publish 出版 + er 人：出版商。"
      },
      {
       "w": "politician",
       "zh": "从政者，政治家",
-      "e": "",
+      "e": "🏛️",
       "ipa": "/ˌpɑləˈtɪʃən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "politics 政治 + ian 人：政治家。"
      },
      {
       "w": "full-time",
       "zh": "全职的，全日制的，专职的",
-      "e": "",
+      "e": "🕘",
       "ipa": "/ˈfʊlˌtaɪm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "full 满的 + time 时间：全职的。"
      },
      {
       "w": "part-time",
       "zh": "兼职的，非全日制的，部分时间的",
-      "e": "",
+      "e": "⏱️",
       "ipa": "/ˈpɑrtˈtaɪm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "part 部分 + time 时间：兼职的。"
      },
      {
       "w": "unemployed",
       "zh": "未被雇用的，失业的",
-      "e": "",
+      "e": "🔍",
       "ipa": "/ˌənɛmˈplɔɪd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "un 不 + employ 雇用 + ed：失业的。"
      },
      {
       "w": "colleague",
       "zh": "同事，同僚",
-      "e": "",
+      "e": "👥",
       "ipa": "/ˈkɑlig/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "col 一起 + league 联盟：同事。"
      },
      {
       "w": "earn",
       "zh": "赚得，挣钱",
-      "e": "",
+      "e": "💰",
       "ipa": "/ərn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "earn 挣钱：earn money 赚钱。"
      },
      {
       "w": "quit",
       "zh": "<美，非正式>停止，戒掉",
-      "e": "",
+      "e": "🚪",
       "ipa": "/kwɪt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "quit 停止、辞职：quiet 安静——quit 工作，安静离开。"
      },
      {
       "w": "career",
       "zh": "职业，事业",
-      "e": "",
+      "e": "🚀",
       "ipa": "/kərɪr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "career 职业生涯：和 car 车没关系，是“一路跑过来的路”。"
      },
      {
       "w": "salary",
       "zh": "薪金，薪水",
-      "e": "",
+      "e": "💴",
       "ipa": "/ˈsæləri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "salary 薪水：古罗马用 salt 盐发工资，salary 和 salt 同源。"
      },
      {
       "w": "boss",
       "zh": "上司，领导，领班",
-      "e": "",
+      "e": "👔",
       "ipa": "/bɑs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "boss 老板：说话算数的人。"
      },
      {
       "w": "retire",
       "zh": "退职，退休",
-      "e": "",
+      "e": "🛋️",
       "ipa": "/riˈtaɪr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "re 回 + tire 疲倦：累了就退休。"
      },
      {
       "w": "staff",
       "zh": "全体员工，全体雇员",
-      "e": "",
+      "e": "👨‍💼",
       "ipa": "/stæf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "staff 全体员工：一根“杆”上站着的都是人。"
      }
     ],
     "sentences": [
@@ -9568,85 +11331,126 @@ const POWERUP_LEVELS = [
       "w": "computer",
       "zh": "电脑",
       "e": "💻",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/kəmˈpjutər/",
+      "pu": 1
      },
      {
       "w": "screen",
       "zh": "屏幕",
       "e": "🖥️",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/skrin/",
+      "pu": 1
      },
      {
       "w": "video",
       "zh": "视频",
       "e": "📹",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈvɪdioʊ/",
+      "pu": 1
      },
      {
       "w": "magazine",
       "zh": "杂志",
       "e": "📔",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈmægəˌzin/",
+      "pu": 1
      },
      {
       "w": "environment",
       "zh": "环境",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ɪnˈvaɪrənmənt/",
+      "pu": 1
      },
      {
       "w": "recycle",
       "zh": "回收利用",
       "e": "♻️",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/riˈsaɪkəl/",
+      "pu": 1
      },
      {
       "w": "energy",
       "zh": "能源",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "ipa": "/ˈɛnərʤi/",
+      "pu": 1
      },
      {
       "w": "fresh",
       "zh": "新鲜的",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "ipa": "/frɛʃ/",
+      "pu": 1
      },
      {
       "w": "history",
       "zh": "历史",
       "e": "📜",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "ipa": "/ˈhɪstri/",
+      "pu": 1
      },
      {
       "w": "future",
       "zh": "未来",
       "e": "🚀",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/fˈjuʧər/",
+      "pu": 1
      },
      {
       "w": "continue",
       "zh": "继续",
       "e": "⏭️",
-      "reuse": true
+      "reuse": true,
+      "pos": "v",
+      "ipa": "/kənˈtɪnju/",
+      "pu": 1
      },
      {
       "w": "change",
       "zh": "改变",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "v",
+      "pu": 1
      },
      {
       "w": "become",
       "zh": "变成",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "v",
+      "ipa": "/bɪˈkəm/",
+      "pu": 1
      },
      {
       "w": "grow",
       "zh": "生长",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "v",
+      "ipa": "/groʊ/",
+      "pu": 1
      }
     ]
    },
@@ -9671,140 +11475,174 @@ const POWERUP_LEVELS = [
       "zh": "黄瓜",
       "e": "🥒",
       "ipa": "/ˈkjukəmbər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "pear",
       "zh": "梨",
       "e": "🍐",
       "ipa": "/pɛr/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "spinach",
       "zh": "菠菜",
-      "e": "",
+      "e": "🥬",
       "ipa": "/ˈspɪnəʧ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "spinach 菠菜：绿叶菜，补铁。"
      },
      {
       "w": "rice",
       "zh": "米饭",
       "e": "🍚",
       "ipa": "/raɪs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "cream",
       "zh": "奶油，乳脂",
-      "e": "",
+      "e": "🥛",
       "ipa": "/krim/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "cream 来自古法语 cresme（油脂，源自晚期拉丁「涂的油」）——cream 就是「涂的」东西"
      },
      {
       "w": "interrupt",
       "zh": "打断，打扰",
-      "e": "",
+      "e": "⛔",
       "ipa": "/ˌɪntərˈəpt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "inter 在中间 + rupt 断：把话从中间打断。"
      },
      {
       "w": "starter",
-      "zh": "参赛人，参赛的马",
-      "e": "",
+      "zh": "开胃菜",
+      "e": "🥗",
       "ipa": "/ˈstɑrtər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "start 开始 + er：开胃菜，一顿饭的“开始”。"
      },
      {
       "w": "main course",
       "zh": "主菜",
-      "e": "",
+      "e": "🍲",
       "ipa": "/meɪn kɔrs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "main 主要的 + course 一道菜：主菜。"
      },
      {
       "w": "tuna",
       "zh": "金枪鱼",
-      "e": "",
+      "e": "🐟",
       "ipa": "/ˈtunə/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "tuna 金枪鱼：一种大海鱼。"
      },
      {
       "w": "claim",
       "zh": "声称，断言",
-      "e": "",
+      "e": "📣",
       "ipa": "/kleɪm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "claim 声称：大声说出来。"
      },
      {
       "w": "demand",
       "zh": "强烈要求",
-      "e": "",
+      "e": "📢",
       "ipa": "/dɪˈmænd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "demand 强烈要求：de + mand 命令。"
      },
      {
       "w": "dessert",
       "zh": "甜点",
-      "e": "",
+      "e": "🍰",
       "ipa": "/dɪˈzərt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "dessert 来自法语 desservir（收拾桌子）——dessert 是「收拾完桌子后上的」甜点"
      },
      {
       "w": "scream",
       "zh": "尖叫",
-      "e": "",
+      "e": "😱",
       "ipa": "/skrim/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "scream 是拟声词（尖叫的声音）"
      },
      {
       "w": "complain",
       "zh": "诉说",
-      "e": "",
+      "e": "😤",
       "ipa": "/kəmˈpleɪn/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "com + plain 抱怨：plain 有“诉说”的意思。"
      },
      {
       "w": "whisper",
       "zh": "耳语，低语，小声说",
-      "e": "",
+      "e": "🤫",
       "ipa": "/hˈwɪspər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "whisper 是拟声词（嘘嘘声）"
      },
      {
       "w": "suggest",
       "zh": "建议",
       "e": "",
       "ipa": "/səˈʤɛst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "curry",
       "zh": "咖喱菜肴",
-      "e": "",
+      "e": "🍛",
       "ipa": "/ˈkəri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "curry 咖喱：印度风味的辣酱菜。"
      },
      {
       "w": "coconut",
       "zh": "椰子",
       "e": "🥥",
       "ipa": "/ˈkoʊkəˌnət/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n"
      },
      {
       "w": "ask",
       "zh": "问",
       "e": "",
       "ipa": "/æsk/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v"
      },
      {
       "w": "reply",
       "zh": "回答，答复",
-      "e": "",
+      "e": "↩️",
       "ipa": "/riˈplaɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "v",
+      "dec": "re 回 + ply 折：把话“折回去”就是回答。"
      }
     ],
     "sentences": [
@@ -9841,121 +11679,155 @@ const POWERUP_LEVELS = [
      {
       "w": "junk food",
       "zh": "垃圾食品",
-      "e": "",
+      "e": "🍔",
       "ipa": "/ʤəŋk fud/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "junk（垃圾）+ food（食物）：垃圾食品"
      },
      {
       "w": "greasy",
       "zh": "沾油脂的，油污的",
-      "e": "",
+      "e": "🫒",
       "ipa": "/ˈgrisi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "grease 油脂 + y：油腻的。"
      },
      {
       "w": "treat myself",
-      "zh": "犒劳自己",
-      "e": "",
+      "zh": "款待自己",
+      "e": "🎁",
       "ipa": "/trit ˌmaɪˈsɛlf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "treat 款待 + myself 我自己：请自己吃顿好的。"
      },
      {
       "w": "convenient",
       "zh": "方便的，便利的",
-      "e": "",
+      "e": "👍",
       "ipa": "/kənˈvinjənt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "con + ven 来 + ient：来得正好就是方便的。"
      },
      {
       "w": "chef",
       "zh": "厨师，主厨",
-      "e": "",
+      "e": "👨‍🍳",
       "ipa": "/ʃɛf/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "chef 来自法语 chef（头儿）——chef 就是「厨房的头儿」。chief 首领同根"
      },
      {
       "w": "tasty",
       "zh": "美味的",
-      "e": "",
+      "e": "😋",
       "ipa": "/ˈteɪsti/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "taste 味道 + y：好吃的。"
      },
      {
       "w": "independent",
       "zh": "自治的，独立的",
-      "e": "",
+      "e": "🦅",
       "ipa": "/ˌɪndɪˈpɛndənt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "in 不 + depend 依靠 + ent：独立的。"
      },
      {
       "w": "nutrition",
       "zh": "营养，滋养",
-      "e": "",
+      "e": "🥗",
       "ipa": "/nuˈtrɪʃən/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "nutri 营养 + tion：营养。"
      },
      {
       "w": "table manners",
       "zh": "餐桌礼仪",
-      "e": "",
+      "e": "🍽️",
       "ipa": "/ˈteɪbəl ˈmænərz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "table 餐桌 + manners 礼貌：餐桌礼仪。"
      },
      {
       "w": "savoury",
-      "zh": "咸味的，辛辣的",
-      "e": "",
+      "zh": "咸味的",
+      "e": "🧂",
       "ipa": "/ˈseɪvəri/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "savour 味道 + y：咸香的、可口的。"
      },
      {
       "w": "dessert",
       "zh": "甜点",
-      "e": "",
+      "e": "🍰",
       "ipa": "/dɪˈzərt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "dessert 来自法语 desservir（收拾桌子）——dessert 是「收拾完桌子后上的」甜点"
      },
      {
       "w": "main course",
       "zh": "主菜",
-      "e": "",
+      "e": "🍲",
       "ipa": "/meɪn kɔrs/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "main 主要的 + course 一道菜：主菜。"
      },
      {
       "w": "starter",
-      "zh": "参赛人，参赛的马",
-      "e": "",
+      "zh": "开胃菜",
+      "e": "🥗",
       "ipa": "/ˈstɑrtər/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "start 开始 + er：开胃菜，一顿饭的“开始”。"
      },
      {
       "w": "creamy",
       "zh": "含奶油的，含油脂的",
-      "e": "",
+      "e": "🥛",
       "ipa": "/ˈkrimi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "cream 奶油 + y：奶油般的。"
      },
      {
       "w": "cuisine",
       "zh": "烹饪，风味",
-      "e": "",
+      "e": "👨‍🍳",
       "ipa": "/kwɪˈzin/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "cuisine 烹饪、菜系：法语借词，读 /kwɪˈziːn/。"
      },
      {
       "w": "ingredients",
       "zh": "原料，配料，成分",
-      "e": "",
+      "e": "🧾",
       "ipa": "/ˌɪnˈgridiənts/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "ingred 进入 + ients：放进菜里的东西就是配料。"
      },
      {
       "w": "recipe",
       "zh": "烹饪法，食谱",
-      "e": "",
+      "e": "📋",
       "ipa": "/ˈrɛsəpi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "recipe 来自拉丁 recipere（拿）——recipe 就是「拿来做」的方子 = 食谱"
      }
     ],
     "sentences": [
@@ -9992,107 +11864,133 @@ const POWERUP_LEVELS = [
      {
       "w": "freezing",
       "zh": "极冷的",
-      "e": "",
+      "e": "🥶",
       "ipa": "/ˈfrizɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "freeze 冻 + ing：冻僵的。"
      },
      {
       "w": "snowy",
       "zh": "下雪的",
       "e": "🌨️",
       "ipa": "/snoʊi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "icy",
       "zh": "冰冷的",
-      "e": "",
+      "e": "🧊",
       "ipa": "/ˈaɪsi/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "ice 冰 + y：冰冷的。"
      },
      {
       "w": "dry",
       "zh": "干的",
       "e": "🏜️",
       "ipa": "/draɪ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "mild",
       "zh": "不严重的，轻微的",
-      "e": "",
+      "e": "🌤️",
       "ipa": "/maɪld/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "mild 温和的：天气不冷不热。"
      },
      {
       "w": "wet",
       "zh": "湿的",
       "e": "💦",
       "ipa": "/wɛt/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "humid",
       "zh": "潮湿的，湿热的",
-      "e": "",
+      "e": "💧",
       "ipa": "/ˈhjuməd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "humid 潮湿的：空气里水多。"
      },
      {
       "w": "cool",
       "zh": "凉爽",
       "e": "",
       "ipa": "/kul/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj"
      },
      {
       "w": "typical",
       "zh": "典型的，有代表性的",
-      "e": "",
+      "e": "✅",
       "ipa": "/ˈtɪpəkəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "adj",
+      "dec": "type 类型 + ical：典型的。"
      },
      {
       "w": "weather forecast",
       "zh": "天气预报，天气预测",
-      "e": "",
+      "e": "📺",
       "ipa": "/ˈwɛðər ˈfɔrˌkæst/",
-      "pu": 1
+      "pu": 1,
+      "pos": "phrase",
+      "dec": "weather 天气 + forecast 预报：天气预报。"
      },
      {
       "w": "thunderstorm",
       "zh": "雷雨，雷暴，雷雨交加",
-      "e": "",
+      "e": "⛈️",
       "ipa": "/ˈθəndərˌstɔrm/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "thunder 雷 + storm 暴风雨：雷暴。"
      },
      {
       "w": "lightning",
       "zh": "闪电",
-      "e": "",
+      "e": "⚡",
       "ipa": "/ˈlaɪtnɪŋ/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "lightning 闪电：light 光 + ning。"
      },
      {
       "w": "blizzard",
       "zh": "暴风雪",
-      "e": "",
+      "e": "❄️",
       "ipa": "/ˈblɪzərd/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "blizzard 暴风雪：风雪极大。"
      },
      {
       "w": "drizzle",
       "zh": "下毛毛雨，下蒙蒙细雨",
-      "e": "",
+      "e": "🌧️",
       "ipa": "/ˈdrɪzəl/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "drizzle 毛毛雨：细细的小雨。"
      },
      {
       "w": "breeze",
       "zh": "微风，和风",
-      "e": "",
+      "e": "🍃",
       "ipa": "/briz/",
-      "pu": 1
+      "pu": 1,
+      "pos": "n",
+      "dec": "breeze 微风：轻轻吹的风。"
      }
     ],
     "sentences": [
@@ -10130,85 +12028,126 @@ const POWERUP_LEVELS = [
       "w": "money",
       "zh": "钱",
       "e": "💰",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "ipa": "/ˈməni/",
+      "pu": 1
      },
      {
       "w": "price",
       "zh": "价格",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/praɪs/",
+      "pu": 1
      },
      {
       "w": "choice",
       "zh": "选择",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ʧɔɪs/",
+      "pu": 1
      },
      {
       "w": "chance",
       "zh": "机会",
-      "e": "",
-      "reuse": true
+      "e": "🎲",
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/tʃæns/",
+      "pu": 1
      },
      {
       "w": "journey",
       "zh": "旅途",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "adj",
+      "ipa": "/ˈʤərni/",
+      "pu": 1
      },
      {
       "w": "culture",
       "zh": "文化",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈkəlʧər/",
+      "pu": 1
      },
      {
       "w": "language",
       "zh": "语言",
-      "e": "",
-      "reuse": true
+      "e": "🗣️",
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈlæŋɡwɪdʒ/",
+      "pu": 1
      },
      {
       "w": "foreign",
       "zh": "外国的",
-      "e": "",
-      "reuse": true
+      "e": "🌍",
+      "reuse": true,
+      "pos": "adj",
+      "ipa": "/ˈfɔːrən/",
+      "pu": 1
      },
      {
       "w": "abroad",
       "zh": "国外",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/əˈbrɔd/",
+      "pu": 1
      },
      {
       "w": "explain",
       "zh": "解释",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "v",
+      "ipa": "/ɪkˈspleɪn/",
+      "pu": 1
      },
      {
       "w": "success",
       "zh": "成功",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/səkˈsɛs/",
+      "pu": 1
      },
      {
       "w": "review",
       "zh": "复习",
       "e": "",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "pu": 1
      },
      {
       "w": "believe",
       "zh": "相信",
-      "e": "",
-      "reuse": true
+      "e": "🙏",
+      "reuse": true,
+      "pos": "v",
+      "ipa": "/bɪˈliːv/",
+      "pu": 1
      },
      {
       "w": "practice",
       "zh": "练习",
       "e": "🔁",
-      "reuse": true
+      "reuse": true,
+      "pos": "n",
+      "ipa": "/ˈpræktɪs/",
+      "pu": 1
      }
     ]
    }
