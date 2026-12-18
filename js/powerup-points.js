@@ -2705,7 +2705,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：比赛 · 音乐与节日。本单元要会读会认的 23 个词：team 团队、score 得分、match 比赛、prize 奖品、volleyball 排球运动、stadium 体育场、puzzle 拼图、quiz 问答比赛、chess 国际象棋、race 比赛、winner 获胜者、concert 音乐会、drum 鼓、festival 节日、flag 旗帜、instruments 仪器、musician 音乐家、pop 流行音乐的、rock 岩石、stage 舞台、tune 曲调、violin 小提琴、whistle 哨子。",
+    "kid": "教材话题：比赛 · 音乐与节日。本单元要会读会认的 23 个词：team 团队、score 得分、match 比赛、prize 奖品、volleyball 排球运动、stadium 体育场、puzzle 拼图、quiz 问答比赛、chess 国际象棋、race 比赛、winner 获胜者、concert 音乐会、drum 鼓、festival 节日、flag 旗帜、instruments 乐器、musician 音乐家、pop 流行音乐的、rock 摇滚乐、stage 舞台、tune 曲调、violin 小提琴、whistle 哨子。",
     "tip": "会读、会认、会说",
     "en": "team",
     "zh": "团队"
@@ -3067,7 +3067,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：家中物品 · 描写物品的形容词。本单元要会读会认的 28 个词：brush 画笔、comb 梳子、fridge 冰箱、gate 大门、key 钥匙、oven 烤炉、shampoo 洗发剂、shelf 搁板、soap 香皂、telephone 电话通讯系统、toilet 抽水马桶、broken 损坏的、cheap 便宜的、empty 空的、expensive 昂贵的、full 饱的、sink 水槽、ceiling 天花板、microwave 微波炉、towel 毛巾、blanket 毯子、floor 地板、pillow 枕头、toothbrush 牙刷、toothpaste 牙膏、mirror 镜子、bedroom 卧室、roof 屋顶。",
+    "kid": "教材话题：家中物品 · 描写物品的形容词。本单元要会读会认的 28 个词：brush 画笔、comb 梳子、fridge 冰箱、gate 大门、key 钥匙、oven 烤炉、shampoo 洗发剂、shelf 搁板、soap 香皂、telephone 电话、toilet 马桶、broken 损坏的、cheap 便宜的、empty 空的、expensive 昂贵的、full 饱的、sink 水槽、ceiling 天花板、microwave 微波炉、towel 毛巾、blanket 毯子、floor 地板、pillow 枕头、toothbrush 牙刷、toothpaste 牙膏、mirror 镜子、bedroom 卧室、roof 屋顶。",
     "tip": "会读、会认、会说",
     "en": "brush",
     "zh": "画笔"
@@ -3211,7 +3211,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：三餐与零食 · 烹饪。本单元要会读会认的 20 个词：delicious 美味的、fork 叉子、knife 刀、olives 橄榄、pepper 辣椒、piece 块、pizza 比萨饼、salt 盐、snacks 零食、spoon 勺子、bake 烘烤、biscuit 饼干、butter 黄油、cooker 炊具、egg 鸡蛋、flour 面粉、honey 蜂蜜、jam 果酱、sugar 食糖、wash up 用肥皂和水洗手/洗脸。",
+    "kid": "教材话题：三餐与零食 · 烹饪。本单元要会读会认的 20 个词：delicious 美味的、fork 叉子、knife 刀、olives 橄榄、pepper 辣椒、piece 块、pizza 比萨饼、salt 盐、snacks 零食、spoon 勺子、bake 烘烤、biscuit 饼干、butter 黄油、cooker 炊具、egg 鸡蛋、flour 面粉、honey 蜂蜜、jam 果酱、sugar 食糖、wash up 洗碗。",
     "tip": "会读、会认、会说",
     "en": "delicious",
     "zh": "美味的"
@@ -3394,7 +3394,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：科技 · 使用电脑的动词。本单元要会读会认的 18 个词：hardware 硬件、software 软件、mouse 老鼠、keyboard 键盘、mobile phone 移动电话、program 节目、click 点击、email 电子邮件、download 下载、chat 闲聊、text 课文、upload 上载、install 安装、turn on 打开、turn off 关闭、screen 屏幕、laptop 膝上型计算机、printer 打印机。",
+    "kid": "教材话题：科技 · 使用电脑的动词。本单元要会读会认的 18 个词：hardware 硬件、software 软件、mouse 鼠标、keyboard 键盘、mobile phone 移动电话、program 程序、click 点击、email 电子邮件、download 下载、chat 闲聊、text 发短信、upload 上载、install 安装、turn on 打开、turn off 关闭、screen 屏幕、laptop 笔记本电脑、printer 打印机。",
     "tip": "会读、会认、会说",
     "en": "hardware",
     "zh": "硬件"
@@ -3466,7 +3466,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：运动 · 运动动作、人物与装备。本单元要会读会认的 22 个词：cricket 板球、diving 跳水、boxing 拳击、rugby 英式橄榄球、athletics 田径运动、cycling 骑自行车、golf 高尔夫、ice-hockey 冰球、water-skiing 滑水运动、surfing 冲浪运动、gymnastics 体操、coach 教练、training 训练、court 球场、cyclist 骑自行车的人、helmet 头盔、surfboard 冲浪板、goal 目标、hitting 击中、net 网、racket 球拍、track 跑道。",
+    "kid": "教材话题：运动 · 运动动作、人物与装备。本单元要会读会认的 22 个词：cricket 板球、diving 跳水、boxing 拳击、rugby 英式橄榄球、athletics 田径运动、cycling 骑自行车、golf 高尔夫、ice-hockey 冰球、water-skiing 滑水运动、surfing 冲浪运动、gymnastics 体操、coach 教练、training 训练、court 球场、cyclist 骑自行车的人、helmet 头盔、surfboard 冲浪板、goal 球门、hitting 击中、net 网、racket 球拍、track 跑道。",
     "tip": "会读、会认、会说",
     "en": "cricket",
     "zh": "板球"
@@ -3575,7 +3575,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：事故与疾病 · 健康与医药。本单元要会读会认的 18 个词：patient 耐心的、ankle 脚踝、heart 心形、injury 伤、painful 疼痛的、appointment 预约、bandage 绷带、pills 药丸、prescription 处方、operation 手术、cough 咳嗽、cold 冷、temperature 温度、toothache 牙痛、headache 头疼、stomach-ache 胃痛、sore throat 喉咙痛、medicine 药。",
+    "kid": "教材话题：事故与疾病 · 健康与医药。本单元要会读会认的 18 个词：patient 耐心的、ankle 脚踝、heart 心脏、injury 伤、painful 疼痛的、appointment 预约、bandage 绷带、pills 药丸、prescription 处方、operation 手术、cough 咳嗽、cold 冷、temperature 温度、toothache 牙痛、headache 头疼、stomach-ache 胃痛、sore throat 喉咙痛、medicine 药。",
     "tip": "会读、会认、会说",
     "en": "patient",
     "zh": "耐心的"
@@ -3647,7 +3647,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：烹饪食材 · 烹饪动作与装备。本单元要会读会认的 20 个词：broccoli 花茎甘蓝、oil 燃油、garlic 大蒜、lamb 羔羊、herbs 香草、steak 肉排、fruit 水果、vegetables 蔬菜、sauce 酱、carrot 胡萝卜、roast 炙、boil 沸腾、slice 薄片、melt 熔化、dessert 甜点、calcium 钙、protein 蛋白质、vitamin A 维生素 A、carbohydrates 碳水化合物、fibre 纤维素。",
+    "kid": "教材话题：烹饪食材 · 烹饪动作与装备。本单元要会读会认的 20 个词：broccoli 花茎甘蓝、oil 油、garlic 大蒜、lamb 羊肉、herbs 香草、steak 肉排、fruit 水果、vegetables 蔬菜、sauce 酱、carrot 胡萝卜、roast 炙、boil 沸腾、slice 薄片、melt 熔化、dessert 甜点、calcium 钙、protein 蛋白质、vitamin A 维生素 A、carbohydrates 碳水化合物、fibre 纤维素。",
     "tip": "会读、会认、会说",
     "en": "broccoli",
     "zh": "花茎甘蓝，西兰花菜"
@@ -4083,7 +4083,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：音乐 · 描写性格的形容词。本单元要会读会认的 29 个词：pounds 英镑、shop assistant 店员、euros 欧元、change 改变、price 价格、cost 花费、return 归还、sell 卖、spend 花费、exchange 交换、sale 出售、for sale 待售、reduce 减少、second-hand 旧的、damage 损坏、reasonable 有道理的、interested 感兴趣的、afraid 害怕的、proud 自豪的、keen 渴望的、famous 著名的、review 复习、recording 录音、stage 舞台、spectacular 壮观的、string 线、upset 使心烦意乱、bossy 好指挥人的、reliable 可靠的。",
+    "kid": "教材话题：音乐 · 描写性格的形容词。本单元要会读会认的 29 个词：pounds 英镑、shop assistant 店员、euros 欧元、change 零钱、price 价格、cost 花费、return 归还、sell 卖、spend 花费、exchange 交换、sale 出售、for sale 待售、reduce 减少、second-hand 旧的、damage 损坏、reasonable 有道理的、interested 感兴趣的、afraid 害怕的、proud 自豪的、keen 渴望的、famous 著名的、review 复习、recording 录音、stage 舞台、spectacular 壮观的、string 线、upset 使心烦意乱、bossy 好指挥人的、reliable 可靠的。",
     "tip": "会读、会认、会说",
     "en": "pounds",
     "zh": "英镑"
@@ -4336,7 +4336,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：乘飞机旅行 · 周边出行。本单元要会读会认的 24 个词：airport 机场、boarding pass 登机牌、check-in 办理登机/入住等手续、departures 出发、arrivals 到达、duty-free 免税的、gate 大门、take off 起飞、land 陆地、exchange rate 汇率、announcement 广播通知、security 安检、hot air balloon 热气球、airship 飞艇、spaceport 宇航中心、ferry 渡船、passport 护照、luggage 行李、tunnel 隧道、tram 有轨电车（英式）、tour guide 导游、guide book 指南书、backpacker 背包旅行者、waiting room 等候室。",
+    "kid": "教材话题：乘飞机旅行 · 周边出行。本单元要会读会认的 24 个词：airport 机场、boarding pass 登机牌、check-in 办理登机/入住等手续、departures 出发、arrivals 到达、duty-free 免税的、gate 登机口、take off 起飞、land 降落、exchange rate 汇率、announcement 广播通知、security 安检、hot air balloon 热气球、airship 飞艇、spaceport 宇航中心、ferry 渡船、passport 护照、luggage 行李、tunnel 隧道、tram 有轨电车（英式）、tour guide 导游、guide book 指南书、backpacker 背包旅行者、waiting room 等候室。",
     "tip": "会读、会认、会说",
     "en": "airport",
     "zh": "机场"

@@ -1,4 +1,4 @@
 {
- "build": "2026-12-18.3",
- "note": "2026-12-18.3 · PU 词条词性/释义修正 + 词汇卡净化 + 挑战卡补口诀：修正 130 个词的词性（后缀启发式误判：boy/bed/train/cook/hello/because 等）；修正 metal/bake/return/take off/underground/boarding pass 等 19 条释义；37 张本单元词汇卡改用干净主释义；20 张挑战卡补 tip，全部 665 卡 tip 无空。"
+ "build": "2026-12-18.4",
+ "note": "2026-12-18.4 · PU 多义词按单元语境修正：30 个单元级释义（lift 电梯、goal 球门、mouse 鼠标、program 程序、fall 跌落、square 广场、view 风景、wash up 洗碗、board 黑板、glass 玻璃杯、cold 感冒、体温等）+ 全局 5 条（laptop 笔记本电脑、photographer 摄影师、timetable 课程表、telephone 电话、toilet 马桶/厕所），词性 8 条 + 记忆法 21 条同步改，词汇卡随之更新。"
 }

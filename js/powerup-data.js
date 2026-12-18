@@ -261,7 +261,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "board",
-      "zh": "木板",
+      "zh": "黑板；木板",
       "e": "🪧",
       "ipa": "/bɔrd/",
       "pu": 1,
@@ -582,7 +582,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "chicken",
-      "zh": "鸡肉",
+      "zh": "鸡，小鸡",
       "e": "🍗",
       "ipa": "/ˈtʃɪkən/",
       "pu": 1,
@@ -962,7 +962,8 @@ const POWERUP_LEVELS = [
       "e": "🐭",
       "ipa": "/maʊs/",
       "pu": 1,
-      "pos": "n"
+      "pos": "n",
+      "dec": "mouse 老鼠（复数 mice）；电脑上的“鼠标”也叫 mouse——拖着一条长尾巴。"
      },
      {
       "w": "radio",
@@ -1761,7 +1762,8 @@ const POWERUP_LEVELS = [
       "e": "🪨",
       "ipa": "/rɑk/",
       "pu": 1,
-      "pos": "n"
+      "pos": "n",
+      "dec": "rock 岩石：ck 发 /k/；摇滚乐也叫 rock——像石头一样有劲的音乐。"
      },
      {
       "w": "tractor",
@@ -1783,7 +1785,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "get up",
-      "zh": "起立，站起身来",
+      "zh": "起床",
       "e": "⏰",
       "ipa": "/ɡet ˈʌp/",
       "pu": 1,
@@ -2039,12 +2041,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "timetable",
-      "zh": "时刻表",
+      "zh": "课程表",
       "e": "🗓️",
       "ipa": "/ˈtaɪmteɪbəl/",
       "pu": 1,
       "pos": "n",
-      "dec": "time 时间 + table 表格：时刻表。"
+      "dec": "time 时间 + table 表格：课程表——一周上什么课，看这张表。"
      },
      {
       "w": "favorite",
@@ -2282,7 +2284,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "short hair",
-      "zh": "短毛",
+      "zh": "短发",
       "e": "💇",
       "ipa": "/ˈʃɔrt ˈher/",
       "pu": 1,
@@ -2495,12 +2497,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "lift",
-      "zh": "提起，举起",
+      "zh": "电梯",
       "e": "🛗",
       "ipa": "/lɪft/",
       "pu": 1,
-      "pos": "v",
-      "dec": "lift 来自古英语 lyftan（举起）"
+      "pos": "n",
+      "dec": "lift 电梯（英式说法，美式说 elevator）：按按钮，门开了；lift 也作动词“举起”。"
      },
      {
       "w": "balcony",
@@ -2699,11 +2701,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "fall",
-      "zh": "秋天(美式)",
+      "zh": "跌落，摔倒",
       "e": "🍂",
       "ipa": "/fɔl/",
       "pu": 1,
-      "pos": "n"
+      "pos": "v",
+      "dec": "fall 落下、跌倒：fall down 摔倒；美式也说 fall 是秋天（英式是 autumn）。"
      },
      {
       "w": "move",
@@ -2811,7 +2814,8 @@ const POWERUP_LEVELS = [
       "e": "🥶",
       "ipa": "/koʊld/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "adj",
+      "dec": "cold 冷（和 gel- 冻同源）；感冒也说 a cold：I have a cold. 我感冒了。"
      },
      {
       "w": "rain",
@@ -2991,7 +2995,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "glass",
-      "zh": "玻璃",
+      "zh": "玻璃杯",
       "e": "🥛",
       "ipa": "/glæs/",
       "pu": 1,
@@ -3095,7 +3099,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "drop",
-      "zh": "投，丢",
+      "zh": "掉落，放下",
       "e": "💧",
       "ipa": "/drɑp/",
       "pu": 1,
@@ -3215,11 +3219,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "square",
-      "zh": "正方形",
+      "zh": "广场",
       "e": "🟥",
       "ipa": "/skwer/",
       "pu": 1,
-      "pos": "n"
+      "pos": "n",
+      "dec": "square = ex-（完全）+ quadr-（四）：四四方方 → 正方形；城市里的 square 是广场。"
      },
      {
       "w": "cafe",
@@ -3473,7 +3478,8 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/tekst/",
       "pu": 1,
-      "pos": "n"
+      "pos": "n",
+      "dec": "text 课文、正文；手机上的 text 是“发短信”：text me 给我发条短信。"
      },
      {
       "w": "email",
@@ -4022,7 +4028,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "glass",
-      "zh": "玻璃",
+      "zh": "玻璃杯",
       "e": "🥛",
       "ipa": "/glæs/",
       "pu": 1,
@@ -4210,11 +4216,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "cold",
-      "zh": "冷",
+      "zh": "感冒",
       "e": "🥶",
       "ipa": "/koʊld/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n",
+      "dec": "cold 冷（和 gel- 冻同源）；感冒也说 a cold：I have a cold. 我感冒了。"
      },
      {
       "w": "stomach",
@@ -4253,11 +4260,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "temperature",
-      "zh": "温度",
+      "zh": "体温",
       "e": "",
       "ipa": "/ˈtemprətʃər/",
       "pu": 1,
-      "pos": "n"
+      "pos": "n",
+      "dec": "temperature 来自 temper（调和）——冷热调和出来的温度；量体温说 take your temperature。"
      },
      {
       "w": "toe",
@@ -4337,7 +4345,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "back",
-      "zh": "后面",
+      "zh": "背部；后面",
       "e": "⏪",
       "ipa": "/bæk/",
       "pu": 1,
@@ -4796,12 +4804,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "break",
-      "zh": "打破，折断",
+      "zh": "课间休息",
       "e": "💔",
       "ipa": "/breɪk/",
       "pu": 1,
-      "pos": "v",
-      "dec": "break 打破：breakfast 早餐 = break 打破 + fast 禁食。"
+      "pos": "n",
+      "dec": "break 打破身体 → 休息：breakfast = break + fast；学校里 break 是课间休息。"
      },
      {
       "w": "geography",
@@ -4822,11 +4830,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "IT",
-      "zh": "它",
+      "zh": "信息技术",
       "e": "",
       "ipa": "/ɪt/",
       "pu": 1,
-      "pos": "pron"
+      "pos": "n",
+      "dec": "IT 是 Information Technology 的缩写：信息技术（信息科技）。"
      },
      {
       "w": "language",
@@ -4872,12 +4881,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "timetable",
-      "zh": "时刻表",
+      "zh": "课程表",
       "e": "🗓️",
       "ipa": "/ˈtaɪmteɪbəl/",
       "pu": 1,
       "pos": "n",
-      "dec": "time 时间 + table 表格：时刻表。"
+      "dec": "time 时间 + table 表格：课程表——一周上什么课，看这张表。"
      },
      {
       "w": "app",
@@ -4924,12 +4933,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "laptop",
-      "zh": "膝上型计算机，便携式电脑",
+      "zh": "笔记本电脑",
       "e": "💻",
       "ipa": "/ˈlæptɑp/",
       "pu": 1,
       "pos": "n",
-      "dec": "lap 膝盖 + top 上面：笔记本。"
+      "dec": "lap 膝盖 + top 上面：放在膝盖上的电脑 = 笔记本电脑。"
      },
      {
       "w": "rucksack",
@@ -5030,7 +5039,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "photographer",
-      "zh": "拍照者，摄影师",
+      "zh": "摄影师",
       "e": "📷",
       "ipa": "/fəˈtɑgrəfər/",
       "pu": 1,
@@ -5524,7 +5533,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "view",
-      "zh": "观点，看法",
+      "zh": "风景，景色",
       "e": "🏞️",
       "ipa": "/vju/",
       "pu": 1,
@@ -6256,7 +6265,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "instruments",
-      "zh": "仪器，仪表",
+      "zh": "乐器",
       "e": "🎻",
       "ipa": "/ˈɪnstrəmənts/",
       "pu": 1,
@@ -6283,11 +6292,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "rock",
-      "zh": "岩石",
+      "zh": "摇滚乐",
       "e": "🪨",
       "ipa": "/rɑk/",
       "pu": 1,
-      "pos": "n"
+      "pos": "n",
+      "dec": "rock 岩石：ck 发 /k/；摇滚乐也叫 rock——像石头一样有劲的音乐。"
      },
      {
       "w": "stage",
@@ -7067,6 +7077,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "reuse": true,
       "pos": "n",
+      "dec": "temperature 来自 temper（调和）——冷热调和出来的温度；量体温说 take your temperature。",
       "ipa": "/ˈtemprətʃər/",
       "pu": 1
      },
@@ -7191,7 +7202,7 @@ const POWERUP_LEVELS = [
       "ipa": "/ɡeɪt/",
       "pu": 1,
       "pos": "n",
-      "dec": "gate 登机口：机场的“门”。"
+      "dec": "gate 大门；在机场里就是“登机口”。"
      },
      {
       "w": "key",
@@ -7238,21 +7249,21 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "telephone",
-      "zh": "电话通讯系统",
+      "zh": "电话",
       "e": "☎️",
       "ipa": "/ˈtelɪˌfoʊn/",
       "pu": 1,
       "pos": "n",
-      "dec": "tele 远 + phone 声音：让远处的声音传过来就是电话。"
+      "dec": "tele 远 + phone 声音：让远处的声音传过来 = 电话。"
      },
      {
       "w": "toilet",
-      "zh": "抽水马桶，坐便器",
+      "zh": "马桶；厕所",
       "e": "🚽",
       "ipa": "/ˈtɔɪlət/",
       "pu": 1,
       "pos": "n",
-      "dec": "toilet 厕所——go to the toilet 去洗手间"
+      "dec": "toilet 厕所——go to the toilet 去洗手间。"
      },
      {
       "w": "broken",
@@ -7811,12 +7822,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "wash up",
-      "zh": "用肥皂和水洗手、洗脸",
+      "zh": "洗碗，清洗餐具",
       "e": "🧼",
       "ipa": "/ˈwɑʃ ˈʌp/",
       "pu": 1,
       "pos": "phrase",
-      "dec": "wash 洗 + up 完：饭后把碗洗一洗。"
+      "dec": "wash 洗 + up 完：饭后把碗洗一洗 = 洗碗。"
      }
     ],
     "sentences": [
@@ -8251,11 +8262,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "mouse",
-      "zh": "老鼠",
+      "zh": "鼠标",
       "e": "🐭",
       "ipa": "/maʊs/",
       "pu": 1,
-      "pos": "n"
+      "pos": "n",
+      "dec": "mouse 老鼠（复数 mice）；电脑上的“鼠标”也叫 mouse——拖着一条长尾巴。"
      },
      {
       "w": "keyboard",
@@ -8277,11 +8289,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "program",
-      "zh": "节目",
+      "zh": "程序",
       "e": "🎙️",
       "ipa": "/ˈproʊɡræm/",
       "pu": 1,
-      "pos": "n"
+      "pos": "n",
+      "dec": "program = pro-（前）+ gram（写）——事先写好的一串指令：节目、程序（电脑软件）。"
      },
      {
       "w": "click",
@@ -8320,11 +8333,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "text",
-      "zh": "课文",
+      "zh": "发短信",
       "e": "",
       "ipa": "/tekst/",
       "pu": 1,
-      "pos": "n"
+      "pos": "v",
+      "dec": "text 课文、正文；手机上的 text 是“发短信”：text me 给我发条短信。"
      },
      {
       "w": "upload",
@@ -8372,12 +8386,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "laptop",
-      "zh": "膝上型计算机，便携式电脑",
+      "zh": "笔记本电脑",
       "e": "💻",
       "ipa": "/ˈlæptɑp/",
       "pu": 1,
       "pos": "n",
-      "dec": "lap 膝盖 + top 上面：笔记本。"
+      "dec": "lap 膝盖 + top 上面：放在膝盖上的电脑 = 笔记本电脑。"
      },
      {
       "w": "printer",
@@ -8573,11 +8587,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "goal",
-      "zh": "目标",
+      "zh": "球门；进球",
       "e": "",
       "ipa": "/ɡoʊl/",
       "pu": 1,
-      "pos": "n"
+      "pos": "n",
+      "dec": "goal 原是“终点线”：目标；球场上的 goal 是球门，score a goal 进一球。"
      },
      {
       "w": "hitting",
@@ -8810,7 +8825,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "heart",
-      "zh": "心形",
+      "zh": "心脏；心",
       "e": "💖",
       "ipa": "/hɑrt/",
       "pu": 1,
@@ -8894,7 +8909,8 @@ const POWERUP_LEVELS = [
       "e": "🥶",
       "ipa": "/koʊld/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "adj",
+      "dec": "cold 冷（和 gel- 冻同源）；感冒也说 a cold：I have a cold. 我感冒了。"
      },
      {
       "w": "temperature",
@@ -8902,7 +8918,8 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ˈtemprətʃər/",
       "pu": 1,
-      "pos": "n"
+      "pos": "n",
+      "dec": "temperature 来自 temper（调和）——冷热调和出来的温度；量体温说 take your temperature。"
      },
      {
       "w": "toothache",
@@ -8990,12 +9007,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "oil",
-      "zh": "燃油，润滑油",
+      "zh": "油，食用油",
       "e": "🫒",
       "ipa": "/ɔɪl/",
       "pu": 1,
       "pos": "n",
-      "dec": "oil 油：olive 橄榄能榨油。"
+      "dec": "oil 油：olive 橄榄能榨油；做饭用的食用油也是它。"
      },
      {
       "w": "garlic",
@@ -9008,12 +9025,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "lamb",
-      "zh": "羔羊，小羊",
+      "zh": "羊肉",
       "e": "🐑",
       "ipa": "/læm/",
       "pu": 1,
       "pos": "n",
-      "dec": "lamb 羊羔：小绵羊。"
+      "dec": "lamb 小羊羔（b 不发音）；餐桌上就是“羊肉”。"
      },
      {
       "w": "herbs",
@@ -10157,6 +10174,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "reuse": true,
       "pos": "n",
+      "dec": "goal 原是“终点线”：目标；球场上的 goal 是球门，score a goal 进一球。",
       "pu": 1,
       "ipa": "/ɡoʊl/"
      },
@@ -10316,11 +10334,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "change",
-      "zh": "改变",
+      "zh": "零钱；改变",
       "e": "",
       "ipa": "/tʃeɪndʒ/",
       "pu": 1,
-      "pos": "v"
+      "pos": "n",
+      "dec": "change 来自拉丁 cambiare（交换）——改变；买东西找回的“零钱”也是它。"
      },
      {
       "w": "price",
@@ -11117,12 +11136,12 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "gate",
-      "zh": "大门",
+      "zh": "登机口；大门",
       "e": "🚪",
       "ipa": "/ɡeɪt/",
       "pu": 1,
       "pos": "n",
-      "dec": "gate 登机口：机场的“门”。"
+      "dec": "gate 大门；在机场里就是“登机口”。"
      },
      {
       "w": "take off",
@@ -11135,11 +11154,11 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "land",
-      "zh": "陆地",
+      "zh": "降落；陆地",
       "e": "",
       "ipa": "/lænd/",
       "pu": 1,
-      "pos": "n"
+      "pos": "v"
      },
      {
       "w": "exchange rate",
@@ -11742,6 +11761,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "reuse": true,
       "pos": "v",
+      "dec": "change 来自拉丁 cambiare（交换）——改变；买东西找回的“零钱”也是它。",
       "pu": 1,
       "ipa": "/tʃeɪndʒ/"
      },
