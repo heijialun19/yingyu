@@ -902,7 +902,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：介绍你的一位家人",
     "kid": "用两句话介绍家里一个人：This is my ...；He / She is ... years old. 再说一句他长什么样：He has got short hair.",
     "en": "This is my brother. He is seven.",
-    "zh": "这是我的弟弟。他七岁。"
+    "zh": "这是我的弟弟。他七岁。",
+    "tip": "先说人（This is my ...），再说年龄，最后说长相"
    }
   ],
   "pu2-u1": [
@@ -973,7 +974,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：说你的早晨",
     "kid": "用三句话说说你的早晨：I get up at ...；I have breakfast at ...；I go to school by ... 说得越具体越好。",
     "en": "I have breakfast at seven o'clock.",
-    "zh": "我七点吃早饭。"
+    "zh": "我七点吃早饭。",
+    "tip": "get up → have breakfast → go to school，按时间顺序说"
    }
   ],
   "pu2-u2": [
@@ -1044,7 +1046,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：说说你的一周",
     "kid": "说一说你的一周：I often ... on Saturday. I never ... on Monday. 再用 must / mustn't 说一条你家的规矩。",
     "en": "I always do my homework on Sunday.",
-    "zh": "我总是在星期日做作业。"
+    "zh": "我总是在星期日做作业。",
+    "tip": "often / never 放在动词前；must 是必须，mustn't 是禁止"
    }
   ],
   "pu2-u3": [
@@ -1115,7 +1118,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：描述一个人",
     "kid": "选一位明星或一位亲戚来描述：He / She is a ... He / She has got ... hair. He / She looks ... 说三句，看同学能不能猜到是谁。",
     "en": "He is a film star. He has got short hair.",
-    "zh": "他是一位电影明星。他有一头短发。"
+    "zh": "他是一位电影明星。他有一头短发。",
+    "tip": "is 说身份，has got 说头发眼睛，looks 说印象"
    }
   ],
   "pu2-u4": [
@@ -1186,7 +1190,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：参观你的家",
     "kid": "带朋友参观：This is the living room. It is bigger than my bedroom. 用比较级说两处地方，用 ours / theirs 各说一句。",
     "en": "Our parents are downstairs.",
-    "zh": "我们的父母在楼下。"
+    "zh": "我们的父母在楼下。",
+    "tip": "比较级用 bigger than；ours 我们的，theirs 他们的"
    }
   ],
   "pu2-u5": [
@@ -1257,7 +1262,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：做一张动物名片",
     "kid": "选一种动物说三句：It is a ... It lives in ... It is the ... in the world. 比如：The whale lives in the sea. It is the biggest.",
     "en": "The lion lives in Africa.",
-    "zh": "狮子生活在非洲。"
+    "zh": "狮子生活在非洲。",
+    "tip": "It is a ... / It lives in ... / It is the 最高级"
    }
   ],
   "pu2-u6": [
@@ -1328,7 +1334,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：播报天气预报",
     "kid": "当一次小主播：Yesterday it was ... Today it is ... 再提醒大家穿什么：Put on your coat. / Wear your gloves.",
     "en": "Yesterday it was rainy. Put on your coat.",
-    "zh": "昨天在下雨。穿上你的大衣。"
+    "zh": "昨天在下雨。穿上你的大衣。",
+    "tip": "was / is 说天气，Put on / Wear 说穿衣"
    }
   ],
   "pu2-u7": [
@@ -1399,7 +1406,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：说说昨天做的菜",
     "kid": "用过去时说一道你会做的菜：First I washed ... Then I cut ... I cooked ... It was delicious!",
     "en": "I cooked pasta and salad.",
-    "zh": "我做了意大利面和沙拉。"
+    "zh": "我做了意大利面和沙拉。",
+    "tip": "washed → cut → cooked，三句都用过去式"
    }
   ],
   "pu2-u8": [
@@ -1470,7 +1478,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：设计一次一日游",
     "kid": "计划一次去市里的行程：First we go to ... Then we go to ... We go by ... 用上昨天学过的过去式说：We saw a film at the cinema.",
     "en": "We went to the library and read a map.",
-    "zh": "我们去了图书馆，还看了地图。"
+    "zh": "我们去了图书馆，还看了地图。",
+    "tip": "First ... Then ... 排顺序，go by + 交通工具"
    }
   ],
   "pu2-u9": [
@@ -1541,7 +1550,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：秀一下你的旅行",
     "kid": "用三句话说一次难忘的旅行：I went to ... The trip was ... I felt ... 比如：I went to the beach. It was exciting. I felt happy.",
     "en": "I went to the beach. It was exciting.",
-    "zh": "我去了海滩。那真让人激动。"
+    "zh": "我去了海滩。那真让人激动。",
+    "tip": "I went to ... / It was ... / I felt ... 三句讲完"
    }
   ],
   "pu2-r1": [
@@ -1725,7 +1735,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：采访你的同桌",
     "kid": "用四个疑问词采访同桌：What's your name? How old are you? Where do you live? Which sport do you like? 把答案说成一段话。",
     "en": "What is your name? Where do you live?",
-    "zh": "你叫什么名字？你住在哪里？"
+    "zh": "你叫什么名字？你住在哪里？",
+    "tip": "四个疑问词各问一句，再把答案连成一段话"
    }
   ],
   "pu3-u1": [
@@ -1796,7 +1807,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：说说你小时候",
     "kid": "用 could / couldn't 说三件你小时候会或不会做的事：I could ... when I was four. I couldn't ... 再说说现在会了没有。",
     "en": "I could skip when I was six.",
-    "zh": "我六岁时就会跳绳了。"
+    "zh": "我六岁时就会跳绳了。",
+    "tip": "could + 动词原形，couldn't 说不会的"
    }
   ],
   "pu3-u2": [
@@ -1867,7 +1879,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：介绍你的早餐店",
     "kid": "当小老板介绍你的早餐店：We have ... and ... for breakfast. Our cereal is the best! 用上 have / take / write 的过去式说一句昨天的事。",
     "en": "We have soup and noodles for breakfast.",
-    "zh": "我们早餐有汤和面条。"
+    "zh": "我们早餐有汤和面条。",
+    "tip": "have ... for breakfast；介绍招牌用 the best"
    }
   ],
   "pu3-u3": [
@@ -1938,7 +1951,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：健康小医生",
     "kid": "扮演医生给同学建议：You should ... You shouldn't ... I want to ... I need to ... 比如：You should drink water. You need to rest.",
     "en": "You should rest and drink some water.",
-    "zh": "你应该休息，喝点水。"
+    "zh": "你应该休息，喝点水。",
+    "tip": "should 给建议，shouldn't 说不要做，need to 说需要"
    }
   ],
   "pu3-u4": [
@@ -2009,7 +2023,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：编一个丛林故事",
     "kid": "用三句编一个丛林小故事：First the monkey climbs the tree. Then it sees a trap. It runs away quickly. 每句都要有动作。",
     "en": "The monkey climbs the tree and runs away.",
-    "zh": "猴子爬上了树，然后跑走了。"
+    "zh": "猴子爬上了树，然后跑走了。",
+    "tip": "First / Then / 最后，每句一个动作动词"
    }
   ],
   "pu3-u5": [
@@ -2080,7 +2095,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：介绍你的戏服",
     "kid": "给你的戏服介绍三样：It is made of ... It has got ... 用上材料词和颜色词。比如：My costume is made of paper. It has got big wings.",
     "en": "My costume is made of paper.",
-    "zh": "我的戏服是用纸做的。"
+    "zh": "我的戏服是用纸做的。",
+    "tip": "is made of + 材料，has got + 部件"
    }
   ],
   "pu3-u6": [
@@ -2151,7 +2167,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：说说你的课程表",
     "kid": "拿出你的课程表，用英语说：On Monday we have ... and ... I like ... best because ... 再说一句 should 的建议。",
     "en": "We have maths and music on Monday.",
-    "zh": "我们星期一有数学和音乐。"
+    "zh": "我们星期一有数学和音乐。",
+    "tip": "on + 星期，because 说喜欢的理由"
    }
   ],
   "pu3-u7": [
@@ -2222,7 +2239,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：谈谈你的理想",
     "kid": "用三句话说说你的理想：I want to be a ... because ... I have to ... 比如：I want to be a doctor because I like helping people. I have to study hard.",
     "en": "I want to be a doctor because I like helping people.",
-    "zh": "我想当医生，因为我喜欢帮助别人。"
+    "zh": "我想当医生，因为我喜欢帮助别人。",
+    "tip": "want to be a ... because ...，再说 have to 的努力"
    }
   ],
   "pu3-u8": [
@@ -2293,7 +2311,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：规划一次城市短假",
     "kid": "说说你的城市短假计划：We are going to visit ... We are going there by ... We are going to see ... 三句话把计划说清楚。",
     "en": "We are going to visit the museum by bus.",
-    "zh": "我们打算坐公交车去参观博物馆。"
+    "zh": "我们打算坐公交车去参观博物馆。",
+    "tip": "be going to + 动词原形，by + 交通工具"
    }
   ],
   "pu3-u9": [
@@ -2364,7 +2383,8 @@ const POWERUP_POINTS = {
     "t": "✍️ 小挑战：说说你上次的旅行",
     "kid": "用 Before / When / After 说三句上次旅行的经历：Before we went, we packed ... When we got there, ... After the trip, I felt ...",
     "en": "When we got there, I saw a huge tent.",
-    "zh": "我们到那里时，我看见了一顶巨大的帐篷。"
+    "zh": "我们到那里时，我看见了一顶巨大的帐篷。",
+    "tip": "Before / When / After 各开头一句，讲清先后"
    }
   ],
   "pu3-r1": [
@@ -2541,7 +2561,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：月份与序数词 · 旅程。本单元要会读会认的 22 个词：January 一月、February 二月、March 三月、April 四月、May 五月、June 六月、July 七月、August 八月、September 九月、October 十月、November 十一月、December 十二月、ambulance 救护车、bicycle 单车，自行车、motorway 高速公路、passenger 乘客，旅客、platform 平台、railway <英>铁路，铁道、taxi 出租车、traffic 交通、lorry 卡车，货运汽车、journey 旅途。",
+    "kid": "教材话题：月份与序数词 · 旅程。本单元要会读会认的 22 个词：January 一月、February 二月、March 三月、April 四月、May 五月、June 六月、July 七月、August 八月、September 九月、October 十月、November 十一月、December 十二月、ambulance 救护车、bicycle 单车、motorway 高速公路、passenger 乘客、platform 平台、railway 铁路、taxi 出租车、traffic 交通、lorry 卡车、journey 旅途。",
     "tip": "会读、会认、会说",
     "en": "January",
     "zh": "一月"
@@ -2613,7 +2633,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：自然界 · 动物。本单元要会读会认的 21 个词：stone 石头、cave 山洞、desert 沙漠、environment 环境、fire 火、hill 小山、land 陆地、ocean 海洋、stream 小河，小溪、woods 树林，森林、beetle 甲虫、butterfly 蝴蝶、camel 骆驼、creature 生物，动物、dinosaur 恐龙、eagle 老鹰、extinct 灭绝的、octopus 章鱼、swan 天鹅、tortoise 龟，龟、whale 鲸鱼。",
+    "kid": "教材话题：自然界 · 动物。本单元要会读会认的 21 个词：stone 石头、cave 山洞、desert 沙漠、environment 环境、fire 火、hill 小山、land 陆地、ocean 海洋、stream 小河、woods 树林、beetle 甲虫、butterfly 蝴蝶、camel 骆驼、creature 生物、dinosaur 恐龙、eagle 老鹰、extinct 灭绝的、octopus 章鱼、swan 天鹅、tortoise 龟、whale 鲸鱼。",
     "tip": "会读、会认、会说",
     "en": "stone",
     "zh": "石头"
@@ -2685,7 +2705,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：比赛 · 音乐与节日。本单元要会读会认的 23 个词：team 团队、score 得分，比分、match 比赛，竞赛、prize 奖品，奖项、volleyball 排球运动、stadium 体育场，运动场、puzzle 拼图、quiz 问答比赛，智力竞赛、chess 国际象棋，西洋棋、race 比赛、winner 获胜者、concert 音乐会、drum 鼓、festival 节日、flag 旗帜、instruments 仪器，仪表、musician 音乐家，乐师，作曲家、pop 流行音乐的、rock 岩石、stage 舞台、tune 曲调，曲子、violin 小提琴、whistle 哨子。",
+    "kid": "教材话题：比赛 · 音乐与节日。本单元要会读会认的 23 个词：team 团队、score 得分、match 比赛、prize 奖品、volleyball 排球运动、stadium 体育场、puzzle 拼图、quiz 问答比赛、chess 国际象棋、race 比赛、winner 获胜者、concert 音乐会、drum 鼓、festival 节日、flag 旗帜、instruments 仪器、musician 音乐家、pop 流行音乐的、rock 岩石、stage 舞台、tune 曲调、violin 小提琴、whistle 哨子。",
     "tip": "会读、会认、会说",
     "en": "team",
     "zh": "团队"
@@ -2794,7 +2814,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：提供/承诺/请求的动词 · 报时。本单元要会读会认的 12 个词：fetch 拿来，找来、tidy 整洁的，有条理的、repair 修理，修补、send 邮寄，发送、look after 照顾，照料、make sure 确保，设法保证、meet 遇见、prepare 准备、five past three 三点零五分、ten past three 三点十分、quarter past three 三点一刻、quarter to three 差一刻三点。",
+    "kid": "教材话题：提供/承诺/请求的动词 · 报时。本单元要会读会认的 12 个词：fetch 拿来、tidy 整洁的、repair 修理、send 邮寄、look after 照顾、make sure 确保、meet 遇见、prepare 准备、five past three 三点零五分、ten past three 三点十分、quarter past three 三点一刻、quarter to three 差一刻三点。",
     "tip": "会读、会认、会说",
     "en": "fetch",
     "zh": "拿来，找来"
@@ -2866,7 +2886,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：季节与天气 · 冬季。本单元要会读会认的 19 个词：spring 春天、summer 夏天、autumn 秋天、winter 冬季，从冬至点到春分点的期间、fog 雾、foggy 有雾的，雾气茫茫的、ice 冰、storm 暴风雨、stormy 有暴风雨的，风暴的、warm 温暖、glove 手套、pocket 衣袋，口袋、pond 池塘、skiing 滑雪运动，滑水运动、sledge 雪橇、snowball 雪球、snowboard 滑雪板，滑雪单板、snowboarding 单板滑雪，滑板滑雪、snowman 雪人。",
+    "kid": "教材话题：季节与天气 · 冬季。本单元要会读会认的 19 个词：spring 春天、summer 夏天、autumn 秋天、winter 冬季、fog 雾、foggy 有雾的、ice 冰、storm 暴风雨、stormy 有暴风雨的、warm 温暖、glove 手套、pocket 衣袋、pond 池塘、skiing 滑雪运动、sledge 雪橇、snowball 雪球、snowboard 滑雪板、snowboarding 单板滑雪、snowman 雪人。",
     "tip": "会读、会认、会说",
     "en": "spring",
     "zh": "春天"
@@ -2938,7 +2958,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：职业 · 职场。本单元要会读会认的 17 个词：engineer 工程师，设计师、manager 经理、businessman 商人，生意人、businesswoman 女商人，女实业家，女企业家、mechanic 机械工，机修工、police officer 警察，警官，警员、firefighter 消防队员、pilot 飞行员、uniform 制服，校服、factory 工厂，制造厂、fire engine 消防车，救火车、fire station 消防站，消防局。、office 办公室、meeting 会议，集会、news 新闻、newspaper 报纸，报、police station 警察局，派出所，公安局。",
+    "kid": "教材话题：职业 · 职场。本单元要会读会认的 17 个词：engineer 工程师、manager 经理、businessman 商人、businesswoman 女商人、mechanic 机械工、police officer 警察、firefighter 消防队员、pilot 飞行员、uniform 制服、factory 工厂、fire engine 消防车、fire station 消防站、office 办公室、meeting 会议、news 新闻、newspaper 报纸、police station 警察局。",
     "tip": "会读、会认、会说",
     "en": "engineer",
     "zh": "工程师，设计师"
@@ -3047,7 +3067,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：家中物品 · 描写物品的形容词。本单元要会读会认的 28 个词：brush 画笔、comb 梳子、fridge 冰箱、gate 大门、key 钥匙、oven 烤炉，烤箱、shampoo 洗发剂，香波、shelf 搁板，架子、soap 香皂、telephone 电话通讯系统、toilet 抽水马桶，坐便器、broken 损坏的，破碎的、cheap 便宜的、empty 空的、expensive 昂贵的、full 饱的、sink 水槽、ceiling 天花板，吊顶、microwave 微波炉、towel 毛巾、blanket 毯子，毛毯、floor 地板、pillow 枕头、toothbrush 牙刷、toothpaste 牙膏、mirror 镜子、bedroom 卧室、roof 屋顶，车顶。",
+    "kid": "教材话题：家中物品 · 描写物品的形容词。本单元要会读会认的 28 个词：brush 画笔、comb 梳子、fridge 冰箱、gate 大门、key 钥匙、oven 烤炉、shampoo 洗发剂、shelf 搁板、soap 香皂、telephone 电话通讯系统、toilet 抽水马桶、broken 损坏的、cheap 便宜的、empty 空的、expensive 昂贵的、full 饱的、sink 水槽、ceiling 天花板、microwave 微波炉、towel 毛巾、blanket 毯子、floor 地板、pillow 枕头、toothbrush 牙刷、toothpaste 牙膏、mirror 镜子、bedroom 卧室、roof 屋顶。",
     "tip": "会读、会认、会说",
     "en": "brush",
     "zh": "画笔"
@@ -3119,7 +3139,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：太空 · 冒险词汇。本单元要会读会认的 21 个词：spaceship 宇宙飞船、telescope 望远镜、deep 深的、turn on 打开、rocket 火箭、enter 进入、engine 发动机，引擎、enormous 巨大的，极大的、planet 行星、land 陆地、follow 跟随、astronaut 宇航员，太空人、space 太空、stay 停留、turn off 关闭，关掉、touch 触摸，碰、exit 出口，通道，太平门、entrance 入口，进口、save 拯救、frightening 可怕的，骇人的、the Milky Way 银河。",
+    "kid": "教材话题：太空 · 冒险词汇。本单元要会读会认的 21 个词：spaceship 宇宙飞船、telescope 望远镜、deep 深的、turn on 打开、rocket 火箭、enter 进入、engine 发动机、enormous 巨大的、planet 行星、land 陆地、follow 跟随、astronaut 宇航员、space 太空、stay 停留、turn off 关闭、touch 触摸、exit 出口、entrance 入口、save 拯救、frightening 可怕的、the Milky Way 银河。",
     "tip": "会读、会认、会说",
     "en": "spaceship",
     "zh": "宇宙飞船"
@@ -3191,7 +3211,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：三餐与零食 · 烹饪。本单元要会读会认的 20 个词：delicious 美味的、fork 叉子、knife 刀、olives 橄榄、pepper 辣椒、piece 块，张，片，段、pizza 比萨饼，披萨、salt 盐，食盐、snacks 零食，小吃，零嘴、spoon 勺子、bake 炎热，灼热、biscuit 饼干、butter 黄油，牛油、cooker <英>炊具，锅，厨灶、egg 鸡蛋、flour 面粉，粉、honey 蜂蜜、jam 果酱、sugar 食糖、wash up 用肥皂和水洗手、洗脸。",
+    "kid": "教材话题：三餐与零食 · 烹饪。本单元要会读会认的 20 个词：delicious 美味的、fork 叉子、knife 刀、olives 橄榄、pepper 辣椒、piece 块、pizza 比萨饼、salt 盐、snacks 零食、spoon 勺子、bake 烘烤、biscuit 饼干、butter 黄油、cooker 炊具、egg 鸡蛋、flour 面粉、honey 蜂蜜、jam 果酱、sugar 食糖、wash up 用肥皂和水洗手/洗脸。",
     "tip": "会读、会认、会说",
     "en": "delicious",
     "zh": "美味的"
@@ -3302,7 +3322,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：衣服 · 衣服部件。本单元要会读会认的 22 个词：swimming costume 泳衣、jumper 套头毛衣、blouse 女式衬衫、jewellery 珠宝，首饰、raincoat 雨衣、trainers 运动鞋、tracksuit 运动服，运动套装、suit 西装、tie 领带、tights 紧身裤袜、handbag 手提包、earrings 耳环，耳饰、cotton 棉，棉花、leather 皮，皮革、collar 衣领，领口、silk 丝绸，丝线、buttons 纽扣、pattern 花纹、size 尺码、sleeves 袖子，衣袖、label 标签，标牌、chain 链，链条。",
+    "kid": "教材话题：衣服 · 衣服部件。本单元要会读会认的 22 个词：swimming costume 泳衣、jumper 套头毛衣、blouse 女式衬衫、jewellery 珠宝、raincoat 雨衣、trainers 运动鞋、tracksuit 运动服、suit 西装、tie 领带、tights 紧身裤袜、handbag 手提包、earrings 耳环、cotton 棉、leather 皮、collar 衣领、silk 丝绸、buttons 纽扣、pattern 花纹、size 尺码、sleeves 袖子、label 标签、chain 链。",
     "tip": "会读、会认、会说",
     "en": "jumper",
     "zh": "套头毛衣"
@@ -3374,7 +3394,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：科技 · 使用电脑的动词。本单元要会读会认的 18 个词：hardware 硬件、software 软件、mouse 老鼠、keyboard 键盘、mobile phone 移动电话，即手机、program 节目、click 点击、email 电子邮件、download 下载、chat 闲聊，聊天、text 课文、upload 上载，上传、install 安装，设置、turn on 打开、turn off 关闭，关掉、screen 屏幕、laptop 膝上型计算机，便携式电脑、printer 打印机。",
+    "kid": "教材话题：科技 · 使用电脑的动词。本单元要会读会认的 18 个词：hardware 硬件、software 软件、mouse 老鼠、keyboard 键盘、mobile phone 移动电话、program 节目、click 点击、email 电子邮件、download 下载、chat 闲聊、text 课文、upload 上载、install 安装、turn on 打开、turn off 关闭、screen 屏幕、laptop 膝上型计算机、printer 打印机。",
     "tip": "会读、会认、会说",
     "en": "hardware",
     "zh": "硬件"
@@ -3446,7 +3466,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：运动 · 运动动作、人物与装备。本单元要会读会认的 22 个词：cricket 板球、diving 跳水，跳水运动、boxing 拳击、rugby 英式橄榄球、athletics 田径运动，田径、cycling 骑自行车、golf 高尔夫、ice-hockey 冰球，冰上曲棍球、water-skiing 滑水运动、surfing 冲浪运动、gymnastics 体操，体操训练、coach 教练、training 训练，培训、court 球场、cyclist 骑自行车的人、helmet 头盔，安全帽、surfboard 冲浪板、goal 目标、hitting 击中，击打或碰撞的动作、net 网，网状物、racket 球拍、track 跑道。",
+    "kid": "教材话题：运动 · 运动动作、人物与装备。本单元要会读会认的 22 个词：cricket 板球、diving 跳水、boxing 拳击、rugby 英式橄榄球、athletics 田径运动、cycling 骑自行车、golf 高尔夫、ice-hockey 冰球、water-skiing 滑水运动、surfing 冲浪运动、gymnastics 体操、coach 教练、training 训练、court 球场、cyclist 骑自行车的人、helmet 头盔、surfboard 冲浪板、goal 目标、hitting 击中、net 网、racket 球拍、track 跑道。",
     "tip": "会读、会认、会说",
     "en": "cricket",
     "zh": "板球"
@@ -3555,7 +3575,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：事故与疾病 · 健康与医药。本单元要会读会认的 18 个词：patient 耐心的、ankle 脚踝，踝关节、heart 心形、injury 伤，损害、painful 疼痛的、appointment 预约、bandage 绷带、pills 药丸、prescription 处方，药方、operation 手术、cough 咳嗽、cold 冷、temperature 温度、toothache 牙痛，牙疼、headache 头疼、stomach-ache 胃痛，肚子疼，腹痛、sore throat 喉咙痛，咽喉痛，嗓子疼、medicine 药。",
+    "kid": "教材话题：事故与疾病 · 健康与医药。本单元要会读会认的 18 个词：patient 耐心的、ankle 脚踝、heart 心形、injury 伤、painful 疼痛的、appointment 预约、bandage 绷带、pills 药丸、prescription 处方、operation 手术、cough 咳嗽、cold 冷、temperature 温度、toothache 牙痛、headache 头疼、stomach-ache 胃痛、sore throat 喉咙痛、medicine 药。",
     "tip": "会读、会认、会说",
     "en": "patient",
     "zh": "耐心的"
@@ -3627,7 +3647,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：烹饪食材 · 烹饪动作与装备。本单元要会读会认的 20 个词：broccoli 花茎甘蓝，西兰花菜、oil 燃油，润滑油、garlic 大蒜、lamb 羔羊，小羊、herbs 香草，药草，草药、steak 肉排，牛排、fruit 水果、vegetables 蔬菜、sauce 酱，调味汁、carrot 胡萝卜、roast 炙，烘、boil 沸腾，煮沸，烧开、slice 薄片，片、melt 熔化，融化、dessert 甜点、calcium 钙、protein 蛋白质，朊、vitamin A 维生素 A、carbohydrates 碳水化合物，糖类，碳水化物、fibre 纤维素。",
+    "kid": "教材话题：烹饪食材 · 烹饪动作与装备。本单元要会读会认的 20 个词：broccoli 花茎甘蓝、oil 燃油、garlic 大蒜、lamb 羔羊、herbs 香草、steak 肉排、fruit 水果、vegetables 蔬菜、sauce 酱、carrot 胡萝卜、roast 炙、boil 沸腾、slice 薄片、melt 熔化、dessert 甜点、calcium 钙、protein 蛋白质、vitamin A 维生素 A、carbohydrates 碳水化合物、fibre 纤维素。",
     "tip": "会读、会认、会说",
     "en": "broccoli",
     "zh": "花茎甘蓝，西兰花菜"
@@ -3699,7 +3719,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：家 · 环境。本单元要会读会认的 21 个词：air conditioner 空调、light bulb 灯泡，电灯泡、candle 蜡烛、dishwasher 洗碗机，洗碟机、dustbin 垃圾箱、electricity 电，电流，电力、heating 供暖，暖气供应、plug 插头、rubbish 垃圾、sink 水槽、tap 水龙头、curtain 窗帘，门帘、path 小径，小道、area 地区，区域、litter 垃圾，废弃物、pollution 污染、recycle 回收利用、rainforest 雨林、petrol <英>汽油、traffic jam 交通堵塞、塞车、交通阻塞、public transport 公共交通。",
+    "kid": "教材话题：家 · 环境。本单元要会读会认的 21 个词：air conditioner 空调、light bulb 灯泡、candle 蜡烛、dishwasher 洗碗机、dustbin 垃圾箱、electricity 电、heating 供暖、plug 插头、rubbish 垃圾、sink 水槽、tap 水龙头、curtain 窗帘、path 小径、area 地区、litter 垃圾、pollution 污染、recycle 回收利用、rainforest 雨林、petrol 汽油（英式）、traffic jam 交通堵塞/塞车/交通阻塞、public transport 公共交通。",
     "tip": "会读、会认、会说",
     "en": "candle",
     "zh": "蜡烛"
@@ -3808,7 +3828,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：感受与情绪 · 身心健康。本单元要会读会认的 18 个词：amazed 惊奇的，惊讶的、bored 感到无聊的（人）、stressed 焦虑的，紧张的、interested 感兴趣的，关心的、worried 担心的、embarrassed 尴尬的，窘迫的、miserable 痛苦的，使人难受的、relaxed 放松的，轻松的、satisfied 满意的，满足的、annoyed 恼怒的，烦恼的、sad 难过的、angry 生气的、positive 乐观的，有信心的、negative 有害的，负面的、stressful 紧张的，压力大的、diet 规定饮食、relax 休息，放松、recover 恢复。",
+    "kid": "教材话题：感受与情绪 · 身心健康。本单元要会读会认的 18 个词：amazed 惊奇的、bored 感到无聊的（人）、stressed 焦虑的、interested 感兴趣的、worried 担心的、embarrassed 尴尬的、miserable 痛苦的、relaxed 放松的、satisfied 满意的、annoyed 恼怒的、sad 难过的、angry 生气的、positive 乐观的、negative 有害的、stressful 紧张的、diet 规定饮食、relax 休息、recover 恢复。",
     "tip": "会读、会认、会说",
     "en": "amazed",
     "zh": "惊奇的，惊讶的"
@@ -3880,10 +3900,10 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：城市游览 · 拜访新地方。本单元要会读会认的 17 个词：roundabout <英>环岛，环形交叉路口、booking office 售票处，订票处、signpost 路标、cash machine <英>自动取款机，提款机，自动柜员机、tourist information centre 旅游信息中心、opening hours 营业时间，开放时间。、car park 停车场或车库，主要用于停放汽车、pavement <英>人行道、underground 在地下、notice 告示、gallery 美术馆，画廊、monument 纪念碑，纪念馆，纪念物、sculpture 雕像，雕塑作品、collection 收藏品，收集物、festival 节日、department store 百货商店，百货公司，百货商场、sightseeing 观光，游览。",
+    "kid": "教材话题：城市游览 · 拜访新地方。本单元要会读会认的 17 个词：roundabout 环岛、booking office 售票处、signpost 路标、cash machine 自动取款机、tourist information centre 旅游信息中心、opening hours 营业时间、car park 停车场或车库、pavement 人行道（英式）、underground 地铁、notice 告示、gallery 美术馆、monument 纪念碑、sculpture 雕像、collection 收藏品、festival 节日、department store 百货商店、sightseeing 观光。",
     "tip": "会读、会认、会说",
     "en": "roundabout",
-    "zh": "<英>环岛，环形交叉路口"
+    "zh": "环岛，环形交叉路口"
    },
    {
     "t": "🔤 拼读：疑问句的语调",
@@ -3952,7 +3972,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：影视类型 · 电视。本单元要会读会认的 20 个词：documentary 纪实节目，纪录片、comedy 喜剧，喜剧片、chat show 脱口秀，访谈节目、action film 动作片、horror film 恐怖电影，恐怖片、cartoon 动画片、series 连续剧、channel 频道、programmes 节目、performance 表演，演出、celebrity 名人、adverts 广告、news 新闻、interviewer 采访者，面试官，接见者、audience 观众，听众、costume 服装，装束、stage 舞台、script 剧本，讲稿、scene 场景、actor 演员。",
+    "kid": "教材话题：影视类型 · 电视。本单元要会读会认的 20 个词：documentary 纪实节目、comedy 喜剧、chat show 脱口秀、action film 动作片、horror film 恐怖电影、cartoon 动画片、series 连续剧、channel 频道、programmes 节目、performance 表演、celebrity 名人、adverts 广告、news 新闻、interviewer 采访者、audience 观众、costume 服装、stage 舞台、script 剧本、scene 场景、actor 演员。",
     "tip": "会读、会认、会说",
     "en": "documentary",
     "zh": "纪实节目，纪录片"
@@ -4063,7 +4083,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：音乐 · 描写性格的形容词。本单元要会读会认的 29 个词：pounds 英镑、shop assistant 店员、euros 欧元、change 改变、price 价格、cost 花费、return 退货、sell 卖、spend 花费、exchange 交换，互换、sale 出售，销售、for sale 待售，出售、reduce 减少，降低、second-hand 旧的，二手的、damage 损坏，损失、reasonable 有道理的，合情理的、interested 感兴趣的，关心的、afraid 害怕的、proud 自豪的、keen 渴望的，热衷的、famous 著名的、review 复习、recording 录音，录像、stage 舞台、spectacular 壮观的，令人惊叹的、string 线，细绳，带子、upset 使心烦意乱，使生气、bossy 好指挥人的，专横的、reliable 可靠的，可信赖的。",
+    "kid": "教材话题：音乐 · 描写性格的形容词。本单元要会读会认的 29 个词：pounds 英镑、shop assistant 店员、euros 欧元、change 改变、price 价格、cost 花费、return 归还、sell 卖、spend 花费、exchange 交换、sale 出售、for sale 待售、reduce 减少、second-hand 旧的、damage 损坏、reasonable 有道理的、interested 感兴趣的、afraid 害怕的、proud 自豪的、keen 渴望的、famous 著名的、review 复习、recording 录音、stage 舞台、spectacular 壮观的、string 线、upset 使心烦意乱、bossy 好指挥人的、reliable 可靠的。",
     "tip": "会读、会认、会说",
     "en": "pounds",
     "zh": "英镑"
@@ -4135,7 +4155,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：大洲、语言与文化 · 我们周围的地方。本单元要会读会认的 26 个词：harbour 港口、hike 徒步、cliff 悬崖，峭壁、fancy <英，非正式> 喜欢，想要、stalls 摊位，货摊、narrow 狭窄的，狭小的、however 然而、used to 习惯于、climate change 气候变化，气候变迁、costumes 服装、landscape 风景，景色、look after 照顾，照料、bay 湾、campsite 露营地，营地、canal boat 运河船、seaside 海边、valley 山谷，溪谷，谷地、scenery 风景，景色、cheerful 欢快的，高兴的、classical music 古典音乐、DJ 流行音乐播音员，流行音乐节目主持人、disco 迪斯科，的士高，迪斯科舞曲、hip-hop 嘻哈、opera 歌剧、studio 录音室，播音室，演播室、folk music 民间音乐。",
+    "kid": "教材话题：大洲、语言与文化 · 我们周围的地方。本单元要会读会认的 26 个词：harbour 港口、hike 徒步、cliff 悬崖、fancy 喜欢、stalls 摊位、narrow 狭窄的、however 然而、used to 习惯于、climate change 气候变化、costumes 服装、landscape 风景、look after 照顾、bay 湾、campsite 露营地、canal boat 运河船、seaside 海边、valley 山谷、scenery 风景、cheerful 欢快的、classical music 古典音乐、DJ 流行音乐播音员、disco 迪斯科、hip-hop 嘻哈、opera 歌剧、studio 录音室、folk music 民间音乐。",
     "tip": "会读、会认、会说",
     "en": "harbour",
     "zh": "港口"
@@ -4207,7 +4227,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：购物词 · 购物场景。本单元要会读会认的 6 个词：bargain 便宜货，减价品、price 价格、cash 现款，现金、dollars 美元、cents cent 的复数形式、discount 减价，折扣。",
+    "kid": "教材话题：购物词 · 购物场景。本单元要会读会认的 6 个词：bargain 便宜货、price 价格、cash 现款、dollars 美元、cents 美分（cent 的复数）、discount 减价。",
     "tip": "会读、会认、会说",
     "en": "bargain",
     "zh": "便宜货，减价品"
@@ -4316,7 +4336,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：乘飞机旅行 · 周边出行。本单元要会读会认的 24 个词：airport 机场、boarding pass 登机牌，登机证，登机卡（乘客登机前须出示的有效凭证、check-in 办理登机、入住等手续，报到，登记、departures 出发，离开，启程、arrivals 到达，抵达、duty-free 免税的，免关税的、gate 大门、take off 脱下，取下，拆下、land 陆地、exchange rate 汇率，兑换率，汇价、announcement 公告、security 保护措施，安全工作、hot air balloon 热气球、airship 飞艇，飞船、spaceport 宇航中心，航天发射场、ferry 渡船，摆渡、passport 护照、luggage 行李、tunnel 隧道，地道、tram <英>有轨电车、tour guide 导游、guide book 指南书，旅行指南、backpacker 背包旅行者，背包客、waiting room 等候室，候诊室。",
+    "kid": "教材话题：乘飞机旅行 · 周边出行。本单元要会读会认的 24 个词：airport 机场、boarding pass 登机牌、check-in 办理登机/入住等手续、departures 出发、arrivals 到达、duty-free 免税的、gate 大门、take off 起飞、land 陆地、exchange rate 汇率、announcement 广播通知、security 安检、hot air balloon 热气球、airship 飞艇、spaceport 宇航中心、ferry 渡船、passport 护照、luggage 行李、tunnel 隧道、tram 有轨电车（英式）、tour guide 导游、guide book 指南书、backpacker 背包旅行者、waiting room 等候室。",
     "tip": "会读、会认、会说",
     "en": "airport",
     "zh": "机场"
@@ -4388,7 +4408,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：教育 · 个人感受。本单元要会读会认的 9 个词：certificate 证明，证书、instructions 用法说明，操作指南、essay 短文，论说文、information 消息，资料，情报、level 水平、mark 分数、project 项目，计划、term 学期、test 测验。",
+    "kid": "教材话题：教育 · 个人感受。本单元要会读会认的 9 个词：certificate 证明、instructions 用法说明、essay 短文、information 消息、level 水平、mark 分数、project 项目、term 学期、test 测验。",
     "tip": "会读、会认、会说",
     "en": "certificate",
     "zh": "证明，证书"
@@ -4460,7 +4480,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：职业 · 工作。本单元要会读会认的 21 个词：architect 建筑师、programmer 程序员，程序设计员、postal worker 邮递员、hairdresser 美发师，理发师、actor 演员、librarian 图书馆馆长，图书馆管理员、scientist 科学家、sailor 水手、publisher 出版者，出版商，出版社、politician 从政者，政治家、full-time 全职的，全日制的，专职的、part-time 兼职的，非全日制的，部分时间的、unemployed 未被雇用的，失业的、colleague 同事，同僚、earn 赚得，挣钱、quit <美，非正式>停止，戒掉、career 职业，事业、salary 薪金，薪水、boss 上司，领导，领班、retire 退职，退休、staff 全体员工，全体雇员。",
+    "kid": "教材话题：职业 · 工作。本单元要会读会认的 21 个词：architect 建筑师、programmer 程序员、postal worker 邮递员、hairdresser 美发师、actor 演员、librarian 图书馆馆长、scientist 科学家、sailor 水手、publisher 出版者、politician 从政者、full-time 全职的、part-time 兼职的、unemployed 未被雇用的、colleague 同事、earn 赚得、quit 停止、career 职业、salary 薪金、boss 上司、retire 退职、staff 全体员工。",
     "tip": "会读、会认、会说",
     "en": "architect",
     "zh": "建筑师"
@@ -4569,7 +4589,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：新闻报道 · 转述动词。本单元要会读会认的 20 个词：cucumber 黄瓜、pear 梨、spinach 菠菜、rice 米饭、cream 奶油，乳脂、interrupt 打断，打扰、starter 开胃菜、main course 主菜、tuna 金枪鱼、claim 声称，断言、demand 强烈要求、dessert 甜点、scream 尖叫、complain 诉说、whisper 耳语，低语，小声说、suggest 建议、curry 咖喱菜肴、coconut 椰子、ask 问、reply 回答，答复。",
+    "kid": "教材话题：新闻报道 · 转述动词。本单元要会读会认的 20 个词：cucumber 黄瓜、pear 梨、spinach 菠菜、rice 米饭、cream 奶油、interrupt 打断、starter 开胃菜、main course 主菜、tuna 金枪鱼、claim 声称、demand 强烈要求、dessert 甜点、scream 尖叫、complain 诉说、whisper 耳语、suggest 建议、curry 咖喱菜肴、coconut 椰子、ask 问、reply 回答。",
     "tip": "会读、会认、会说",
     "en": "cucumber",
     "zh": "黄瓜"
@@ -4641,7 +4661,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：三道式套餐 · 描写食物。本单元要会读会认的 17 个词：junk food 垃圾食品、greasy 沾油脂的，油污的、treat myself 犒劳自己、convenient 方便的，便利的、chef 厨师，主厨、tasty 美味的、independent 自治的，独立的、nutrition 营养，滋养、table manners 餐桌礼仪、savoury 咸味的，辛辣的、dessert 甜点、main course 主菜、starter 开胃菜、creamy 含奶油的，含油脂的、cuisine 烹饪，风味、ingredients 原料，配料，成分、recipe 烹饪法，食谱。",
+    "kid": "教材话题：三道式套餐 · 描写食物。本单元要会读会认的 17 个词：junk food 垃圾食品、greasy 沾油脂的、treat myself 犒劳自己、convenient 方便的、chef 厨师、tasty 美味的、independent 自治的、nutrition 营养、table manners 餐桌礼仪、savoury 咸味的、dessert 甜点、main course 主菜、starter 开胃菜、creamy 含奶油的、cuisine 烹饪、ingredients 原料、recipe 烹饪法。",
     "tip": "会读、会认、会说",
     "en": "greasy",
     "zh": "沾油脂的，油污的"
@@ -4713,7 +4733,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：天气 · 天气形容词。本单元要会读会认的 15 个词：freezing 极冷的、snowy 下雪的、icy 冰冷的、dry 干的、mild 不严重的，轻微的、wet 湿的、humid 潮湿的，湿热的、cool 凉爽、typical 典型的，有代表性的、weather forecast 天气预报，天气预测、thunderstorm 雷雨，雷暴，雷雨交加、lightning 闪电、blizzard 暴风雪、drizzle 下毛毛雨，下蒙蒙细雨、breeze 微风，和风。",
+    "kid": "教材话题：天气 · 天气形容词。本单元要会读会认的 15 个词：freezing 极冷的、snowy 下雪的、icy 冰冷的、dry 干的、mild 不严重的、wet 湿的、humid 潮湿的、cool 凉爽、typical 典型的、weather forecast 天气预报、thunderstorm 雷雨、lightning 闪电、blizzard 暴风雪、drizzle 下毛毛雨、breeze 微风。",
     "tip": "会读、会认、会说",
     "en": "freezing",
     "zh": "极冷的"

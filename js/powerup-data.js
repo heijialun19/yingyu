@@ -38,7 +38,7 @@ const POWERUP_LEVELS = [
       "w": "hello",
       "zh": "你好",
       "e": "👋",
-      "pos": "n",
+      "pos": "interj",
       "ipa": "/həˈloʊ/",
       "pu": 1
      },
@@ -46,7 +46,7 @@ const POWERUP_LEVELS = [
       "w": "hi",
       "zh": "嗨",
       "e": "🙋",
-      "pos": "n",
+      "pos": "interj",
       "ipa": "/haɪ/",
       "pu": 1
      },
@@ -54,7 +54,7 @@ const POWERUP_LEVELS = [
       "w": "goodbye",
       "zh": "再见",
       "e": "🤚",
-      "pos": "n",
+      "pos": "interj",
       "ipa": "/ɡʊdˈbaɪ/",
       "pu": 1
      },
@@ -62,7 +62,7 @@ const POWERUP_LEVELS = [
       "w": "bye",
       "zh": "拜拜",
       "e": "🖐️",
-      "pos": "n",
+      "pos": "interj",
       "ipa": "/baɪ/",
       "pu": 1
      },
@@ -105,7 +105,7 @@ const POWERUP_LEVELS = [
       "w": "thank",
       "zh": "感谢",
       "e": "🙏",
-      "pos": "n",
+      "pos": "v",
       "ipa": "/θæŋk/",
       "pu": 1
      },
@@ -113,7 +113,7 @@ const POWERUP_LEVELS = [
       "w": "thanks",
       "zh": "谢谢",
       "e": "🙇",
-      "pos": "n",
+      "pos": "interj",
       "dec": "thanks 谢谢：thank 感谢 + s，谢意一串串。",
       "ipa": "/θæŋks/",
       "pu": 1
@@ -122,7 +122,7 @@ const POWERUP_LEVELS = [
       "w": "please",
       "zh": "请",
       "e": "🤲",
-      "pos": "n",
+      "pos": "interj",
       "ipa": "/pliz/",
       "pu": 1
      },
@@ -138,7 +138,7 @@ const POWERUP_LEVELS = [
       "w": "yes",
       "zh": "是的",
       "e": "✅",
-      "pos": "n",
+      "pos": "interj",
       "ipa": "/jes/",
       "pu": 1
      },
@@ -146,7 +146,7 @@ const POWERUP_LEVELS = [
       "w": "no",
       "zh": "不",
       "e": "❌",
-      "pos": "n",
+      "pos": "interj",
       "ipa": "/noʊ/",
       "pu": 1
      }
@@ -535,7 +535,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ˈbɑdi/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      }
     ]
    },
@@ -634,7 +634,7 @@ const POWERUP_LEVELS = [
       "e": "🫏",
       "ipa": "/ˈdɔŋki/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "donkey 驴：和 monkey 猴子只差开头一个字母——d 是驴，m 是猴，两个都是动物。"
      },
      {
@@ -986,7 +986,7 @@ const POWERUP_LEVELS = [
       "e": "🧸",
       "ipa": "/ˈtedi/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "teddy 泰迪熊：来自美国总统“泰迪”罗斯福的昵称，玩具熊从此就叫 teddy。"
      }
     ]
@@ -1022,7 +1022,7 @@ const POWERUP_LEVELS = [
       "e": "🚂",
       "ipa": "/treɪn/",
       "pu": 1,
-      "pos": "v"
+      "pos": "n"
      },
      {
       "w": "garden",
@@ -1072,7 +1072,7 @@ const POWERUP_LEVELS = [
       "e": "🚚",
       "ipa": "/ˈlɔri/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "lorry 卡车：英式叫法，美式叫 truck；就是拉货的大车。"
      },
      {
@@ -1124,7 +1124,7 @@ const POWERUP_LEVELS = [
       "e": "🎨",
       "ipa": "/ˈhɑbi/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "hobby 来自中古英语 hobyn（小马）——hobby 原是「骑小马玩」= 爱好"
      },
      {
@@ -1248,7 +1248,7 @@ const POWERUP_LEVELS = [
       "e": "🛏️",
       "ipa": "/bed/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "bedroom",
@@ -1351,7 +1351,7 @@ const POWERUP_LEVELS = [
       "e": "🪼",
       "ipa": "/ˈdʒelɪfɪʃ/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "jelly 果冻 + fish 鱼：像果冻一样软软的鱼，就是水母。"
      },
      {
@@ -1368,7 +1368,7 @@ const POWERUP_LEVELS = [
       "e": "🐟",
       "ipa": "/fɪʃ/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "sea",
@@ -1471,7 +1471,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ˈsiwid/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "sea 海 + weed 草：海里的草就是海草。"
      }
     ]
@@ -1576,7 +1576,7 @@ const POWERUP_LEVELS = [
       "w": "boy",
       "zh": "男孩",
       "e": "👦",
-      "pos": "adj",
+      "pos": "n",
       "ipa": "/bɔɪ/",
       "pu": 1
      },
@@ -1616,7 +1616,7 @@ const POWERUP_LEVELS = [
       "w": "lady",
       "zh": "女士",
       "e": "",
-      "pos": "adj",
+      "pos": "n",
       "ipa": "/ˈleɪdi/",
       "pu": 1
      },
@@ -1867,7 +1867,7 @@ const POWERUP_LEVELS = [
       "e": "1️⃣",
       "ipa": "/ˈmʌndi/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "Monday 周一：Mon + day（月亮日）；on Monday 在周一"
      },
      {
@@ -1876,7 +1876,7 @@ const POWERUP_LEVELS = [
       "e": "2️⃣",
       "ipa": "/ˈtuzdi/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "北欧战神 Tiw 日——周二"
      },
      {
@@ -1885,7 +1885,7 @@ const POWERUP_LEVELS = [
       "e": "3️⃣",
       "ipa": "/ˈwenzdi/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "Wodin（主神）日——周三，wed-nes-day 分三段记"
      },
      {
@@ -1894,7 +1894,7 @@ const POWERUP_LEVELS = [
       "e": "4️⃣",
       "ipa": "/ˈθɜrzdeɪ/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "雷神 Thor 日——周四"
      },
      {
@@ -1903,7 +1903,7 @@ const POWERUP_LEVELS = [
       "e": "5️⃣",
       "ipa": "/ˈfraɪdi/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "爱神 Frigg 日——周五"
      },
      {
@@ -1912,7 +1912,7 @@ const POWERUP_LEVELS = [
       "e": "6️⃣",
       "ipa": "/ˈsætərdi/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "土星 Saturn 日——周六"
      },
      {
@@ -1921,7 +1921,7 @@ const POWERUP_LEVELS = [
       "e": "7️⃣",
       "ipa": "/ˈsʌndeɪ/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "Sunday 周日：Sun + day（太阳日）；on Sunday 在周日"
      },
      {
@@ -1993,7 +1993,7 @@ const POWERUP_LEVELS = [
       "e": "♾️",
       "ipa": "/ˈɔlweɪz/",
       "pu": 1,
-      "pos": "n"
+      "pos": "adv"
      },
      {
       "w": "sometimes",
@@ -2001,7 +2001,7 @@ const POWERUP_LEVELS = [
       "e": "🎲",
       "ipa": "/səmˈtaɪmz/",
       "pu": 1,
-      "pos": "n"
+      "pos": "adv"
      },
      {
       "w": "never",
@@ -2009,7 +2009,7 @@ const POWERUP_LEVELS = [
       "e": "🚫",
       "ipa": "/ˈnevər/",
       "pu": 1,
-      "pos": "n"
+      "pos": "adv"
      },
      {
       "w": "often",
@@ -2017,7 +2017,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ˈɔfən/",
       "pu": 1,
-      "pos": "n"
+      "pos": "adv"
      },
      {
       "w": "free time",
@@ -2034,7 +2034,7 @@ const POWERUP_LEVELS = [
       "e": "✅",
       "ipa": "/məst/",
       "pu": 1,
-      "pos": "n",
+      "pos": "v",
       "dec": "must 必须——四个字母个个顶用，没得商量"
      },
      {
@@ -2043,7 +2043,7 @@ const POWERUP_LEVELS = [
       "e": "🗓️",
       "ipa": "/ˈtaɪmteɪbəl/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "time 时间 + table 表格：时刻表。"
      },
      {
@@ -2052,7 +2052,7 @@ const POWERUP_LEVELS = [
       "e": "⭐",
       "ipa": "/ˈfeɪvərɪt/",
       "pu": 1,
-      "pos": "n",
+      "pos": "adj",
       "dec": "favorite 最受喜爱的：美式拼 favorite，英式拼 favourite（多一个 u）。"
      },
      {
@@ -2174,7 +2174,7 @@ const POWERUP_LEVELS = [
       "e": "👩‍🍳",
       "ipa": "/kʊk/",
       "pu": 1,
-      "pos": "v"
+      "pos": "n"
      },
      {
       "w": "dentist",
@@ -2499,7 +2499,7 @@ const POWERUP_LEVELS = [
       "e": "🛗",
       "ipa": "/lɪft/",
       "pu": 1,
-      "pos": "n",
+      "pos": "v",
       "dec": "lift 来自古英语 lyftan（举起）"
      },
      {
@@ -2508,7 +2508,7 @@ const POWERUP_LEVELS = [
       "e": "🏛️",
       "ipa": "/ˈbælkəni/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "balcony 阳台：能站出去晒太阳的小平台。"
      },
      {
@@ -2544,7 +2544,7 @@ const POWERUP_LEVELS = [
       "e": "⬆️",
       "ipa": "/əpˈstɛrz/",
       "pu": 1,
-      "pos": "n",
+      "pos": "adv",
       "dec": "up（上）+ stairs（楼梯）：楼上"
      },
      {
@@ -2553,7 +2553,7 @@ const POWERUP_LEVELS = [
       "e": "⬇️",
       "ipa": "/ˈdaʊnˈstɛrz/",
       "pu": 1,
-      "pos": "n",
+      "pos": "adv",
       "dec": "down（下）+ stairs（楼梯）：楼下"
      },
      {
@@ -2695,7 +2695,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/waɪld/",
       "pu": 1,
-      "pos": "n"
+      "pos": "adj"
      },
      {
       "w": "fall",
@@ -2768,7 +2768,7 @@ const POWERUP_LEVELS = [
       "e": "😵",
       "ipa": "/luz/",
       "pu": 1,
-      "pos": "n"
+      "pos": "v"
      }
     ]
    },
@@ -3066,7 +3066,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ˈkæri/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "v"
      },
      {
       "w": "cook",
@@ -3074,7 +3074,7 @@ const POWERUP_LEVELS = [
       "e": "👩‍🍳",
       "ipa": "/kʊk/",
       "pu": 1,
-      "pos": "v"
+      "pos": "n"
      },
      {
       "w": "wash",
@@ -3099,7 +3099,7 @@ const POWERUP_LEVELS = [
       "e": "💧",
       "ipa": "/drɑp/",
       "pu": 1,
-      "pos": "n",
+      "pos": "v",
       "dec": "drop 来自古英语 dropian（滴落）"
      },
      {
@@ -3117,7 +3117,7 @@ const POWERUP_LEVELS = [
       "e": "😢",
       "ipa": "/kraɪ/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "v"
      }
     ]
    },
@@ -3219,7 +3219,7 @@ const POWERUP_LEVELS = [
       "e": "🟥",
       "ipa": "/skwer/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "cafe",
@@ -3236,7 +3236,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ˈlaɪbreri/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "market",
@@ -3296,7 +3296,7 @@ const POWERUP_LEVELS = [
       "e": "🏥",
       "ipa": "/ˈhɑspɪtəl/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "supermarket",
@@ -3331,7 +3331,7 @@ const POWERUP_LEVELS = [
       "e": "😨",
       "ipa": "/əˈfreɪd/",
       "pu": 1,
-      "pos": "n"
+      "pos": "adj"
      },
      {
       "w": "boring",
@@ -3438,7 +3438,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ˈdʒɜrni/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "adventure",
@@ -3473,7 +3473,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/tekst/",
       "pu": 1,
-      "pos": "v"
+      "pos": "n"
      },
      {
       "w": "email",
@@ -3489,7 +3489,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ˈkʌntri/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "video call",
@@ -3524,7 +3524,7 @@ const POWERUP_LEVELS = [
       "e": "🪸",
       "ipa": "/ˈkɔrəl/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "coral 珊瑚：海底像小树枝一样 colorful 的硬东西。"
      },
      {
@@ -3656,7 +3656,7 @@ const POWERUP_LEVELS = [
       "w": "hello",
       "zh": "你好",
       "e": "👋",
-      "pos": "n",
+      "pos": "interj",
       "ipa": "/həˈloʊ/",
       "pu": 1
      },
@@ -3664,7 +3664,7 @@ const POWERUP_LEVELS = [
       "w": "hi",
       "zh": "嗨",
       "e": "🙋",
-      "pos": "n",
+      "pos": "interj",
       "ipa": "/haɪ/",
       "pu": 1
      },
@@ -3680,7 +3680,7 @@ const POWERUP_LEVELS = [
       "w": "introduce",
       "zh": "介绍",
       "e": "",
-      "pos": "n",
+      "pos": "v",
       "ipa": "/ɪntrəˈdus/",
       "pu": 1
      },
@@ -3688,7 +3688,7 @@ const POWERUP_LEVELS = [
       "w": "greet",
       "zh": "问候",
       "e": "",
-      "pos": "n",
+      "pos": "v",
       "ipa": "/ɡrit/",
       "pu": 1
      },
@@ -3767,7 +3767,7 @@ const POWERUP_LEVELS = [
       "w": "goodbye",
       "zh": "再见",
       "e": "🤚",
-      "pos": "n",
+      "pos": "interj",
       "ipa": "/ɡʊdˈbaɪ/",
       "pu": 1
      }
@@ -3796,7 +3796,7 @@ const POWERUP_LEVELS = [
       "e": "🌞",
       "ipa": "/ˌmɪˈddeɪ/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "mid 中间 + day 白天：正午。"
      },
      {
@@ -3831,7 +3831,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ˈkʌntri/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "exercise",
@@ -3864,7 +3864,7 @@ const POWERUP_LEVELS = [
       "e": "➡️",
       "ipa": "/bɪˈkɔz/",
       "pu": 1,
-      "pos": "n",
+      "pos": "conj",
       "dec": "because 因为：be + cause 原因——「因为」后面接原因。"
      },
      {
@@ -3891,7 +3891,7 @@ const POWERUP_LEVELS = [
       "e": "🐇",
       "ipa": "/hɑp/",
       "pu": 1,
-      "pos": "n",
+      "pos": "v",
       "dec": "hop 单脚跳：小兔子一蹦一蹦。"
      },
      {
@@ -3900,7 +3900,7 @@ const POWERUP_LEVELS = [
       "e": "⏭️",
       "ipa": "/skɪp/",
       "pu": 1,
-      "pos": "n",
+      "pos": "v",
       "dec": "skip 蹦跳：skip 还有“跳过”的意思，想成跳绳时跳过绳子。"
      },
      {
@@ -3936,7 +3936,7 @@ const POWERUP_LEVELS = [
       "e": "⬅️",
       "ipa": "/ˈbækwərdz/",
       "pu": 1,
-      "pos": "n",
+      "pos": "adv",
       "dec": "back 后面 + wards 方向：向后。"
      },
      {
@@ -4069,7 +4069,7 @@ const POWERUP_LEVELS = [
       "e": "🥣",
       "ipa": "/ˈsɪriəl/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "cereal 来自罗马谷物女神 Ceres——cereal 就是「谷物女神的礼物」！"
      },
      {
@@ -4087,7 +4087,7 @@ const POWERUP_LEVELS = [
       "e": "🏗️",
       "ipa": "/bɪld/",
       "pu": 1,
-      "pos": "n"
+      "pos": "v"
      },
      {
       "w": "drive",
@@ -4146,7 +4146,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/titʃ/",
       "pu": 1,
-      "pos": "n"
+      "pos": "v"
      },
      {
       "w": "take",
@@ -4189,7 +4189,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ɪl/",
       "pu": 1,
-      "pos": "n"
+      "pos": "adj"
      },
      {
       "w": "sick",
@@ -4197,7 +4197,7 @@ const POWERUP_LEVELS = [
       "e": "🤒",
       "ipa": "/sɪk/",
       "pu": 1,
-      "pos": "n"
+      "pos": "adj"
      },
      {
       "w": "elbow",
@@ -4299,7 +4299,7 @@ const POWERUP_LEVELS = [
       "e": "🩹",
       "ipa": "/hɜrt/",
       "pu": 1,
-      "pos": "n"
+      "pos": "v"
      },
      {
       "w": "backache",
@@ -4409,7 +4409,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/skaɪ/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "star",
@@ -4467,7 +4467,7 @@ const POWERUP_LEVELS = [
       "e": "🐟",
       "ipa": "/fɪʃ/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "fly",
@@ -4483,7 +4483,7 @@ const POWERUP_LEVELS = [
       "e": "🐇",
       "ipa": "/hɑp/",
       "pu": 1,
-      "pos": "n",
+      "pos": "v",
       "dec": "hop 单脚跳：小兔子一蹦一蹦。"
      },
      {
@@ -4525,7 +4525,7 @@ const POWERUP_LEVELS = [
       "e": "🔊",
       "ipa": "/saʊnd/",
       "pu": 1,
-      "pos": "v",
+      "pos": "n",
       "dec": "sound 声音：sound 也能当“听起来”，The song sounds nice."
      },
      {
@@ -4615,7 +4615,7 @@ const POWERUP_LEVELS = [
       "e": "💡",
       "ipa": "/braɪt/",
       "pu": 1,
-      "pos": "n",
+      "pos": "adj",
       "dec": "bright 明亮的：bring 带来 + t，带来光就是明亮。"
      },
      {
@@ -4632,7 +4632,7 @@ const POWERUP_LEVELS = [
       "e": "🌑",
       "ipa": "/dɑrk/",
       "pu": 1,
-      "pos": "n",
+      "pos": "adj",
       "dec": "dark 黑暗的：和 bright 正好相反。"
      },
      {
@@ -4663,11 +4663,11 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "metal",
-      "zh": "重金属音乐",
+      "zh": "金属",
       "e": "🔩",
       "ipa": "/ˈmɛtəl/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "metal 来自希腊语 metallon（矿/金属）"
      },
      {
@@ -4800,7 +4800,7 @@ const POWERUP_LEVELS = [
       "e": "💔",
       "ipa": "/breɪk/",
       "pu": 1,
-      "pos": "n",
+      "pos": "v",
       "dec": "break 打破：breakfast 早餐 = break 打破 + fast 禁食。"
      },
      {
@@ -4809,7 +4809,7 @@ const POWERUP_LEVELS = [
       "e": "🗺️",
       "ipa": "/dʒɪˈɑɡrəfi/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "geo 地球 + graphy 写：把地球画出来就是地理。"
      },
      {
@@ -4818,7 +4818,7 @@ const POWERUP_LEVELS = [
       "e": "📜",
       "ipa": "/ˈhɪstəri/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "IT",
@@ -4876,7 +4876,7 @@ const POWERUP_LEVELS = [
       "e": "🗓️",
       "ipa": "/ˈtaɪmteɪbəl/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "time 时间 + table 表格：时刻表。"
      },
      {
@@ -4903,7 +4903,7 @@ const POWERUP_LEVELS = [
       "e": "📕",
       "ipa": "/ˈdɪkʃəneri/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "e-book",
@@ -5000,7 +5000,7 @@ const POWERUP_LEVELS = [
       "e": "👩‍🍳",
       "ipa": "/kʊk/",
       "pu": 1,
-      "pos": "v"
+      "pos": "n"
      },
      {
       "w": "designer",
@@ -5109,7 +5109,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ˈklevər/",
       "pu": 1,
-      "pos": "n"
+      "pos": "adj"
      },
      {
       "w": "unfriendly",
@@ -5117,7 +5117,7 @@ const POWERUP_LEVELS = [
       "e": "🙄",
       "ipa": "/ʌˈnfrendli/",
       "pu": 1,
-      "pos": "adv",
+      "pos": "adj",
       "dec": "un 不 + friend 朋友 + ly：不友好的。"
      },
      {
@@ -5134,7 +5134,7 @@ const POWERUP_LEVELS = [
       "e": "🌟",
       "ipa": "/ˈpɑpjələr/",
       "pu": 1,
-      "pos": "n",
+      "pos": "adj",
       "dec": "popular 来自拉丁 populus（人民）——popular 就是「人民喜欢的」"
      },
      {
@@ -5151,7 +5151,7 @@ const POWERUP_LEVELS = [
       "e": "😒",
       "ipa": "/ʌˈŋkaɪnd/",
       "pu": 1,
-      "pos": "n",
+      "pos": "adj",
       "dec": "un 不 + kind 善良：不友善的。"
      },
      {
@@ -5185,7 +5185,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ˈɪntrəstɪŋ/",
       "pu": 1,
-      "pos": "n"
+      "pos": "adj"
      }
     ]
    },
@@ -5253,7 +5253,7 @@ const POWERUP_LEVELS = [
       "e": "💰",
       "ipa": "/ˈmʌni/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "stamp",
@@ -5324,7 +5324,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "chemist's",
-      "zh": "<英>药店，药房",
+      "zh": "药店（英式）",
       "e": "💊",
       "ipa": "/ˈkemɪsts/",
       "pu": 1,
@@ -5425,7 +5425,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ˈlɪtəl/",
       "pu": 1,
-      "pos": "n"
+      "pos": "adj"
      },
      {
       "w": "lucky",
@@ -5468,7 +5468,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/pæk/",
       "pu": 1,
-      "pos": "n"
+      "pos": "v"
      },
      {
       "w": "pyjamas",
@@ -5615,7 +5615,7 @@ const POWERUP_LEVELS = [
       "w": "welcome",
       "zh": "欢迎",
       "e": "🎊",
-      "pos": "n",
+      "pos": "v",
       "ipa": "/ˈwelkəm/",
       "pu": 1
      },
@@ -5631,7 +5631,7 @@ const POWERUP_LEVELS = [
       "w": "boy",
       "zh": "男孩",
       "e": "👦",
-      "pos": "adj",
+      "pos": "n",
       "ipa": "/bɔɪ/",
       "pu": 1
      },
@@ -5671,7 +5671,7 @@ const POWERUP_LEVELS = [
       "w": "family",
       "zh": "家",
       "e": "👨‍👩‍👧‍👦",
-      "pos": "adv",
+      "pos": "n",
       "ipa": "/ˈfæməli/",
       "pu": 1
      }
@@ -5699,7 +5699,7 @@ const POWERUP_LEVELS = [
       "e": "1️⃣",
       "ipa": "/ˈdʒænjueri/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "门神 Janus 有两张脸，一张看旧年一张看新年——一月"
      },
      {
@@ -5708,7 +5708,7 @@ const POWERUP_LEVELS = [
       "e": "2️⃣",
       "ipa": "/ˈfebruˌeri/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "February 二月——一年里最短的月份"
      },
      {
@@ -5735,7 +5735,7 @@ const POWERUP_LEVELS = [
       "e": "5️⃣",
       "ipa": "/meɪ/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "May 五月——五月花开（May Day 五一劳动节）"
      },
      {
@@ -5753,7 +5753,7 @@ const POWERUP_LEVELS = [
       "e": "7️⃣",
       "ipa": "/dʒuˈlaɪ/",
       "pu": 1,
-      "pos": "adv",
+      "pos": "n",
       "dec": "July 七月——凯撒大帝（Julius Caesar）出生的月份"
      },
      {
@@ -5824,7 +5824,7 @@ const POWERUP_LEVELS = [
       "e": "🛣️",
       "ipa": "/ˈmoʊtəˌrweɪ/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "motor 马达 + way 路：汽车跑的大路就是高速公路。"
      },
      {
@@ -5847,11 +5847,11 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "railway",
-      "zh": "<英>铁路，铁道",
+      "zh": "铁路",
       "e": "🛤️",
       "ipa": "/ˈreɪlweɪ/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "rail 铁轨 + way 路：铁路。"
      },
      {
@@ -5876,7 +5876,7 @@ const POWERUP_LEVELS = [
       "e": "🚚",
       "ipa": "/ˈlɔri/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "lorry 卡车：英式叫法，美式叫 truck；就是拉货的大车。"
      },
      {
@@ -5885,7 +5885,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ˈdʒɜrni/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      }
     ],
     "sentences": [
@@ -6016,7 +6016,7 @@ const POWERUP_LEVELS = [
       "e": "🦋",
       "ipa": "/ˈbʌtərflaɪ/",
       "pu": 1,
-      "pos": "adv"
+      "pos": "n"
      },
      {
       "w": "camel",
@@ -6244,7 +6244,7 @@ const POWERUP_LEVELS = [
       "e": "🎉",
       "ipa": "/ˈfestəvəl/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "flag",
@@ -6278,7 +6278,7 @@ const POWERUP_LEVELS = [
       "e": "🎵",
       "ipa": "/pɑp/",
       "pu": 1,
-      "pos": "n",
+      "pos": "adj",
       "dec": "pop 是 popular 的缩写：流行"
      },
      {
@@ -6360,7 +6360,7 @@ const POWERUP_LEVELS = [
       "zh": "英语",
       "e": "🔠",
       "reuse": true,
-      "pos": "adj",
+      "pos": "n",
       "dec": "England（英国）人的语言——English 英语",
       "ipa": "/ˈɪŋɡlɪʃ/",
       "pu": 1
@@ -6515,7 +6515,7 @@ const POWERUP_LEVELS = [
       "e": "🧹",
       "ipa": "/ˈtaɪdi/",
       "pu": 1,
-      "pos": "v",
+      "pos": "adj",
       "dec": "tidy 整洁：y 在词尾发 /i/；tidy up 收拾"
      },
      {
@@ -6919,7 +6919,7 @@ const POWERUP_LEVELS = [
       "e": "🏭",
       "ipa": "/ˈfæktəri/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "factory 来自拉丁 facere（做）——factory 就是「做的地方」"
      },
      {
@@ -7102,7 +7102,7 @@ const POWERUP_LEVELS = [
       "zh": "厨师",
       "e": "👩‍🍳",
       "reuse": true,
-      "pos": "v",
+      "pos": "n",
       "ipa": "/kʊk/",
       "pu": 1
      },
@@ -7138,7 +7138,7 @@ const POWERUP_LEVELS = [
       "zh": "诚实的",
       "e": "🤞",
       "reuse": true,
-      "pos": "n",
+      "pos": "adj",
       "ipa": "/ˈɑnəst/",
       "pu": 1
      }
@@ -7199,7 +7199,7 @@ const POWERUP_LEVELS = [
       "e": "🔑",
       "ipa": "/ki/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "oven",
@@ -7455,7 +7455,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/dip/",
       "pu": 1,
-      "pos": "n"
+      "pos": "adj"
      },
      {
       "w": "turn on",
@@ -7575,7 +7575,7 @@ const POWERUP_LEVELS = [
       "e": "🚪",
       "ipa": "/ˈeɡzɪt/",
       "pu": 1,
-      "pos": "v",
+      "pos": "n",
       "dec": "exit 出口：ex 出去 + it 走。"
      },
      {
@@ -7601,7 +7601,7 @@ const POWERUP_LEVELS = [
       "e": "😱",
       "ipa": "/ˈfraɪʔnɪŋ/",
       "pu": 1,
-      "pos": "n",
+      "pos": "adj",
       "dec": "frighten 吓唬 + ing：让人害怕的。"
      },
      {
@@ -7732,7 +7732,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "bake",
-      "zh": "炎热，灼热",
+      "zh": "烘烤，烤",
       "e": "🍞",
       "ipa": "/beɪk/",
       "pu": 1,
@@ -7758,7 +7758,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "cooker",
-      "zh": "<英>炊具，锅，厨灶",
+      "zh": "炊具，锅，厨灶",
       "e": "🍳",
       "ipa": "/ˈkʊkər/",
       "pu": 1,
@@ -7788,7 +7788,7 @@ const POWERUP_LEVELS = [
       "e": "🍯",
       "ipa": "/ˈhəni/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "honey 来自古英语 hunig（蜂蜜）"
      },
      {
@@ -7855,7 +7855,7 @@ const POWERUP_LEVELS = [
       "zh": "钱",
       "e": "💰",
       "reuse": true,
-      "pos": "adj",
+      "pos": "n",
       "ipa": "/ˈmʌni/",
       "pu": 1
      },
@@ -8036,7 +8036,7 @@ const POWERUP_LEVELS = [
       "e": "💍",
       "ipa": "/ˈdʒuəlri/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "jewel 宝石 + lery：宝石做的装饰品就是首饰。"
      },
      {
@@ -8324,7 +8324,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/tekst/",
       "pu": 1,
-      "pos": "v"
+      "pos": "n"
      },
      {
       "w": "upload",
@@ -8453,7 +8453,7 @@ const POWERUP_LEVELS = [
       "e": "🏉",
       "ipa": "/ˈrʌɡbi/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "rugby 橄榄球：来自英国 Rugby 学校。"
      },
      {
@@ -8488,7 +8488,7 @@ const POWERUP_LEVELS = [
       "e": "🏒",
       "ipa": "/ˈaɪˈshɑki/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "ice 冰 + hockey 曲棍球：冰球。"
      },
      {
@@ -8577,7 +8577,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ɡoʊl/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "hitting",
@@ -8706,7 +8706,7 @@ const POWERUP_LEVELS = [
       "zh": "垃圾",
       "e": "🗑️",
       "reuse": true,
-      "pos": "adj",
+      "pos": "n",
       "ipa": "/ˈrʌbɪʃ/",
       "pu": 1
      },
@@ -8715,7 +8715,7 @@ const POWERUP_LEVELS = [
       "zh": "回收利用",
       "e": "♻️",
       "reuse": true,
-      "pos": "n",
+      "pos": "v",
       "ipa": "/riˈsaɪkəl/",
       "pu": 1
      },
@@ -8724,7 +8724,7 @@ const POWERUP_LEVELS = [
       "zh": "能源",
       "e": "",
       "reuse": true,
-      "pos": "adj",
+      "pos": "n",
       "ipa": "/ˈenərdʒi/",
       "pu": 1
      },
@@ -8797,7 +8797,7 @@ const POWERUP_LEVELS = [
       "e": "",
       "ipa": "/ˈpeɪʃənt/",
       "pu": 1,
-      "pos": "n"
+      "pos": "adj"
      },
      {
       "w": "ankle",
@@ -8822,7 +8822,7 @@ const POWERUP_LEVELS = [
       "e": "🩹",
       "ipa": "/ˈɪndʒəri/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "injure 伤害 + y：受伤。"
      },
      {
@@ -9091,7 +9091,7 @@ const POWERUP_LEVELS = [
       "e": "🍞",
       "ipa": "/slaɪs/",
       "pu": 1,
-      "pos": "v",
+      "pos": "n",
       "dec": "slice 薄片：a slice of bread 一片面包。"
      },
      {
@@ -9266,7 +9266,7 @@ const POWERUP_LEVELS = [
       "e": "🗑️",
       "ipa": "/ˈrʌbɪʃ/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "sink",
@@ -9336,7 +9336,7 @@ const POWERUP_LEVELS = [
       "e": "♻️",
       "ipa": "/riˈsaɪkəl/",
       "pu": 1,
-      "pos": "n"
+      "pos": "v"
      },
      {
       "w": "rainforest",
@@ -9349,7 +9349,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "petrol",
-      "zh": "<英>汽油",
+      "zh": "汽油（英式）",
       "e": "⛽",
       "ipa": "/ˈpetrəl/",
       "pu": 1,
@@ -9742,7 +9742,7 @@ const POWERUP_LEVELS = [
     "words": [
      {
       "w": "roundabout",
-      "zh": "<英>环岛，环形交叉路口",
+      "zh": "环岛，环形交叉路口",
       "e": "🔄",
       "ipa": "/ˈraʊndəˌbaʊt/",
       "pu": 1,
@@ -9769,7 +9769,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "cash machine",
-      "zh": "<英>自动取款机，提款机，自动柜员机",
+      "zh": "自动取款机，提款机",
       "e": "🏧",
       "ipa": "/ˈkæʃ məˈʃin/",
       "pu": 1,
@@ -9805,7 +9805,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "pavement",
-      "zh": "<英>人行道",
+      "zh": "人行道（英式）",
       "e": "🚶",
       "ipa": "/ˈpeɪvmənt/",
       "pu": 1,
@@ -9814,7 +9814,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "underground",
-      "zh": "在地下",
+      "zh": "地铁",
       "e": "🚇",
       "ipa": "/ˈəndərˌgraʊnd/",
       "pu": 1,
@@ -9836,7 +9836,7 @@ const POWERUP_LEVELS = [
       "e": "🖼️",
       "ipa": "/ˈɡæləri/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "gallery 画廊：挂满画的长廊。"
      },
      {
@@ -9872,7 +9872,7 @@ const POWERUP_LEVELS = [
       "e": "🎉",
       "ipa": "/ˈfestəvəl/",
       "pu": 1,
-      "pos": "adj"
+      "pos": "n"
      },
      {
       "w": "department store",
@@ -9930,7 +9930,7 @@ const POWERUP_LEVELS = [
       "e": "🎥",
       "ipa": "/ˌdɑkjuˈmentəri/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "document 文件 + ary：纪实片。"
      },
      {
@@ -9939,7 +9939,7 @@ const POWERUP_LEVELS = [
       "e": "😂",
       "ipa": "/ˈkɑmədi/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "comedy 喜剧：和 comic 漫画是一家。"
      },
      {
@@ -10156,7 +10156,7 @@ const POWERUP_LEVELS = [
       "zh": "目标",
       "e": "",
       "reuse": true,
-      "pos": "adj",
+      "pos": "n",
       "pu": 1,
       "ipa": "/ɡoʊl/"
      },
@@ -10192,7 +10192,7 @@ const POWERUP_LEVELS = [
       "zh": "节日",
       "e": "🎉",
       "reuse": true,
-      "pos": "adj",
+      "pos": "n",
       "pu": 1,
       "ipa": "/ˈfestəvəl/"
      },
@@ -10230,7 +10230,7 @@ const POWERUP_LEVELS = [
       "zh": "国家",
       "e": "",
       "reuse": true,
-      "pos": "adj",
+      "pos": "n",
       "ipa": "/ˈkʌntri/",
       "pu": 1
      },
@@ -10336,11 +10336,11 @@ const POWERUP_LEVELS = [
       "e": "💸",
       "ipa": "/kɑst/",
       "pu": 1,
-      "pos": "n"
+      "pos": "v"
      },
      {
       "w": "return",
-      "zh": "退货",
+      "zh": "归还；返回",
       "e": "↩️",
       "ipa": "/riˈtərn/",
       "pu": 1,
@@ -10441,7 +10441,7 @@ const POWERUP_LEVELS = [
       "e": "😨",
       "ipa": "/əˈfreɪd/",
       "pu": 1,
-      "pos": "n"
+      "pos": "adj"
      },
      {
       "w": "proud",
@@ -10449,7 +10449,7 @@ const POWERUP_LEVELS = [
       "e": "😎",
       "ipa": "/praʊd/",
       "pu": 1,
-      "pos": "n"
+      "pos": "adj"
      },
      {
       "w": "keen",
@@ -10598,11 +10598,11 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "fancy",
-      "zh": "<英，非正式> 喜欢，想要",
+      "zh": "喜欢，想要（英式口语）",
       "e": "💭",
       "ipa": "/ˈfænsi/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "v",
       "dec": "fancy 喜欢、想要：Do you fancy a game? 英式口语。"
      },
      {
@@ -10629,7 +10629,7 @@ const POWERUP_LEVELS = [
       "e": "🔀",
       "ipa": "/haʊˈevər/",
       "pu": 1,
-      "pos": "n",
+      "pos": "adv",
       "dec": "however 然而：how + ever 连起来，话锋一转就是「然而」。"
      },
      {
@@ -10683,7 +10683,7 @@ const POWERUP_LEVELS = [
       "e": "🌊",
       "ipa": "/beɪ/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "bay 海湾：海岸凹进去的一块。"
      },
      {
@@ -10718,7 +10718,7 @@ const POWERUP_LEVELS = [
       "e": "🏔️",
       "ipa": "/ˈvæli/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "valley 山谷：两座山之间低低的地方。"
      },
      {
@@ -10727,7 +10727,7 @@ const POWERUP_LEVELS = [
       "e": "🏞️",
       "ipa": "/ˈsinəri/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "scene 景色 + ry：风景。"
      },
      {
@@ -10870,7 +10870,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "cents",
-      "zh": "cent 的复数形式",
+      "zh": "美分（cent 的复数）",
       "e": "🪙",
       "ipa": "/sents/",
       "pu": 1,
@@ -11004,7 +11004,7 @@ const POWERUP_LEVELS = [
       "zh": "志愿者",
       "e": "",
       "reuse": true,
-      "pos": "v",
+      "pos": "n",
       "ipa": "/vɑlənˈtɪr/",
       "pu": 1
      },
@@ -11022,7 +11022,7 @@ const POWERUP_LEVELS = [
       "zh": "诚实的",
       "e": "🤞",
       "reuse": true,
-      "pos": "n",
+      "pos": "adj",
       "ipa": "/ˈɑnəst/",
       "pu": 1
      },
@@ -11031,7 +11031,7 @@ const POWERUP_LEVELS = [
       "zh": "耐心的",
       "e": "",
       "reuse": true,
-      "pos": "n",
+      "pos": "adj",
       "ipa": "/ˈpeɪʃənt/",
       "pu": 1
      },
@@ -11072,7 +11072,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "boarding pass",
-      "zh": "登机牌，登机证，登机卡（乘客登机前须出示的有效凭证",
+      "zh": "登机牌",
       "e": "🎫",
       "ipa": "/ˈbɔrdɪŋ ˈpæs/",
       "pu": 1,
@@ -11112,7 +11112,7 @@ const POWERUP_LEVELS = [
       "e": "🛃",
       "ipa": "/ˈdutiˈfri/",
       "pu": 1,
-      "pos": "n",
+      "pos": "adj",
       "dec": "duty 税 + free 免：免税的。"
      },
      {
@@ -11126,7 +11126,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "take off",
-      "zh": "脱下，取下，拆下",
+      "zh": "起飞；脱下",
       "e": "🛫",
       "ipa": "/ˈteɪk ˈɔf/",
       "pu": 1,
@@ -11152,7 +11152,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "announcement",
-      "zh": "公告",
+      "zh": "广播通知；公告",
       "e": "📢",
       "ipa": "/əˈnaʊnsmənt/",
       "pu": 1,
@@ -11161,7 +11161,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "security",
-      "zh": "保护措施，安全工作",
+      "zh": "安检；安全",
       "e": "🛡️",
       "ipa": "/sɪˈkjʊrrɪti/",
       "pu": 1,
@@ -11201,7 +11201,7 @@ const POWERUP_LEVELS = [
       "e": "⛴️",
       "ipa": "/ˈferi/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "ferry 渡船：载人过河的船。"
      },
      {
@@ -11231,7 +11231,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "tram",
-      "zh": "<英>有轨电车",
+      "zh": "有轨电车（英式）",
       "e": "🚋",
       "ipa": "/træm/",
       "pu": 1,
@@ -11330,7 +11330,7 @@ const POWERUP_LEVELS = [
       "e": "✍️",
       "ipa": "/ˈeseɪ/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "essay 短文：考试里写的一篇文章。"
      },
      {
@@ -11553,7 +11553,7 @@ const POWERUP_LEVELS = [
      },
      {
       "w": "quit",
-      "zh": "<美，非正式>停止，戒掉",
+      "zh": "停止，戒掉（美式口语）",
       "e": "🚪",
       "ipa": "/kwɪt/",
       "pu": 1,
@@ -11575,7 +11575,7 @@ const POWERUP_LEVELS = [
       "e": "💴",
       "ipa": "/ˈsæləri/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "salary 薪水：古罗马用 salt 盐发工资，salary 和 salt 同源。"
      },
      {
@@ -11687,7 +11687,7 @@ const POWERUP_LEVELS = [
       "zh": "回收利用",
       "e": "♻️",
       "reuse": true,
-      "pos": "n",
+      "pos": "v",
       "ipa": "/riˈsaɪkəl/",
       "pu": 1
      },
@@ -11696,7 +11696,7 @@ const POWERUP_LEVELS = [
       "zh": "能源",
       "e": "",
       "reuse": true,
-      "pos": "adj",
+      "pos": "n",
       "ipa": "/ˈenərdʒi/",
       "pu": 1
      },
@@ -11714,7 +11714,7 @@ const POWERUP_LEVELS = [
       "zh": "历史",
       "e": "📜",
       "reuse": true,
-      "pos": "adj",
+      "pos": "n",
       "ipa": "/ˈhɪstəri/",
       "pu": 1
      },
@@ -11927,7 +11927,7 @@ const POWERUP_LEVELS = [
       "e": "🍛",
       "ipa": "/ˈkɜri/",
       "pu": 1,
-      "pos": "adj",
+      "pos": "n",
       "dec": "curry 咖喱：印度风味的辣酱菜。"
      },
      {
@@ -12340,7 +12340,7 @@ const POWERUP_LEVELS = [
       "zh": "钱",
       "e": "💰",
       "reuse": true,
-      "pos": "adj",
+      "pos": "n",
       "ipa": "/ˈmʌni/",
       "pu": 1
      },
@@ -12376,7 +12376,7 @@ const POWERUP_LEVELS = [
       "zh": "旅途",
       "e": "",
       "reuse": true,
-      "pos": "adj",
+      "pos": "n",
       "ipa": "/ˈdʒɜrni/",
       "pu": 1
      },
@@ -12413,7 +12413,7 @@ const POWERUP_LEVELS = [
       "zh": "国外",
       "e": "",
       "reuse": true,
-      "pos": "n",
+      "pos": "adv",
       "ipa": "/əˈbrɔd/",
       "pu": 1
      },
