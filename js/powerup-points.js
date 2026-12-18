@@ -3047,7 +3047,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：家中物品 · 描写物品的形容词。本单元要会读会认的 28 个词：brush 画笔、comb 梳子、fridge 冰箱、gate 大门、key 钥匙、oven 烤炉，烤箱、shampoo 洗发剂，香波、shelf 搁板，架子、soap 香皂、telephone 电话通讯系统、toilet 抽水马桶，坐便器、broken 损坏的，破碎的、cheap 便宜的、empty 空的、expensive 昂贵的、full 饱的、sink 下沉，沉没、ceiling 天花板，吊顶、microwave 微波炉、towel 毛巾、blanket 毯子，毛毯、floor 地板、pillow 枕头、toothbrush 牙刷、toothpaste 牙膏、mirror 镜子、bedroom 卧室、roof 屋顶，车顶。",
+    "kid": "教材话题：家中物品 · 描写物品的形容词。本单元要会读会认的 28 个词：brush 画笔、comb 梳子、fridge 冰箱、gate 大门、key 钥匙、oven 烤炉，烤箱、shampoo 洗发剂，香波、shelf 搁板，架子、soap 香皂、telephone 电话通讯系统、toilet 抽水马桶，坐便器、broken 损坏的，破碎的、cheap 便宜的、empty 空的、expensive 昂贵的、full 饱的、sink 水槽、ceiling 天花板，吊顶、microwave 微波炉、towel 毛巾、blanket 毯子，毛毯、floor 地板、pillow 枕头、toothbrush 牙刷、toothpaste 牙膏、mirror 镜子、bedroom 卧室、roof 屋顶，车顶。",
     "tip": "会读、会认、会说",
     "en": "brush",
     "zh": "画笔"
@@ -3302,10 +3302,10 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：衣服 · 衣服部件。本单元要会读会认的 22 个词：swimming costume 泳衣、jumper 跳跃运动员、blouse 短上衣，衬衫、jewellery 珠宝，首饰、raincoat 雨衣、trainers 运动鞋、tracksuit 运动服，运动套装、suit 套装，西装、tie 系，扎，捆、tights 紧身裤袜、handbag 手提包、earrings 耳环，耳饰、cotton 棉，棉花、leather 皮，皮革、collar 衣领，领口、silk 丝绸，丝线、buttons 按钮，按键、pattern 模式，方式、size 尺码、sleeves 袖子，衣袖、label 标签，标牌、chain 链，链条。",
+    "kid": "教材话题：衣服 · 衣服部件。本单元要会读会认的 22 个词：swimming costume 泳衣、jumper 套头毛衣、blouse 女式衬衫、jewellery 珠宝，首饰、raincoat 雨衣、trainers 运动鞋、tracksuit 运动服，运动套装、suit 西装、tie 领带、tights 紧身裤袜、handbag 手提包、earrings 耳环，耳饰、cotton 棉，棉花、leather 皮，皮革、collar 衣领，领口、silk 丝绸，丝线、buttons 纽扣、pattern 花纹、size 尺码、sleeves 袖子，衣袖、label 标签，标牌、chain 链，链条。",
     "tip": "会读、会认、会说",
     "en": "jumper",
-    "zh": "跳跃运动员"
+    "zh": "套头毛衣"
    },
    {
     "t": "🔤 拼读：复数 s 的发音",
@@ -3446,10 +3446,10 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：运动 · 运动动作、人物与装备。本单元要会读会认的 22 个词：cricket 蟋蟀、diving 跳水，跳水运动、boxing 拳击、rugby 英式橄榄球、athletics 田径运动，田径、cycling 骑自行车、golf 高尔夫、ice-hockey 冰球，冰上曲棍球、water-skiing 滑水运动、surfing 冲浪运动、gymnastics 体操，体操训练、coach 教练、training 训练，培训、court 法院，法庭、cyclist 骑自行车的人、helmet 头盔，安全帽、surfboard 冲浪板、goal 目标、hitting 击中，击打或碰撞的动作、net 网，网状物、racket 球拍、track 小道，小径。",
+    "kid": "教材话题：运动 · 运动动作、人物与装备。本单元要会读会认的 22 个词：cricket 板球、diving 跳水，跳水运动、boxing 拳击、rugby 英式橄榄球、athletics 田径运动，田径、cycling 骑自行车、golf 高尔夫、ice-hockey 冰球，冰上曲棍球、water-skiing 滑水运动、surfing 冲浪运动、gymnastics 体操，体操训练、coach 教练、training 训练，培训、court 球场、cyclist 骑自行车的人、helmet 头盔，安全帽、surfboard 冲浪板、goal 目标、hitting 击中，击打或碰撞的动作、net 网，网状物、racket 球拍、track 跑道。",
     "tip": "会读、会认、会说",
     "en": "cricket",
-    "zh": "蟋蟀"
+    "zh": "板球"
    },
    {
     "t": "🔤 拼读：元音发音",
@@ -3555,7 +3555,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：事故与疾病 · 健康与医药。本单元要会读会认的 18 个词：patient 耐心的、ankle 脚踝，踝关节、heart 心形、injury 伤，损害、painful 疼痛的、appointment 约会，约定、bandage 绷带、pills 药丸、prescription 处方，药方、operation 运作，实施、cough 咳嗽、cold 冷、temperature 温度、toothache 牙痛，牙疼、headache 头疼、stomach-ache 胃痛，肚子疼，腹痛、sore throat 喉咙痛，咽喉痛，嗓子疼、medicine 药。",
+    "kid": "教材话题：事故与疾病 · 健康与医药。本单元要会读会认的 18 个词：patient 耐心的、ankle 脚踝，踝关节、heart 心形、injury 伤，损害、painful 疼痛的、appointment 预约、bandage 绷带、pills 药丸、prescription 处方，药方、operation 手术、cough 咳嗽、cold 冷、temperature 温度、toothache 牙痛，牙疼、headache 头疼、stomach-ache 胃痛，肚子疼，腹痛、sore throat 喉咙痛，咽喉痛，嗓子疼、medicine 药。",
     "tip": "会读、会认、会说",
     "en": "patient",
     "zh": "耐心的"
@@ -3699,7 +3699,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：家 · 环境。本单元要会读会认的 21 个词：air conditioner 空调、light bulb 灯泡，电灯泡、candle 蜡烛、dishwasher 洗碗机，洗碟机、dustbin 垃圾箱、electricity 电，电流，电力、heating 供暖，暖气供应、plug 插头、rubbish 垃圾、sink 下沉，沉没、tap 轻拍，轻扣，轻敲、curtain 窗帘，门帘、path 小径，小道、area 地区，区域、litter 垃圾，废弃物、pollution 污染、recycle 回收利用、rainforest 雨林、petrol <英>汽油、traffic jam 交通堵塞、塞车、交通阻塞、public transport 公共交通。",
+    "kid": "教材话题：家 · 环境。本单元要会读会认的 21 个词：air conditioner 空调、light bulb 灯泡，电灯泡、candle 蜡烛、dishwasher 洗碗机，洗碟机、dustbin 垃圾箱、electricity 电，电流，电力、heating 供暖，暖气供应、plug 插头、rubbish 垃圾、sink 水槽、tap 水龙头、curtain 窗帘，门帘、path 小径，小道、area 地区，区域、litter 垃圾，废弃物、pollution 污染、recycle 回收利用、rainforest 雨林、petrol <英>汽油、traffic jam 交通堵塞、塞车、交通阻塞、public transport 公共交通。",
     "tip": "会读、会认、会说",
     "en": "candle",
     "zh": "蜡烛"
@@ -3880,7 +3880,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：城市游览 · 拜访新地方。本单元要会读会认的 17 个词：roundabout <英>环岛，环形交叉路口、booking office 售票处，订票处、signpost 路标、cash machine <英>自动取款机，提款机，自动柜员机、tourist information centre 旅游信息中心、opening hours 营业时间，开放时间。、car park 停车场或车库，主要用于停放汽车、pavement <英>人行道、underground 在地下、notice 注意，察觉、gallery 美术馆，画廊、monument 纪念碑，纪念馆，纪念物、sculpture 雕像，雕塑作品、collection 收藏品，收集物、festival 节日、department store 百货商店，百货公司，百货商场、sightseeing 观光，游览。",
+    "kid": "教材话题：城市游览 · 拜访新地方。本单元要会读会认的 17 个词：roundabout <英>环岛，环形交叉路口、booking office 售票处，订票处、signpost 路标、cash machine <英>自动取款机，提款机，自动柜员机、tourist information centre 旅游信息中心、opening hours 营业时间，开放时间。、car park 停车场或车库，主要用于停放汽车、pavement <英>人行道、underground 在地下、notice 告示、gallery 美术馆，画廊、monument 纪念碑，纪念馆，纪念物、sculpture 雕像，雕塑作品、collection 收藏品，收集物、festival 节日、department store 百货商店，百货公司，百货商场、sightseeing 观光，游览。",
     "tip": "会读、会认、会说",
     "en": "roundabout",
     "zh": "<英>环岛，环形交叉路口"
@@ -3952,7 +3952,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：影视类型 · 电视。本单元要会读会认的 20 个词：documentary 纪实节目，纪录片、comedy 喜剧，喜剧片、chat show 脱口秀，访谈节目、action film 动作片、horror film 恐怖电影，恐怖片、cartoon 动画片、series 连续，一系列、channel 频道、programmes 英国英语 programme 的复数、performance 表演，演出、celebrity 名声，名望、adverts 广告、news 新闻、interviewer 采访者，面试官，接见者、audience 观众，听众、costume 服装，装束、stage 舞台、script 剧本，讲稿、scene 事发地，现场、actor 演员。",
+    "kid": "教材话题：影视类型 · 电视。本单元要会读会认的 20 个词：documentary 纪实节目，纪录片、comedy 喜剧，喜剧片、chat show 脱口秀，访谈节目、action film 动作片、horror film 恐怖电影，恐怖片、cartoon 动画片、series 连续剧、channel 频道、programmes 节目、performance 表演，演出、celebrity 名人、adverts 广告、news 新闻、interviewer 采访者，面试官，接见者、audience 观众，听众、costume 服装，装束、stage 舞台、script 剧本，讲稿、scene 场景、actor 演员。",
     "tip": "会读、会认、会说",
     "en": "documentary",
     "zh": "纪实节目，纪录片"
@@ -4135,7 +4135,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：大洲、语言与文化 · 我们周围的地方。本单元要会读会认的 26 个词：harbour 港口、hike 徒步、cliff 悬崖，峭壁、fancy <英，非正式> 喜欢，想要、stalls 摊位，货摊、narrow 狭窄的，狭小的、however 然而、used to 过去常常、climate change 气候变化，气候变迁、costumes 服装、landscape 风景，景色、look after 照顾，照料、bay 湾、campsite 露营地，营地、canal boat 运河船、seaside 海边、valley 山谷，溪谷，谷地、scenery 风景，景色、cheerful 欢快的，高兴的、classical music 古典音乐、DJ 流行音乐播音员，流行音乐节目主持人、disco 迪斯科，的士高，迪斯科舞曲、hip-hop 嘻哈、opera 歌剧、studio 录音室，播音室，演播室、folk music 民间音乐。",
+    "kid": "教材话题：大洲、语言与文化 · 我们周围的地方。本单元要会读会认的 26 个词：harbour 港口、hike 徒步、cliff 悬崖，峭壁、fancy <英，非正式> 喜欢，想要、stalls 摊位，货摊、narrow 狭窄的，狭小的、however 然而、used to 习惯于、climate change 气候变化，气候变迁、costumes 服装、landscape 风景，景色、look after 照顾，照料、bay 湾、campsite 露营地，营地、canal boat 运河船、seaside 海边、valley 山谷，溪谷，谷地、scenery 风景，景色、cheerful 欢快的，高兴的、classical music 古典音乐、DJ 流行音乐播音员，流行音乐节目主持人、disco 迪斯科，的士高，迪斯科舞曲、hip-hop 嘻哈、opera 歌剧、studio 录音室，播音室，演播室、folk music 民间音乐。",
     "tip": "会读、会认、会说",
     "en": "harbour",
     "zh": "港口"
@@ -4641,7 +4641,7 @@ const POWERUP_POINTS = {
    },
    {
     "t": "📚 本单元词汇",
-    "kid": "教材话题：三道式套餐 · 描写食物。本单元要会读会认的 17 个词：junk food 垃圾食品、greasy 沾油脂的，油污的、treat myself 款待自己、convenient 方便的，便利的、chef 厨师，主厨、tasty 美味的、independent 自治的，独立的、nutrition 营养，滋养、table manners 餐桌礼仪、savoury 咸味的、dessert 甜点、main course 主菜、starter 开胃菜、creamy 含奶油的，含油脂的、cuisine 烹饪，风味、ingredients 原料，配料，成分、recipe 烹饪法，食谱。",
+    "kid": "教材话题：三道式套餐 · 描写食物。本单元要会读会认的 17 个词：junk food 垃圾食品、greasy 沾油脂的，油污的、treat myself 犒劳自己、convenient 方便的，便利的、chef 厨师，主厨、tasty 美味的、independent 自治的，独立的、nutrition 营养，滋养、table manners 餐桌礼仪、savoury 咸味的，辛辣的、dessert 甜点、main course 主菜、starter 开胃菜、creamy 含奶油的，含油脂的、cuisine 烹饪，风味、ingredients 原料，配料，成分、recipe 烹饪法，食谱。",
     "tip": "会读、会认、会说",
     "en": "greasy",
     "zh": "沾油脂的，油污的"
