@@ -251,7 +251,7 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
   <div class="gridwrap"><div class="grid" id="grid"></div></div>
 </div>
 
-<script src="data-all.js?v=93"></script>
+<script src="data-all.js?v=94"></script>
 <script src="optpics.js?v=93"></script>
 <script src="optimg.js?v=93"></script>
 <!-- 主站单词镇同款 emoji 矢量图库（异步，不阻塞首屏）：让数字键帽/词图在任何系统都彩色一致 -->
@@ -348,7 +348,7 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
   /* ---------- 音频 ---------- */
   function src(it){
     /* 2026-12-07 修复：交付包把 500 关音轨统一放在 listen/audio/，旧 demo 的 audio-lN/ 目录并不存在 */
-    return 'audio/'+it.u.id+'_'+(it.trk.id||'t1')+'.mp3?v=13';
+    return 'audio/'+it.u.id+'_'+(it.trk.id||'t1')+'.mp3?v=14';
   }
   function enOf(it){return (it.trk.segs||[]).map(function(s){return s.en||'';}).join(' ').trim();}
   /* 2026-12-07 字幕重做：逐句渲染（每句一个 .sl），播放时按 cues 时间高亮当前句。

@@ -412,7 +412,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 <script src="js/data.js?v=53"></script>
 <script src="js/build-data.js?v=3"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=267"></script>
+<script src="js/app.js?v=268"></script>
 <script defer src="js/audio-list.js?v=22"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/grammar-engine.js?v=10"></script>
@@ -493,7 +493,7 @@ function poolPicker(title, emoji, onStart) {
         <button class="btn coral big" ${canReview ? '' : 'disabled'} onclick="_poolStart('learned')">
           📚 复习我学过的词${canReview ? `（${learned.length} 个）` : '（先去单词镇学几个词吧）'}
         </button>
-        <button class="btn orange big" onclick="_poolStart('random')">🎲 1029 词库随机挑战</button>
+        <button class="btn orange big" onclick="_poolStart('random')">🎲 1031 词库随机挑战</button>
       </div>
       <details style="margin-top:14px">
         <summary style="cursor:pointer;font-size:.85rem;color:var(--ink2);font-weight:700">🔁 换个年级玩 →</summary>
@@ -756,7 +756,7 @@ function gScramble(pool) {
     }
     const w = picks[S.idx];
     const letters = shuffle(w.w.split(''));
-    /* 记忆法当提示用可以，但当它自己就把答案写出来时（999 条里有 63 条这样，
+    /* 记忆法当提示用可以，但当它自己就把答案写出来时（1031 条里有 63 条这样，
        如 is → 「s 小蛇说：is 是」），题面就等于白送——这类挪到答对之后展示。 */
     const decLeaks = !!(w.dec && w.dec.toLowerCase().includes(w.w.toLowerCase()));
     window._scrBuilt = ''; window._scrWord = w.w; window._scrDec = decLeaks ? w.dec : '';
