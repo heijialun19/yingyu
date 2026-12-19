@@ -1,4 +1,4 @@
 {
- "build": "2026-12-18.4",
- "note": "2026-12-18.4 · PU 多义词按单元语境修正：30 个单元级释义（lift 电梯、goal 球门、mouse 鼠标、program 程序、fall 跌落、square 广场、view 风景、wash up 洗碗、board 黑板、glass 玻璃杯、cold 感冒、体温等）+ 全局 5 条（laptop 笔记本电脑、photographer 摄影师、timetable 课程表、telephone 电话、toilet 马桶/厕所），词性 8 条 + 记忆法 21 条同步改，词汇卡随之更新。"
+ "build": "2026-12-19.1",
+ "note": "2026-12-19.1 · 词音频重合成修音（143 个文件，&f=8）：去除美式闪音 ɾ→t（water/computer/city/pretty/little 等 121 词）、喉塞 ʔ→t（button/cotton/kitten 等 6 词）、短语跨词失闭塞（get up/put on/put away/a lot of 加停顿）、-teen 重音（thirteen…nineteen）、Ms=/mɪz/、IT 缩写改读 eye-tee（新文件 it_letters）、Turpan/taikonaut/yuan。"
 }

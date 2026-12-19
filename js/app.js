@@ -7,7 +7,7 @@
 /* 构建标识：家长中心底部会显示它。
    用户报"还是有问题"时，第一句要问的就是"你手上是哪一版" ——
    Service Worker 缓存 + 离线包分发，两个都会造成版本混用（已经踩过两次）。 */
-const BUILD = '2026-12-18.4';
+const BUILD = '2026-12-19.1';
 
 /* 游戏数量的唯一真相源：首页岛屿文案、SEO 元信息、games.html 的 GAMES 数组
    都跟它对账。增删游戏时改这里 + 各页 meta，并跑 _audit/check_facts.py。
@@ -590,6 +590,8 @@ const AUDIO_FIX = new Set(['pe', 'with', 'hi', 'yes']);
 const AUDIO_FIX2 = new Set(['zoo', 'z', 'zee']);
 /* 2026-12-15.3：异音词修音（&f=7）：live/use/close/excuse/scissors/graduate/lives/uses/pe 用改写拼写重做，只这几个词换 URL。 */
 const AUDIO_FIX3 = new Set(['live', 'use', 'close', 'excuse', 'scissors', 'graduate', 'lives', 'uses', 'pe']);
+/* ★ 2026-12-19.1：词音频重合成修音（&f=8）——去除美式闪音 ɾ→t（water/computer/city/pretty 等 121 词）、喉塞 ʔ→t（button/cotton/kitten/frightened 共 6 词）、短语跨词 t 失闭塞（get up/put on/put away/a lot of）、-teen 重音归位、Ms=/mɪz/、IT 缩写=eye-tee（it_letters）、Turpan/taikonaut/yuan。 */
+const AUDIO_FIX4 = new Set(["a_bottle_of_water", "a_lot_of", "acrobatics", "activity", "artist", "athletics", "autograph", "autumn", "babysitter", "beautiful", "beetle", "better", "bottle", "bottom", "butter", "butterfly", "button", "buttons", "capital", "celebrity", "centimeters", "charity", "cheetah", "city", "city_centre", "community", "computer", "cotton", "daughter", "deliver_letters", "dirty", "do_karate", "duty_free", "eighteen", "eighty", "electricity", "excited", "exciting", "fifteen", "firefighter", "forty", "fourteen", "frightened", "frightening", "get_up", "go_carting", "go_skating", "go_trick_or_treating", "granddaughter", "handwriting", "heating", "hitting", "hospital", "ice_skating", "ice_skating_rink", "inflatable_mattress", "inflatable_ring", "it_letters", "italy", "kilometre", "kitten", "later", "letter", "lettuce", "litter", "little", "lotus", "matter", "meeting", "metal", "meters", "metre", "mosquito", "motorbike", "motorcycle", "motorway", "ms", "naughty", "nineteen", "notice", "outer_space", "party", "passport_photo", "photo", "playing_computer_games", "potato", "pottery", "pretty", "put_away", "put_on", "quarter", "quarter_past_three", "quarter_to_three", "refrigerator", "reporter", "satellite", "satisfied", "saturday", "save_water", "scooter", "security", "security_guard", "seventeen", "shorter", "sixteen", "smarter", "spaghetti", "spotted", "starter", "suitable", "sweater", "taikonaut", "tea_kettle", "terracotta_warriors", "theater", "theatre", "thirteen", "thirty", "tomato", "tomatoes", "tortoise", "turpan", "turtle", "university", "vegetable", "vegetables", "visitor", "vitamin", "vitamin_a", "vitamins", "waiter", "waiting_room", "water", "water_bottle", "water_skiing", "waterfall", "watering_the_plants", "watermelon", "waterproof", "white_water_rafting", "writer", "writing", "yuan"]);
 /* 2026-11-22.12 /h/ 修复（&f=2）：136 个 h 词全部重切。
    病灶：词首 /h/ 在 piper 孤立词合成中被吞（hen→"And"、hat→"At"、hot→"I"），
    但句中 /h/ 完好——是 utterance-initial /h/ 弱化，不是整个发音系统坏。
@@ -602,9 +604,9 @@ const __H_FIX_SKIP = new Set(['h', 'hour', 'hours', 'honest', 'hi']);
    听成 /p//t/ 的爆破）。.14：/h/ 段电平压到天然比例（0.16→0.07）。.16：字母 U 换派生音。
    .17：修切尾丢弱辅音（hospital 0.58→0.25s 丢 /pɪtəl/）+ 响度归一到有声段 RMS 4792
    （原来中位 2926，比非 h 词低 4.3dB）。查询串 f=4→f=5。 */
-const __audioFixQS = k => (AUDIO_FIX3.has(k) ? '&f=7' : ((typeof k === 'string' && k.length > 1 && k[0] === 'h' && !__H_FIX_SKIP.has(k))
-  ? '&f=5' : (AUDIO_FIX2.has(k) ? '&f=6' : (AUDIO_FIX.has(k) ? '&f=1' : ''))));
-const audioSlug = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+const __audioFixQS = k => (AUDIO_FIX4.has(k) ? '&f=8' : (AUDIO_FIX3.has(k) ? '&f=7' : ((typeof k === 'string' && k.length > 1 && k[0] === 'h' && !__H_FIX_SKIP.has(k))
+  ? '&f=5' : (AUDIO_FIX2.has(k) ? '&f=6' : (AUDIO_FIX.has(k) ? '&f=1' : '')))));
+const audioSlug = t => (String(t) === 'IT' ? 'it_letters' : String(t).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, ''));
 /* ===== 例句逐词朗读的补充音频（2026-11-07）=====
    有道 dictvoice 是「词典真人录音查词」，不是语音合成：整句请求一律 500
    （120 字节的 JSON），浏览器等 12 秒超时 + 自动重试 12 秒才报失败，

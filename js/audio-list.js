@@ -4,7 +4,7 @@
    ★ 由 _tts/sync_audio_list.py 按 audio/ 目录生成；改音频后重跑它，并把这里的
      ?v= 与 app.js 的 AUDIO_VER 一起升。defer 加载：不挡首屏，file:// 也能用。 */
 window.__AUDIO_LIST = [
-  "a","a_bag_of_chips","a_bar_of_chocolate","a_bottle_of_water","a_box_of","a_box_of_cereal","a_carton_of_milk","a_cup_of_tea",
+  "a","it_letters","a_bag_of_chips","a_bar_of_chocolate","a_bottle_of_water","a_box_of","a_box_of_cereal","a_carton_of_milk","a_cup_of_tea",
   "a_glass_of_milk","a_lot_of","a_piece_of_cake","about","above","abroad","accident","accidents",
   "acid_rain","acrobat","across","action","active","activity","actor","actress",
   "add","adult","adults","advice","afraid","afraid_of","after","afternoon",
