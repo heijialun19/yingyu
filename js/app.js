@@ -7,7 +7,7 @@
 /* 构建标识：家长中心底部会显示它。
    用户报"还是有问题"时，第一句要问的就是"你手上是哪一版" ——
    Service Worker 缓存 + 离线包分发，两个都会造成版本混用（已经踩过两次）。 */
-const BUILD = '2026-12-19.6';
+const BUILD = '2026-12-20.1';
 
 /* 游戏数量的唯一真相源：首页岛屿文案、SEO 元信息、games.html 的 GAMES 数组
    都跟它对账。增删游戏时改这里 + 各页 meta，并跑 _audit/check_facts.py。
@@ -604,8 +604,8 @@ const __H_FIX_SKIP = new Set(['h', 'hour', 'hours', 'honest', 'hi']);
    听成 /p//t/ 的爆破）。.14：/h/ 段电平压到天然比例（0.16→0.07）。.16：字母 U 换派生音。
    .17：修切尾丢弱辅音（hospital 0.58→0.25s 丢 /pɪtəl/）+ 响度归一到有声段 RMS 4792
    （原来中位 2926，比非 h 词低 4.3dB）。查询串 f=4→f=5。 */
-const AUDIO_FIX5 = new Set(["get_up"]);   /* v131 分开读：get + 0.22s 间隔 + up */
-const __audioFixQS = k => (AUDIO_FIX5.has(k) ? '&f=9' : (AUDIO_FIX4.has(k) ? '&f=8' : (AUDIO_FIX3.has(k) ? '&f=7' : ((typeof k === 'string' && k.length > 1 && k[0] === 'h' && !__H_FIX_SKIP.has(k))
+const AUDIO_FIX5 = new Set(["get_up"]);   /* v134 重读：get up 改回 Kokoro 自然连读（文本直出），弃用拼单词的 0.22s 断开版 */
+const __audioFixQS = k => (AUDIO_FIX5.has(k) ? '&f=10' : (AUDIO_FIX4.has(k) ? '&f=8' : (AUDIO_FIX3.has(k) ? '&f=7' : ((typeof k === 'string' && k.length > 1 && k[0] === 'h' && !__H_FIX_SKIP.has(k))
   ? '&f=5' : (AUDIO_FIX2.has(k) ? '&f=6' : (AUDIO_FIX.has(k) ? '&f=1' : ''))))));
 const audioSlug = t => (String(t) === 'IT' ? 'it_letters' : String(t).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, ''));
 /* ===== 例句逐词朗读的补充音频（2026-11-07）=====
