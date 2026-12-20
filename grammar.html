@@ -18,7 +18,7 @@
 <title>句子工厂 · 小鸟英语乐园</title>
 <link rel="canonical" href="https://heijialun19.github.io/yingyu/grammar.html">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/style.css?v=66" onerror="this.onerror=null;this.href='css/style.css?v=66&amp;retry=1'">
+<link rel="stylesheet" href="css/style.css?v=67" onerror="this.onerror=null;this.href='css/style.css?v=67&amp;retry=1'">
 <style>
 /* 句子语法解析面板（只在句子工厂用） */
 .parse{margin-top:12px;background:#F7F9FC;border:2px solid #E3E9F2;border-radius:14px;padding:12px 12px 10px}
@@ -415,6 +415,66 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   height:100%!important;vertical-align:middle!important;margin:0!important}
 
 </style>
+
+<style>
+/* ★ v138 句子工厂横屏：卡片贴顶、选项两列；内容一条不删 */
+@media (orientation: landscape) and (max-height: 620px) {
+  .gs-stage {
+    max-width: none !important; width: 100% !important;
+    padding: 6px 9px 8px !important; gap: 5px !important;
+  }
+  .gs-stage .score-bar { font-size: .78rem !important; line-height: 1.25 !important; }
+  .gs-stage .score-bar b { font-size: .8rem !important; }
+  .gs-stage .score-bar .gs-exit { font-size: .7rem !important; padding: 2px 8px !important; }
+  .gs-stage .gs-chant summary {
+    min-height: 28px !important; padding: 2px 9px !important; font-size: .72rem !important;
+    line-height: 1.3 !important; white-space: nowrap !important;
+    overflow: hidden !important; text-overflow: ellipsis !important;
+  }
+  .gs-stage .gs-chant .gs-chant-body { max-height: 120px; overflow: auto; }
+  .gs-stage .quiz-q { font-size: .92rem !important; line-height: 1.35 !important; margin: 0 !important; }
+  .gs-stage .quiz-tag, .gs-stage .gs-hint { font-size: .7rem !important; line-height: 1.3 !important; }
+  /* 选项横屏两列：长句选项也不再单列竖排到屏幕外 */
+  .gs-stage .opt-row {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important; margin: 0 !important;
+  }
+  .gs-stage .opt {
+    min-height: 38px !important; padding: 4px 8px !important;
+    font-size: .86rem !important; line-height: 1.25 !important; border-radius: 10px !important;
+  }
+  .gs-stage .build-slots { gap: 5px !important; }
+  .gs-stage .slot {
+    min-width: 62px !important; min-height: 38px !important; padding: 3px 8px !important;
+    font-size: .84rem !important; border-radius: 10px !important;
+  }
+  .gs-stage .bank-chip { padding: 3px 9px !important; font-size: .84rem !important; border-radius: 10px !important; }
+  .gs-stage .train-result { min-height: 28px !important; font-size: .9rem !important; margin: 0 !important; }
+  /* 答后解析就地可看，不把下一题按钮顶出屏 */
+  .gs-stage .gs-foot { padding-top: 5px !important; }
+  /* ★ 只裁切语法面板，不能裁 .explain 本身：下一题按钮是插在 #iexp 里的，
+     给 explain 加 overflow 会把出口藏进滚动区（截图验收抓到过）。 */
+  .gs-stage .explain {
+    font-size: .74rem !important; line-height: 1.4 !important;
+    margin-top: 4px !important; padding: 5px 8px !important;
+  }
+  .gs-stage .parse { padding: 5px 7px !important; max-height: 92px; overflow: auto; }
+  .gs-stage .pcell { min-width: 42px !important; padding: 3px 5px !important; }
+  .gs-stage .parse-note { max-height: 58px; overflow: auto; font-size: .68rem !important; line-height: 1.35 !important; }
+  .gs-stage .gs-next { margin-top: 5px !important; }
+  .gs-stage .gs-next .btn { padding: 5px 12px !important; min-height: 34px !important; font-size: .78rem !important; }
+  /* 关卡地图横屏：多列紧凑，42 关不再拖成一长条 */
+  .gs-stages { margin-bottom: 6px !important; }
+  .gs-stage-tab { min-height: 30px !important; padding: 3px 10px !important; font-size: .72rem !important; }
+  .gs-continue { min-height: 34px !important; padding: 5px 12px !important; margin-bottom: 6px !important; font-size: .8rem !important; }
+  .level-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; gap: 6px !important; }
+  .level-card { padding: 5px 6px !important; }
+  .level-card .le { font-size: 20px !important; max-height: 24px !important; margin: 0 !important; }
+  .level-card b { font-size: .7rem !important; line-height: 1.2 !important; margin: 1px 0 !important; }
+  .level-card .formula { font-size: .58rem !important; padding: 2px 4px !important; line-height: 1.2 !important; }
+}
+</style>
+
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
@@ -450,7 +510,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/data.js?v=53"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=276"></script>
+<script src="js/app.js?v=277"></script>
 <script defer src="js/audio-list.js?v=22"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/grammar-engine.js?v=10"></script>

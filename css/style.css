@@ -1105,3 +1105,33 @@ main { animation: wbFadeIn .18s ease both; }
 @media (prefers-reduced-motion: reduce) {
   main { animation: none; }
 }
+
+
+/* ============================================================
+   ★ 2026-12-20 v138 手机横屏适配
+   旧规则只在 max-width:720px 隐藏桌面顶栏/显示底栏；手机横屏宽 1056px
+   会误触发桌面样式：129px 顶栏吃掉一屏、底栏消失、题目选项掉出屏幕。
+   横屏统一按手机口径：顶栏收起、底栏压到 44px、装饰与页眉收起。
+   ============================================================ */
+@media (orientation: landscape) and (max-height: 620px) {
+  html { font-size: 16px !important; }
+  .cloud, .sun, .nav, .page-title { display: none !important; }
+  body { padding-bottom: calc(48px + env(safe-area-inset-bottom)) !important; }
+  main { padding-top: 6px !important; padding-bottom: 12px !important; }
+  .bottom-nav {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    position: fixed !important; left: 0; right: 0; bottom: 0; z-index: 80;
+    height: calc(44px + env(safe-area-inset-bottom));
+    padding: 2px 6px calc(2px + env(safe-area-inset-bottom)) !important;
+    background: #fff !important; border-top: 1px solid #E8EAF0;
+    box-shadow: 0 -3px 10px rgba(45,49,66,.08);
+  }
+  .bottom-nav .bnav {
+    display: flex !important; flex-direction: row !important; align-items: center !important;
+    justify-content: center !important; gap: 4px !important;
+    padding: 2px 0 !important; min-height: 38px !important; font-size: .68rem !important;
+  }
+  .bottom-nav .bnav .nav-emoji { font-size: 17px !important; }
+  .toast { bottom: calc(54px + env(safe-area-inset-bottom)) !important; }
+}
