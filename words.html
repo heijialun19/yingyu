@@ -401,6 +401,25 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   height:100%!important;vertical-align:middle!important;margin:0!important}
 
 </style>
+
+<style>
+/* ===== v137 单词镇卡片流一屏化：只收图标与间距，不删图片/音标/记忆法/按钮 ===== */
+@media (max-width:560px){
+  #app>.card{padding:10px 12px!important}
+  .score-bar{min-height:0!important;padding:0!important;margin-bottom:6px!important;font-size:.82rem!important}
+  .cf-progress{margin-top:3px!important;margin-bottom:2px!important;height:7px!important}
+  .cf-pic{height:80px!important;margin-top:3px!important;margin-bottom:1px!important;font-size:28px!important;overflow:hidden!important}
+  .cf-word{font-size:1.5rem!important;line-height:1.15!important;height:38px!important;margin:1px 0!important}
+  .cf-meta{font-size:.8rem!important;line-height:1.2!important}
+  #app .pbx{margin-top:3px!important;margin-bottom:1px!important;gap:3px!important;min-height:0!important}
+  .cf-zh{font-size:.95rem!important;line-height:1.2!important;margin-top:3px!important}
+  .mem-box{padding:5px 8px!important;margin-top:5px!important;font-size:.74rem!important;line-height:1.35!important}
+  #app>.card>div:nth-last-child(2){margin-top:6px!important;gap:6px!important}
+  #app>.card>div:nth-last-child(2) .btn{height:40px!important;min-height:40px!important;padding:4px 10px!important;font-size:.84rem!important}
+  #app>.card>div:last-child{margin-top:4px!important}
+  #app>.card>div:last-child .btn{height:36px!important;min-height:36px!important;font-size:.8rem!important}
+}
+</style>
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
@@ -441,7 +460,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/data.js?v=53"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=275"></script>
+<script src="js/app.js?v=276"></script>
 <script src="js/grammar-engine.js?v=10"></script>
 <script defer src="js/audio-list.js?v=22"></script>
 <script src="js/sentence.js?v=52"></script>

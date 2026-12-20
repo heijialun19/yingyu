@@ -370,6 +370,61 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   height:100%!important;vertical-align:middle!important;margin:0!important}
 
 </style>
+
+<style>
+/* ===== v137 课本学词卡一屏化（只收间距/图标，不删任何知识点） ===== */
+@media (max-width:560px){
+  #app>button.btn{height:34px!important;min-height:34px!important;padding:3px 12px!important;margin-bottom:6px!important;font-size:.82rem!important}
+  #app>.card{padding:10px 12px!important}
+  .pep-grid{gap:6px!important}
+  .pep-book{padding:8px 4px!important}
+  .pb-cover{width:74px!important;height:98px!important}
+  .pb-cover .pb-g{font-size:.82rem!important;line-height:1.2!important}
+  .pep-book b{font-size:.78rem!important;line-height:1.2!important}
+  .pep-book small{font-size:.62rem!important;line-height:1.2!important}
+  .pep-unit{padding:7px 9px!important;margin-top:5px!important}
+  .pep-unit .pu-main b{font-size:.9rem!important;line-height:1.2!important}
+  .pep-unit .pu-main small{font-size:.68rem!important;line-height:1.25!important}
+  .pu-act{width:38px;height:38px!important;font-size:17px!important}
+  .score-bar{min-height:0!important;padding:0!important;margin-bottom:6px!important;font-size:.82rem!important}
+  .point-card{padding:7px 10px!important;margin:0 0 6px!important}
+  .point-card h3{font-size:.9rem!important;margin:3px 0!important}
+  .point-card .pc-kid{font-size:.78rem!important;line-height:1.35!important;margin:0 0 4px!important}
+  .point-card .pc-tip{font-size:.74rem!important;padding:4px 8px!important;margin-bottom:4px!important}
+  .point-card .pc-en{font-size:.78rem!important;padding:5px 8px!important}
+  .point-card .pc-zh{font-size:.7rem!important;margin-top:3px!important}
+  .pep-bigword{padding:2px 0 0!important}
+  .pep-bigword .pw-ic{font-size:30px!important;min-height:58px!important;line-height:1.1!important}
+  .pep-bigword .pw-word{font-size:1.5rem!important;line-height:1.15!important;margin:1px 0!important}
+  .pep-bigword .pw-ipa{font-size:.82rem!important;line-height:1.2!important}
+  .pep-bigword .pw-zh{font-size:.92rem!important;line-height:1.2!important;margin:1px 0!important}
+  .spell-line{padding:3px 7px!important;margin-top:4px!important;font-size:.78rem!important;line-height:1.25!important}
+  #app .pbx{margin-top:3px!important;margin-bottom:1px!important;gap:3px!important;min-height:0!important}
+  .mem-box{padding:4px 8px!important;margin-top:4px!important;font-size:.74rem!important;line-height:1.35!important}
+  .fam{margin-top:4px!important;padding:2px 6px!important;font-size:.68rem!important}
+  #app>.card>div:last-child{margin-top:7px!important;gap:6px!important}
+  #app>.card>div:last-child .btn{height:38px!important;min-height:38px!important;padding:4px 10px!important;font-size:.84rem!important}
+}
+@media (max-width:560px) and (max-height:680px){
+  #app>.card{padding:7px 10px!important}
+  .pep-bigword .pw-ic{min-height:48px!important;font-size:26px!important}
+  .pep-bigword .pw-word{font-size:1.35rem!important}
+  .mem-box{line-height:1.25!important}
+  #app>.card>div:last-child .btn{height:36px!important;min-height:36px!important}
+  .pb-cover{width:68px!important;height:86px!important}
+  .pep-grid{gap:5px!important}
+  #app>div:not(.card)[style*="text-align:center"]{margin-top:6px!important}
+  #app>div:not(.card)[style*="text-align:center"] .btn{height:38px!important;min-height:38px!important;font-size:.82rem!important}
+  /* 单元列表：页头与每条单元卡再收一档，6 个单元尽量落进一屏 */
+  #app>.card{padding:7px 10px!important}
+  #app>.card>div{font-size:1rem!important}
+  #app>.card>div>div:first-child{font-size:28px!important}
+  .pep-unit{padding:5px 7px!important;margin-top:4px!important}
+  .pep-unit .pu-main b{font-size:.86rem!important}
+  .pep-unit .pu-main small{font-size:.64rem!important}
+  .pu-act{width:34px;height:34px!important;font-size:16px!important}
+}
+</style>
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
@@ -410,7 +465,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="js/ipa.js?v=13"></script>
 <script src="js/data.js?v=53"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=275"></script>
+<script src="js/app.js?v=276"></script>
 <script defer src="js/sentence.js?v=52"></script>
 <script defer src="js/audio-list.js?v=22"></script>
 <script src="js/pep-data.js?v=3"></script>
