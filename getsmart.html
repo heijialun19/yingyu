@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/style.css?v=67" onerror="this.onerror=null;this.href='css/style.css?v=67&amp;retry=1'">
+<link rel="stylesheet" href="css/style.css?v=68" onerror="this.onerror=null;this.href='css/style.css?v=68&amp;retry=1'">
 <style>
 /* ---- Get Smart 学堂专属样式（其余复用全站） ---- */
 .gs-levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
@@ -348,6 +348,76 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   .gs-level{padding:4px 5px!important}
 }
 </style>
+
+<style>
+/* ★ v139 Get Smart 横屏：学词卡/句型页一屏（不删知识点，只收图标与间距） */
+@media (orientation: landscape) and (max-height: 620px) {
+  #app > button.btn { height: 30px !important; min-height: 30px !important; padding: 2px 10px !important; margin-bottom: 3px !important; font-size: .78rem !important; }
+  #app > .card { max-width: 920px !important; padding: 7px 12px !important; }
+  .score-bar { min-height: 0 !important; padding: 0 !important; margin-bottom: 4px !important; font-size: .76rem !important; }
+  .gs-steps { margin: 2px 0 4px !important; gap: 4px !important; }
+  .gs-step { font-size: .62rem !important; padding: 2px 8px !important; }
+  .gs-bigword { padding: 0 !important; }
+  .gs-bigword .gw-ic { font-size: 34px !important; line-height: 1.05 !important; }
+  .gs-bigword .btn.coral { font-size: .96rem !important; height: 34px !important; min-height: 34px !important; margin: 2px 0 !important; padding: 2px 14px !important; }
+  .gs-bigword .gw-ipa { font-size: .74rem !important; line-height: 1.15 !important; min-height: 1.1em !important; }
+  .gw-spl { font-size: .7rem !important; margin-top: 1px !important; }
+  .gs-bigword .gw-zh { font-size: .9rem !important; line-height: 1.15 !important; margin: 0 0 2px !important; }
+  .gs-sent { padding: 4px 8px !important; margin-top: 3px !important; font-size: .74rem !important; line-height: 1.3 !important; max-height: 58px; overflow: auto; border-width: 2px !important; border-radius: 10px !important; }
+  .gw-mem { padding: 4px 8px !important; margin-top: 3px !important; font-size: .7rem !important; line-height: 1.3 !important; max-height: 40px; overflow: auto; border-radius: 9px !important; }
+  #app .pbx { margin-top: 2px !important; margin-bottom: 0 !important; gap: 2px !important; min-height: 0 !important; }
+  .gs-navrow { margin-top: 5px !important; gap: 6px !important; }
+  .gs-navrow .btn { height: 34px !important; min-height: 34px !important; padding: 3px 10px !important; font-size: .8rem !important; }
+  /* 句型页 */
+  .gs-sentcard { padding: 8px 12px !important; margin-bottom: 6px !important; border-width: 2px !important; border-radius: 12px !important; }
+  .gs-sentcard .se { font-size: 1rem !important; line-height: 1.3 !important; }
+  .gs-sentcard .sz { font-size: .76rem !important; margin-top: 1px !important; }
+  .gs-sentcard + div { margin: 4px 0 !important; }
+  .gs-sentcard + div .btn { height: 32px !important; min-height: 32px !important; padding: 2px 12px !important; font-size: .78rem !important; }
+  .gs-sentcard + div + p { font-size: .72rem !important; margin: 3px 0 !important; }
+  /* 闯关选项 */
+  .opt-row { gap: 6px !important; }
+  .opt { min-height: 42px !important; padding: 5px 8px !important; font-size: .86rem !important; border-radius: 12px !important; border-width: 2px !important; }
+}
+</style>
+
+<style>
+/* ★ v139b Get Smart 横屏学词卡两栏 + 矮横屏档 */
+@media (orientation: landscape) and (max-height: 620px) {
+  .gs-bigword { display: grid !important; grid-template-columns: minmax(190px, 280px) minmax(0, 1fr); column-gap: 16px; row-gap: 2px; align-items: center; }
+  .gs-bigword .gw-ic { grid-column: 1; grid-row: 1; justify-self: center; }
+  .gs-bigword > .btn.coral { grid-column: 1; grid-row: 2; justify-self: center; }
+  .gs-bigword .gw-ipa { grid-column: 1; grid-row: 3; }
+  .gs-bigword .gw-zh { grid-column: 1; grid-row: 4; }
+  .gs-bigword .pbx { grid-column: 2; grid-row: 1; align-self: end; }
+  .gs-bigword .gw-mem { grid-column: 2; grid-row: 2 / span 2; align-self: start; max-height: none !important; overflow: visible !important; }
+  .gs-bigword .gs-sent { grid-column: 2; grid-row: 4 / span 2; align-self: start; max-height: none !important; overflow: visible !important; }
+}
+@media (orientation: landscape) and (max-height: 420px) {
+  #app > button.btn { height: 26px !important; min-height: 26px !important; margin-bottom: 2px !important; font-size: .72rem !important; padding: 1px 9px !important; }
+  #app > .card { padding: 5px 10px !important; }
+  .score-bar { margin-bottom: 2px !important; font-size: .7rem !important; }
+  .gs-steps { margin: 1px 0 2px !important; }
+  .gs-step { font-size: .56rem !important; padding: 1px 6px !important; }
+  .gs-bigword .gw-ic { font-size: 26px !important; }
+  .gs-bigword .gw-ic .wsvg { font-size: 26px !important; }
+  .gs-bigword .btn.coral { height: 30px !important; min-height: 30px !important; font-size: .84rem !important; padding: 2px 10px !important; margin: 1px 0 !important; }
+  .gs-bigword .gw-ipa { font-size: .7rem !important; }
+  .gs-bigword .gw-zh { font-size: .82rem !important; }
+  .gs-sent { font-size: .68rem !important; padding: 2px 6px !important; margin-top: 1px !important; }
+  .gw-mem { font-size: .64rem !important; padding: 2px 6px !important; margin-top: 1px !important; }
+  .gs-navrow { margin-top: 2px !important; }
+  .gs-navrow .btn { height: 30px !important; min-height: 30px !important; font-size: .76rem !important; }
+  /* 句型页再收 */
+  .gs-sentcard { padding: 5px 10px !important; margin-bottom: 3px !important; }
+  .gs-sentcard .se { font-size: .92rem !important; }
+  .gs-sentcard .sz { font-size: .7rem !important; }
+  .gs-sentcard + div .btn { height: 28px !important; min-height: 28px !important; font-size: .72rem !important; }
+  .gs-sentcard + div + p { font-size: .66rem !important; margin: 1px 0 !important; }
+}
+</style>
+
+
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
@@ -381,7 +451,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="js/ipa-gs.js?v=4"></script>
 <script src="js/data.js?v=53"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=277"></script>
+<script src="js/app.js?v=278"></script>
 <script defer src="js/audio-list.js?v=22"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/getsmart-data.js?v=19"></script>

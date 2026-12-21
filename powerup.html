@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://heijialun19.github.io/yingyu/powerup.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/style.css?v=67" onerror="this.onerror=null;this.href='css/style.css?v=67&amp;retry=1'">
+<link rel="stylesheet" href="css/style.css?v=68" onerror="this.onerror=null;this.href='css/style.css?v=68&amp;retry=1'">
 <style>
 /* ---- Power Up 专栏样式（与人教页同一套视觉组件） ---- */
 .pep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -469,6 +469,90 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   .pu-learn .spell-line{padding:3px 9px!important;margin-top:5px!important}
 }
 </style>
+
+<style>
+/* ★ v139 Power Up 横屏：学词卡/拼词页一屏（不删内容，只收图标与间距） */
+@media (orientation: landscape) and (max-height: 620px) {
+  #app > button.btn { height: 30px !important; min-height: 30px !important; padding: 2px 10px !important; margin-bottom: 4px !important; font-size: .78rem !important; }
+  #app > .card { max-width: 920px !important; padding: 7px 12px !important; }
+  .pu-learn .score-bar { margin-bottom: 4px !important; gap: 4px !important; font-size: .76rem !important; line-height: 1.2 !important; }
+  .pu-learn .score-bar b { font-size: .78rem !important; }
+  .pu-learn .score-bar span { font-size: .7rem !important; }
+  .pu-pts-hint { padding: 2px 4px 2px 8px !important; margin: 0 0 4px !important; border-radius: 10px !important; }
+  .pu-pts-hint span { font-size: .7rem !important; }
+  .pu-pts-hint .btn { height: 26px !important; min-height: 26px !important; padding: 0 9px !important; font-size: .7rem !important; }
+  .pu-learn .pep-bigword { padding: 0 !important; }
+  .pu-learn .pw-ic { font-size: 26px !important; min-height: 36px !important; height: 36px !important; }
+  .pu-learn .pw-word { font-size: 1.32rem !important; line-height: 1.1 !important; margin: 0 !important; }
+  .pu-learn .pw-ipa { font-size: .74rem !important; min-height: 1.1em !important; line-height: 1.15 !important; }
+  .pu-learn .pw-ipa .pos-badge { font-size: .62rem !important; padding: 0 7px !important; }
+  .pu-learn .pw-zh { font-size: .86rem !important; line-height: 1.15 !important; margin: 0 !important; }
+  .pu-learn .spell-line { padding: 1px 6px !important; margin-top: 3px !important; font-size: .68rem !important; line-height: 1.2 !important; border-radius: 8px !important; }
+  .pu-learn .pbx.pbx-slim { margin-top: 2px !important; margin-bottom: 0 !important; gap: 2px !important; min-height: 0 !important; }
+  .pu-learn .mem-box { font-size: .68rem !important; line-height: 1.3 !important; padding: 3px 7px !important; margin-top: 3px !important; max-height: 42px; overflow: auto; border-radius: 9px !important; }
+  .pu-learn .fam { font-size: .62rem !important; margin-top: 2px !important; padding: 1px 6px !important; }
+  .pu-acts-row { margin-top: 6px !important; gap: 6px !important; }
+  .pu-acts-row .btn { height: 34px !important; min-height: 34px !important; padding: 0 8px !important; font-size: .8rem !important; border-radius: 12px !important; }
+  .pu-endtip { font-size: .68rem !important; margin: 3px 0 0 !important; line-height: 1.3 !important; }
+  /* 拼词页 */
+  .spell-progress { height: 8px !important; margin: 4px 0 2px !important; }
+  .spell-stage { padding: 0 !important; }
+  .spell-stage .sp-ic { font-size: 28px !important; min-height: 38px !important; line-height: 1.05 !important; }
+  .spell-stage .sp-zh { font-size: .98rem !important; margin-top: 0 !important; }
+  .spell-stage .sp-speaker { margin-top: 2px !important; height: 32px !important; min-height: 32px !important; padding: 2px 12px !important; font-size: .78rem !important; }
+  .spell-slots { margin: 6px 0 3px !important; min-height: 44px !important; gap: 6px !important; }
+  .spell-slots .slot { min-width: 42px !important; height: 44px !important; min-height: 44px !important; padding: 0 8px !important; font-size: 1.12rem !important; border-radius: 10px !important; }
+  .spell-tiles { margin-top: 6px !important; gap: 6px !important; }
+  .spell-tiles .tile { min-width: 42px !important; height: 40px !important; padding: 0 9px !important; font-size: 1.02rem !important; border-radius: 11px !important; border-width: 2px !important; }
+  .spell-tip { margin-top: 4px !important; font-size: .72rem !important; min-height: 0 !important; }
+  .spell-tip + div { margin-top: 4px !important; }
+  .spell-tip + div .btn { height: 32px !important; min-height: 32px !important; padding: 2px 12px !important; font-size: .78rem !important; }
+}
+</style>
+
+<style>
+/* ★ v139b Power Up 横屏学词卡两栏 + 矮横屏档 */
+@media (orientation: landscape) and (max-height: 620px) {
+  .pu-learn .pep-bigword { display: grid !important; grid-template-columns: minmax(190px, 280px) minmax(0, 1fr); column-gap: 16px; row-gap: 2px; align-items: center; }
+  .pu-learn .pep-bigword .pw-ic { grid-column: 1; grid-row: 1; }
+  .pu-learn .pep-bigword .pw-word { grid-column: 1; grid-row: 2; }
+  .pu-learn .pep-bigword .pw-ipa { grid-column: 1; grid-row: 3; }
+  .pu-learn .pep-bigword .pw-zh { grid-column: 1; grid-row: 4; }
+  .pu-learn .pep-bigword .spell-line { grid-column: 2; grid-row: 1; align-self: end; margin-top: 0 !important; }
+  .pu-learn .pep-bigword .pbx { grid-column: 2; grid-row: 2; align-self: center; }
+  .pu-learn .pep-bigword .mem-box { grid-column: 2; grid-row: 3 / span 2; align-self: start; max-height: none !important; overflow: visible !important; }
+  .pu-learn .pep-bigword .fam { grid-column: 2; grid-row: 5; justify-self: start; }
+}
+@media (orientation: landscape) and (max-height: 420px) {
+  #app > button.btn { height: 26px !important; min-height: 26px !important; margin-bottom: 2px !important; font-size: .72rem !important; padding: 1px 9px !important; }
+  #app > .card { padding: 5px 10px !important; }
+  .pu-learn .score-bar { margin-bottom: 2px !important; font-size: .7rem !important; }
+  .pu-pts-hint { padding: 1px 3px 1px 6px !important; margin-bottom: 2px !important; }
+  .pu-pts-hint span { font-size: .64rem !important; }
+  .pu-pts-hint .btn { height: 24px !important; min-height: 24px !important; font-size: .66rem !important; }
+  .pu-learn .pw-ic { font-size: 22px !important; min-height: 28px !important; height: 28px !important; }
+  .pu-learn .pw-word { font-size: 1.2rem !important; }
+  .pu-learn .pw-zh { font-size: .8rem !important; }
+  .pu-learn .mem-box { font-size: .64rem !important; padding: 2px 6px !important; }
+  .pu-acts-row { margin-top: 3px !important; }
+  .pu-acts-row .btn { height: 30px !important; min-height: 30px !important; font-size: .76rem !important; }
+  .pu-endtip { font-size: .62rem !important; margin-top: 1px !important; }
+  /* 拼词页再收一档 */
+  .spell-stage .sp-ic { font-size: 22px !important; min-height: 26px !important; height: 26px !important; }
+  .spell-stage .sp-zh { font-size: .88rem !important; }
+  .spell-stage .sp-speaker { height: 28px !important; min-height: 28px !important; font-size: .72rem !important; padding: 1px 10px !important; }
+  .spell-stage > div[style*="min-height:1.3em"] { font-size: .72rem !important; min-height: 1em !important; }
+  .spell-slots { margin: 3px 0 2px !important; min-height: 36px !important; }
+  .spell-slots .slot { height: 36px !important; min-height: 36px !important; min-width: 36px !important; font-size: .98rem !important; }
+  .spell-tiles { margin-top: 3px !important; }
+  .spell-tiles .tile { height: 34px !important; min-height: 34px !important; min-width: 36px !important; font-size: .92rem !important; }
+  .spell-tip { margin-top: 2px !important; font-size: .66rem !important; }
+  .spell-tip + div { margin-top: 2px !important; }
+  .spell-tip + div .btn { height: 28px !important; min-height: 28px !important; font-size: .72rem !important; }
+}
+</style>
+
+
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
@@ -509,7 +593,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="js/ipa.js?v=13"></script>
 <script src="js/data.js?v=53"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=277"></script>
+<script src="js/app.js?v=278"></script>
 <script defer src="js/sentence.js?v=52"></script>
 <script defer src="js/audio-list.js?v=22"></script>
 <!-- 2026-11-12.3：课本页是唯一用到全部三块的页面；数据先载、工具后载。 -->

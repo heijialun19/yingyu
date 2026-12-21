@@ -18,7 +18,7 @@
 <title>单词镇 · 小鸟英语乐园</title>
 <link rel="canonical" href="https://heijialun19.github.io/yingyu/words.html">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/style.css?v=67" onerror="this.onerror=null;this.href='css/style.css?v=67&amp;retry=1'">
+<link rel="stylesheet" href="css/style.css?v=68" onerror="this.onerror=null;this.href='css/style.css?v=68&amp;retry=1'">
 <style>
 /* ---------- 拼写工坊 · 六步法 ---------- */
 .sp-steps{display:flex;gap:4px;list-style:none;padding:0;margin:0 0 14px}
@@ -420,6 +420,55 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   #app>.card>div:last-child .btn{height:36px!important;min-height:36px!important;font-size:.8rem!important}
 }
 </style>
+<style>
+/* ★ v139 单词镇卡片学横屏：卡片一屏（不删图/音标/记忆法/按钮） */
+@media (orientation: landscape) and (max-height: 620px) {
+  #app > .card { max-width: 920px !important; padding: 7px 12px !important; }
+  .score-bar { min-height: 0 !important; padding: 0 !important; margin-bottom: 4px !important; font-size: .76rem !important; }
+  .cf-progress { height: 6px !important; margin: 2px 0 1px !important; }
+  #app > .card > div[style*="padding:10px 0 4px"] { padding: 0 !important; }
+  .cf-pic { height: 58px !important; margin: 1px 0 0 !important; font-size: 20px !important; overflow: hidden !important; }
+  .cf-pic .wsvg { width: 58px !important; height: 58px !important; font-size: 26px !important; }
+  .cf-word { font-size: 1.35rem !important; line-height: 1.1 !important; height: 34px !important; margin: 0 !important; }
+  .cf-meta { font-size: .74rem !important; line-height: 1.15 !important; margin-top: 0 !important; }
+  #app .pbx { margin-top: 2px !important; margin-bottom: 0 !important; gap: 2px !important; min-height: 0 !important; }
+  .cf-zh { font-size: .92rem !important; line-height: 1.15 !important; margin-top: 3px !important; }
+  .mem-box { padding: 3px 7px !important; margin-top: 3px !important; font-size: .68rem !important; line-height: 1.3 !important; max-height: 42px; overflow: auto; border-radius: 9px !important; }
+  #app > .card > div:nth-last-child(2) { margin-top: 5px !important; gap: 6px !important; }
+  #app > .card > div:nth-last-child(2) .btn { height: 34px !important; min-height: 34px !important; padding: 3px 10px !important; font-size: .8rem !important; }
+  #app > .card > div:last-child { margin-top: 4px !important; }
+  #app > .card > div:last-child .btn { height: 30px !important; min-height: 30px !important; padding: 2px 10px !important; font-size: .76rem !important; }
+}
+</style>
+
+<style>
+/* ★ v139b 单词镇卡片学横屏两栏 + 矮横屏档 */
+@media (orientation: landscape) and (max-height: 620px) {
+  #app > .card > div[style*="padding:10px 0 4px"] { display: grid !important; grid-template-columns: minmax(180px, 250px) minmax(0, 1fr); column-gap: 16px; row-gap: 2px; align-items: center; padding: 0 !important; }
+  #app > .card > div[style*="padding:10px 0 4px"] > .cf-pic { grid-column: 1; grid-row: 1; }
+  #app > .card > div[style*="padding:10px 0 4px"] > .cf-word { grid-column: 1; grid-row: 2; }
+  #app > .card > div[style*="padding:10px 0 4px"] > .cf-meta { grid-column: 1; grid-row: 3; }
+  #app > .card > div[style*="padding:10px 0 4px"] > .cf-zh { grid-column: 1; grid-row: 4; }
+  #app > .card > div[style*="padding:10px 0 4px"] > .pbx { grid-column: 2; grid-row: 1; align-self: end; }
+  #app > .card > div[style*="padding:10px 0 4px"] > .mem-box { grid-column: 2; grid-row: 2 / span 2; align-self: start; max-height: none !important; overflow: visible !important; }
+  #app > .card > div[style*="padding:10px 0 4px"] > .fam { grid-column: 2; grid-row: 4 / span 2; align-self: start; justify-self: start; }
+}
+@media (orientation: landscape) and (max-height: 420px) {
+  #app > .card { padding: 5px 10px !important; }
+  .score-bar { margin-bottom: 2px !important; font-size: .7rem !important; }
+  .cf-pic { height: 44px !important; }
+  .cf-pic .wsvg { width: 44px !important; height: 44px !important; font-size: 20px !important; }
+  .cf-word { font-size: 1.2rem !important; height: 30px !important; }
+  .cf-zh { font-size: .82rem !important; }
+  .mem-box { font-size: .64rem !important; padding: 2px 6px !important; }
+  #app > .card > div:nth-last-child(2) { margin-top: 3px !important; }
+  #app > .card > div:nth-last-child(2) .btn { height: 30px !important; min-height: 30px !important; font-size: .76rem !important; }
+  #app > .card > div:last-child { margin-top: 2px !important; }
+  #app > .card > div:last-child .btn { height: 26px !important; min-height: 26px !important; font-size: .72rem !important; }
+}
+</style>
+
+
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
@@ -460,7 +509,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/data.js?v=53"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=277"></script>
+<script src="js/app.js?v=278"></script>
 <script src="js/grammar-engine.js?v=10"></script>
 <script defer src="js/audio-list.js?v=22"></script>
 <script src="js/sentence.js?v=52"></script>

@@ -1116,8 +1116,9 @@ main { animation: wbFadeIn .18s ease both; }
 @media (orientation: landscape) and (max-height: 620px) {
   html { font-size: 16px !important; }
   .cloud, .sun, .nav, .page-title { display: none !important; }
-  body { padding-bottom: calc(48px + env(safe-area-inset-bottom)) !important; }
-  main { padding-top: 6px !important; padding-bottom: 12px !important; }
+  /* 底栏 44px + 安全区，body 只留同样的高度，main 不再额外加底距，避免短横屏凭空多出滚动 */
+  body { padding-bottom: calc(44px + env(safe-area-inset-bottom)) !important; }
+  main { padding-top: 6px !important; padding-bottom: 0 !important; }
   .bottom-nav {
     display: grid !important;
     grid-template-columns: repeat(4, 1fr) !important;
