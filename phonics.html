@@ -580,7 +580,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=280"></script>
+<script src="js/app.js?v=281"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/phonics.js?v=16"></script>
@@ -1202,7 +1202,7 @@ function levelHTML(lv) {
   const nav = `<div class="ph-nav">
       ${idx > 0 ? `<button class="btn ghost" onclick="phGo('${PH_LEVELS[idx - 1].id}')">◀ 上一关</button>` : ''}
       ${bookBtn}
-      ${idx < PH_LEVELS.length - 1 ? `<button class="btn coral" onclick="phGo('${PH_LEVELS[idx + 1].id}')">下一关：${esc(PH_LEVELS[idx + 1].name)} ▶</button>` : ''}
+      ${idx < PH_LEVELS.length - 1 ? `<button class="btn coral" onclick="phGo('${PH_LEVELS[idx + 1].id}')">${PH_LEVELS[idx + 1].kind === 'toolbox' ? '工具箱' : '下一关：' + esc(PH_LEVELS[idx + 1].name)} ▶</button>` : ''}
     </div>`;
   const head = `<div class="ph-stage-head">
       <span class="ph-num">${lv.icon}</span><h2>${esc(lv.id)} · ${esc(lv.name)}</h2>
@@ -1436,8 +1436,12 @@ function phEnterLesson(lv) {
   if (t) t.textContent = lv ? lv.name : '拼读课';
   const step = document.getElementById('phLessonStep');
   if (step && lv) {
+    /* ★ v142：13 关只数 L1–L13（工具箱 TX 不是关卡，原来把 TX 算进去显示「第 1 / 14 关」） */
+    const total = PH_LEVELS.filter(x => /^L\d+$/.test(x.id)).length;
     const i = PH_LEVELS.findIndex(x => x.id === lv.id);
-    step.textContent = i >= 0 ? ('第 ' + (i + 1) + ' / ' + PH_LEVELS.length + ' 关') : '';
+    step.textContent = i < 0 ? ''
+      : lv.kind === 'toolbox' ? ('工具箱 · 13 关之外')
+      : ('第 ' + (i + 1) + ' / ' + total + ' 关');
   }
 }
 function phExitLesson(keepHistory) {
