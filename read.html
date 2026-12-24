@@ -18,7 +18,7 @@
 <title>读书馆 · 120 本分级读物 · 小鸟英语乐园</title>
 <link rel="canonical" href="https://heijialun19.github.io/yingyu/read.html">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/style.css?v=68" onerror="this.onerror=null;this.href='css/style.css?v=68&amp;retry=1'">
+<link rel="stylesheet" href="css/style.css?v=69" onerror="this.onerror=null;this.href='css/style.css?v=69&amp;retry=1'">
 <style>
 /* 读书馆页内样式（只有这一页用） */
 /* 2026-11-22.8 书架改版：一次只开一站（12 本），每本是封面卡。
@@ -820,6 +820,24 @@ body.is-reading .bottom-nav{display:none!important;visibility:hidden!important}
   .bk-card small, .bk-card .bk-sub { font-size: .52rem !important; line-height: 1.05 !important; }
   #shelf .bk-level-label, .bk-station-title { margin-bottom: 1px !important; }
 }
+/* ★ v144 读书馆站标签十色：与听力馆同一套彩虹色（一到十各一色），当前站反白，读完角标 ✓ */
+.bk-stations .bk-st:nth-child(1){--sb:#FFF0F0;--sd:#FF9A9A;--si:#C92A2A}
+.bk-stations .bk-st:nth-child(2){--sb:#FFF4E6;--sd:#FFB36B;--si:#B54708}
+.bk-stations .bk-st:nth-child(3){--sb:#FFF9DB;--sd:#F2CC00;--si:#7A5C00}
+.bk-stations .bk-st:nth-child(4){--sb:#F1FBE2;--sd:#A9DB4F;--si:#4C7A0B}
+.bk-stations .bk-st:nth-child(5){--sb:#E9FBEC;--sd:#6ACB82;--si:#1B7A39}
+.bk-stations .bk-st:nth-child(6){--sb:#E6FAF3;--sd:#59D3B5;--si:#0B7261}
+.bk-stations .bk-st:nth-child(7){--sb:#EAF4FF;--sd:#7CB8FF;--si:#1B5FAB}
+.bk-stations .bk-st:nth-child(8){--sb:#EEF0FF;--sd:#9AAEFF;--si:#3947C4}
+.bk-stations .bk-st:nth-child(9){--sb:#F5EEFF;--sd:#BE9BFF;--si:#6A32C4}
+.bk-stations .bk-st:nth-child(10){--sb:#FFEFF6;--sd:#FF9CC7;--si:#B22A62}
+.bk-stations .bk-st{background:var(--sb);border-color:var(--sd);color:var(--si);border-width:2px}
+.bk-stations .bk-st.done{background:var(--sb);border-color:var(--si);color:var(--si)}
+.bk-stations .bk-st.on{background:var(--si);border-color:var(--si);color:#fff;box-shadow:0 2px 0 rgba(45,49,66,.12)}
+.bk-stations .bk-st.done.on{background:var(--si);border-color:var(--si);color:#fff}
+.bk-stations .bk-st.done::after{content:'✓';position:absolute;top:-6px;right:-3px;width:15px;height:15px;
+  border-radius:50%;background:#fff;color:#2F9E44;font-size:10px;line-height:15px;text-align:center;
+  font-weight:900;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 </style>
 
 
@@ -878,7 +896,7 @@ body.is-reading .bottom-nav{display:none!important;visibility:hidden!important}
 <script src="js/data.js?v=54"></script>
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=282"></script>
+<script src="js/app.js?v=283"></script>
 <script src="js/books-data.js?v=29"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>

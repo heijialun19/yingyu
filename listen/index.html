@@ -216,6 +216,19 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
   justify-content:center!important;font-size:.92rem!important;padding:0!important;border-radius:12px!important;
   touch-action:manipulation}
 #lvbar{display:none!important}
+/* ★ v144 站标签十色：一站一色（按一到十排序成彩虹），一眼分辨不混排；当前站反白高亮 */
+.lvpick b:nth-child(1),.lvbar b:nth-child(1){--sb:#FFF0F0;--sd:#FF9A9A;--si:#C92A2A}
+.lvpick b:nth-child(2),.lvbar b:nth-child(2){--sb:#FFF4E6;--sd:#FFB36B;--si:#B54708}
+.lvpick b:nth-child(3),.lvbar b:nth-child(3){--sb:#FFF9DB;--sd:#F2CC00;--si:#7A5C00}
+.lvpick b:nth-child(4),.lvbar b:nth-child(4){--sb:#F1FBE2;--sd:#A9DB4F;--si:#4C7A0B}
+.lvpick b:nth-child(5),.lvbar b:nth-child(5){--sb:#E9FBEC;--sd:#6ACB82;--si:#1B7A39}
+.lvpick b:nth-child(6),.lvbar b:nth-child(6){--sb:#E6FAF3;--sd:#59D3B5;--si:#0B7261}
+.lvpick b:nth-child(7),.lvbar b:nth-child(7){--sb:#EAF4FF;--sd:#7CB8FF;--si:#1B5FAB}
+.lvpick b:nth-child(8),.lvbar b:nth-child(8){--sb:#EEF0FF;--sd:#9AAEFF;--si:#3947C4}
+.lvpick b:nth-child(9),.lvbar b:nth-child(9){--sb:#F5EEFF;--sd:#BE9BFF;--si:#6A32C4}
+.lvpick b:nth-child(10),.lvbar b:nth-child(10){--sb:#FFEFF6;--sd:#FF9CC7;--si:#B22A62}
+.lvpick b,.lvbar b{background:var(--sb);border-color:var(--sd);color:var(--si)}
+.lvpick b.cur,.lvbar b.cur{background:var(--si);border-color:var(--si);color:#fff;box-shadow:0 2px 0 rgba(45,49,66,.12)}
 </style>
 </head>
 <body>

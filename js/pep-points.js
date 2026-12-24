@@ -353,6 +353,7 @@ function pbxHTML(w, opt) {
   const e = PBR[i];
   const sylSep = opt.slim ? '<i class="pbx-dot">·</i>' : '<i class="pbx-mid">·</i>';
   const sylHTML = [];
+  let chunkNo = 0;   /* v144：音素块按全局顺序循环六色，相邻块不同色 */
   e.d.parts.forEach((p, pi) => {
     if (pi) sylHTML.push('<span class="pbx-slash">／</span>');
     /* 视觉词按「词段」整体认读，短语里其它能拆的词仍照常拆 */
@@ -363,7 +364,7 @@ function pbxHTML(w, opt) {
     p.syls.forEach((s, si) => {
       if (si) sylHTML.push(sylSep);
       const chips = s.blocks.map((b, bi) => {
-        const cls = b.url ? 'pbx-b' : 'pbx-b pbx-b-x';
+        const cls = b.url ? ('pbx-b pbx-c' + ((chunkNo++ % 6) + 1)) : 'pbx-b pbx-b-x';
         const fn = b.url ? 'pbxPlayOne' : 'pbxExplain';
         const tip = b.url ? ('点我听 ' + b.raw + ' 的音')
           : ((b.note || (b.raw + ' 在这个词里不单独发音')) + '（点一下听整词）');

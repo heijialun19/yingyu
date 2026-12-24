@@ -18,7 +18,7 @@
 <title>自然拼读课 · 分级闯关 · 小鸟英语乐园</title>
 <link rel="canonical" href="https://heijialun19.github.io/yingyu/phonics.html">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/style.css?v=68" onerror="this.onerror=null;this.href='css/style.css?v=68&amp;retry=1'">
+<link rel="stylesheet" href="css/style.css?v=69" onerror="this.onerror=null;this.href='css/style.css?v=69&amp;retry=1'">
 <style>
 /* 拼读课页内样式（不进 style.css：只有这一页用） */
 /* ---- 关卡地图 ---- */
@@ -515,6 +515,19 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 .wsvg>span.emj-img.emj-img,.wsvg .emj-img{display:block!important;width:100%!important;
   height:100%!important;vertical-align:middle!important;margin:0!important}
 
+/* ★ v144 拼读页：可拼块 .pb 与音节 .pw-syl 也按顺序六色，和词卡拼读拆块同一套色系 */
+.pw-blocks .pb:nth-of-type(1){background:#EAF4FF;border-color:#7CB8FF;color:#1B5FAB}
+.pw-blocks .pb:nth-of-type(2){background:#FFF1E6;border-color:#FFB36B;color:#B54708}
+.pw-blocks .pb:nth-of-type(3){background:#FFF7D6;border-color:#F2CC00;color:#7A5C00}
+.pw-blocks .pb:nth-of-type(4){background:#EAFBF0;border-color:#6ACB82;color:#1B7A39}
+.pw-blocks .pb:nth-of-type(5){background:#F3EEFF;border-color:#B79CFF;color:#6A32C4}
+.pw-blocks .pb:nth-of-type(6){background:#FFEFF6;border-color:#FF9CC7;color:#B22A62}
+.pw-syls .pw-syl:nth-of-type(1){background:#EAF4FF;border-color:#7CB8FF;color:#1B5FAB}
+.pw-syls .pw-syl:nth-of-type(2){background:#FFF1E6;border-color:#FFB36B;color:#B54708}
+.pw-syls .pw-syl:nth-of-type(3){background:#FFF7D6;border-color:#F2CC00;color:#7A5C00}
+.pw-syls .pw-syl:nth-of-type(4){background:#EAFBF0;border-color:#6ACB82;color:#1B7A39}
+.pw-syls .pw-syl:nth-of-type(5){background:#F3EEFF;border-color:#B79CFF;color:#6A32C4}
+.pw-syls .pw-syl:nth-of-type(6){background:#FFEFF6;border-color:#FF9CC7;color:#B22A62}
 </style>
 </head>
 <!-- data-emoji="full"：词卡要画全量表情库的图（和游戏乐园同规格） -->
@@ -580,12 +593,12 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=282"></script>
+<script src="js/app.js?v=283"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/phonics.js?v=16"></script>
 <script src="js/pbx-fix.js?v=8"></script>
-<script src="js/pep-points.js?v=36"></script>
+<script src="js/pep-points.js?v=37"></script>
 <script>
 renderNav('phonics'); renderDecor();
 

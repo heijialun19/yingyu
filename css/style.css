@@ -1136,3 +1136,11 @@ main { animation: wbFadeIn .18s ease both; }
   .bottom-nav .bnav .nav-emoji { font-size: 17px !important; }
   .toast { bottom: calc(54px + env(safe-area-inset-bottom)) !important; }
 }
+
+/* ★ v144 拼读拆块配色：每个音素块按顺序循环六色，相邻块一眼区分；无单独录音的块保留暖色虚线例外样式 */
+.pbx .pbx-b.pbx-c1{background:#EAF4FF;border-color:#7CB8FF;color:#1B5FAB}
+.pbx .pbx-b.pbx-c2{background:#FFF1E6;border-color:#FFB36B;color:#B54708}
+.pbx .pbx-b.pbx-c3{background:#FFF7D6;border-color:#F2CC00;color:#7A5C00}
+.pbx .pbx-b.pbx-c4{background:#EAFBF0;border-color:#6ACB82;color:#1B7A39}
+.pbx .pbx-b.pbx-c5{background:#F3EEFF;border-color:#B79CFF;color:#6A32C4}
+.pbx .pbx-b.pbx-c6{background:#FFEFF6;border-color:#FF9CC7;color:#B22A62}
