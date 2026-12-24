@@ -878,7 +878,7 @@ body.is-reading .bottom-nav{display:none!important;visibility:hidden!important}
 <script src="js/data.js?v=54"></script>
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=281"></script>
+<script src="js/app.js?v=282"></script>
 <script src="js/books-data.js?v=29"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
@@ -1000,6 +1000,7 @@ const TRACK_LABEL = { story:'📖 故事', drill:'🔬 发音专项',
    ★ 为什么不再一口气铺 120 本：手机上那是十几屏，孩子滑到第 4 站就忘了自己在找什么。 */
 const SHELF_KEY = 'birdie.read.station';
 const STATION_ORDER = ['L1','L2','L3','L4','L5','L6','L7','L8','L9','L10'];
+const CN_NUM = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 const STATION_NAME = { L1:'短句起步', L2:'读小故事', L3:'故事更完整', L4:'独立小读本',
                        L5:'每页两句话', L6:'故事更长了', L7:'开始有从句', L8:'复合句',
                        L9:'篇章阅读', L10:'长篇读物' };
@@ -1036,14 +1037,15 @@ function renderShelf() {
     if (!bs.length) return '';
     const dn = bs.filter(b => done[b.id]).length;
     const all = dn === bs.length;
+    const cn = CN_NUM[i + 1] || (i + 1);
     return `<button class="bk-st ${all ? 'done' : ''} ${lv === cur ? 'on' : ''}"
-      title="第 ${i + 1} 站 · ${esc(STATION_NAME[lv] || '')} · 已读 ${dn}/${bs.length}"
-      onclick="setShelfStation('${lv}')">${i + 1}</button>`;
+      title="第${cn}站 · ${esc(STATION_NAME[lv] || '')} · 已读 ${dn}/${bs.length}"
+      onclick="setShelfStation('${lv}')">${cn}</button>`;
   }).join('');
 
   const lo = Math.min(...books.map(wc)), hi = Math.max(...books.map(wc));
   document.getElementById('bkShelf').innerHTML =
-    `<div class="bk-level-label">第 ${ci + 1} 站 · ${esc(STATION_NAME[cur] || cur)}` +
+    `<div class="bk-level-label">第${CN_NUM[ci + 1] || (ci + 1)}站 · ${esc(STATION_NAME[cur] || cur)}` +
     `<small>${books.length} 本 · ${lo}–${hi} 词</small></div>` +
     '<div class="bk-map">' + books.map((b, i) => `
       <button class="bk-card ${done[b.id] ? 'done' : ''}" data-b="${b.id}" title="${esc(b.title).replace(/"/g, '&quot;')} · ${wc(b)} 词 ${b.pages.length} 页">

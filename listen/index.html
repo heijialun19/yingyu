@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>听力馆 · 500 关试听</title>
 <!--
-  听力馆 · 全站试听页（单屏，可切 1–10 站）
+  听力馆 · 全站试听页（单屏，可切 1–10 站，站标签显示一~十）
   · 六种题型都能渲染：选择题 / 判断题 / 排序题 / 填表题 / 匹配题 / 书写题
   · 选项内容按主站口径：词图（自绘图优先，其次 emoji）、文字、数字、钟面、色卡、方位图、人物、✓/✗
   · 深反馈：答错标出正确项 + 只重播该题的「证据句」；答对确认后进下一题
@@ -265,6 +265,8 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
      之前按钮一直可点但事件还没绑，用户狂点没反应，误以为「没声音」。 */
   (function(){ var c=document.getElementById('cnt'); if(c) c.textContent='准备就绪 · 500 关'; })();
   var ST = {1:'一年级',2:'一~二年级',3:'二~三年级',4:'三年级',5:'三~四年级',6:'四年级',7:'五年级',8:'五~六年级',9:'六年级',10:'六年级·毕业考'};
+  /* 2026-12-24：站标签用中文数字（一到十），避免 1–10 数字上下两排在手机上看着混淆 */
+  var CN = ['','一','二','三','四','五','六','七','八','九','十'];
   var COL = {red:'#FF5252',yellow:'#FFD93D',blue:'#4EC5F1',green:'#6BCB77',black:'#2D3142',white:'#FFFFFF',brown:'#A97142',pink:'#FF9EBB',purple:'#9B6BFF',orange:'#FF9F43',grey:'#9AA3B2',gray:'#9AA3B2'};
   var units = (D.units||[]).slice().sort(function(a,b){return (a.lv-b.lv)||(a.seq-b.seq);});
   var Q=[];
@@ -413,7 +415,7 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
     var bar=$('lvbar');
     if(bar){ bar.innerHTML='';
       for(var n=1;n<=10;n++){ (function(n){
-        var b=document.createElement('b'); b.textContent=n; b.title='第'+n+'站';
+        var b=document.createElement('b'); b.textContent=CN[n]||n; b.title='第'+(CN[n]||n)+'站';
         if(n===lv) b.className='cur';
         b.onclick=function(){ lvSel=n; buildQ(n); render(); };
         bar.appendChild(b);
@@ -447,7 +449,7 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
     st=null;
     recordLast();   /* 记住当前关/题，下次可「继续上次」 */
     var q=it.q;
-    $('cnt').textContent='第'+it.u.lv+'站 · '+(ST[it.u.lv]||'')+' ｜ 第'+it.u.seq+'关 '+(it.qi+1)+'/'+it.uq;
+    $('cnt').textContent='第'+(CN[it.u.lv]||it.u.lv)+'站 · '+(ST[it.u.lv]||'')+' ｜ 第'+it.u.seq+'关 '+(it.qi+1)+'/'+it.uq;
     $('bar').style.width=Math.round(i/Q.length*100)+'%';
     $('sub').innerHTML=subHTML(it); $('sub').className='sub'+(subOn?' on':'');
     /* ★ 换题必须把字幕滚回顶部。innerHTML 重建后 scrollTop 不会自动归零，
@@ -756,7 +758,7 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
     var lv=prog.lv||1;
     var tabs=$('lvtabs'); tabs.innerHTML='';
     for(var n=1;n<=10;n++){ (function(n){
-      var b=document.createElement('b'); b.textContent=n; b.title='第'+n+'站';
+      var b=document.createElement('b'); b.textContent=CN[n]||n; b.title='第'+(CN[n]||n)+'站';
       if(n===lv) b.className='cur';
       b.onclick=function(){ prog.lv=n; saveProg(); paintPicker(); };
       tabs.appendChild(b);
@@ -783,7 +785,7 @@ body{margin:0;height:100dvh;overflow:hidden;color:var(--ink);
     if(prog.last){
       var lu=units.filter(function(u){return u.id===prog.last.unit;})[0];
       if(lu){ r.style.display='';
-        $('resumeTxt').textContent='第'+lu.lv+'站 第'+lu.seq+'关 · 第'+((prog.last.qi||0)+1)+'/'+((lu.qs||[]).length)+'题';
+        $('resumeTxt').textContent='第'+(CN[lu.lv]||lu.lv)+'站 第'+lu.seq+'关 · 第'+((prog.last.qi||0)+1)+'/'+((lu.qs||[]).length)+'题';
       } else r.style.display='none';
     } else r.style.display='none';
   }
