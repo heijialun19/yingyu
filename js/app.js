@@ -7,7 +7,7 @@
 /* 构建标识：家长中心底部会显示它。
    用户报"还是有问题"时，第一句要问的就是"你手上是哪一版" ——
    Service Worker 缓存 + 离线包分发，两个都会造成版本混用（已经踩过两次）。 */
-const BUILD = '2026-12-25.1';
+const BUILD = '2026-12-25.2';
 
 /* 游戏数量的唯一真相源：首页岛屿文案、SEO 元信息、games.html 的 GAMES 数组
    都跟它对账。增删游戏时改这里 + 各页 meta，并跑 _audit/check_facts.py。
@@ -3274,7 +3274,8 @@ function dismissInstallHint() {
 
 /* ---------------- 界面组件 ---------------- */
 const NAV_ITEMS = [
-  { id: 'index',   href: 'index.html?home=1', emoji: '🏠', label: '首页' },
+  /* 2026-12-25：去掉与「学习」重复的「首页」项（原 href 同为 learn.html，点了原地打转像死链）。
+   「学习」页即主页，底栏 4 格也早已无「首页」；brand 仍指 learn.html。 */
   { id: 'learn',   href: 'learn.html',   emoji: '🎯', label: '学习' },
   { id: 'words',   href: 'words.html',   emoji: '🏘️', label: '单词镇' },
   { id: 'pep',     href: 'pep.html',     emoji: '🏫', label: '人教课本' },

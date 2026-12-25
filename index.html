@@ -4,10 +4,8 @@
 <meta charset="UTF-8">
 <!-- ★ 2026-12-09：用户要求「不要启动页，直接用学习页代替启动页」。
      学习页比首页更全面（有档案、主课、课本与表达、进度），所以启动即进 learn.html。
-     用 replace 而不是 assign：不写历史，按返回键不会又弹回这一页。
-     ★ 2026-12-25：顶栏「首页」改为 index.html?home=1 直达本页七卡总览；
-     不带 ?home=1 时（打开站点根地址）仍静默进 learn.html，启动口径不变。 -->
-<script>if(!/[?&]home=1\b/.test(location.search)) location.replace('learn.html');</script>
+     用 replace 而不是 assign：不写历史，按返回键不会又弹回这一页。 -->
+<script>location.replace('learn.html');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#4EC5F1">
 <title>小鸟英语乐园 · 首页</title>
@@ -62,12 +60,12 @@
 /* 2026-12-02 首页修正：卡片按视口算宽，避免右侧被裁；增高填满屏幕 */
 @media (max-width:560px){
   body>main.home-wrap{max-width:100%!important;width:100%!important;
-    box-sizing:border-box!important;overflow-x:hidden!important;padding-bottom:0!important}
+    box-sizing:border-box!important;overflow-x:hidden!important}
   .home-grid{width:100%!important;max-width:100%!important;
     grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
   .home-card{min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
-    /* 7 张卡片 2 列 4 行；行高按 4 行均分，减去 76px 底栏后整屏刚好放下不用滚 */
-    min-height:calc((100vh - 326px)/4)!important;padding:8px 6px!important;overflow:hidden!important}
+    /* 7 张卡片 2 列 4 行；行高按 4 行均分，整屏刚好放下不用滚 */
+    min-height:calc((100vh - 250px)/4)!important;padding:8px 6px!important;overflow:hidden!important}
   .home-card .hi{font-size:1.7rem!important;margin-bottom:4px!important}
   .home-card small{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;max-width:100%!important}
   .home-card.c7{min-height:72px!important;flex-direction:row!important;padding:10px 16px!important}
@@ -310,6 +308,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 </head>
 <body data-emoji="full">
 <div id="decor" aria-hidden="true"></div>
+<nav id="nav"></nav>
 <main class="wrap home-wrap">
   <header class="home-hero">
     <img src="art/brand/chick-96.png" alt="">
@@ -338,9 +337,9 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="js/words-data.js?v=49"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=284"></script>
+<script src="js/app.js?v=285"></script>
 <script>
-/* ?home=1 时（顶栏「首页」点进来）展示七卡总览，补上统一导航与天空装饰 */
+/* 首页只做展示与分流入口，不再强制 location.replace —— 让「首页」按钮点了有反应 */
 (function(){
   try{
     var p=(typeof Profiles!=='undefined'&&Profiles.active)?Profiles.active():null;
@@ -355,7 +354,6 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
     var ph=document.getElementById('bootPlaceholder');if(ph&&ph.remove)ph.remove();
   }catch(e){}
 })();
-renderNav('index'); renderDecor();
 </script>
 </body>
 </html>
