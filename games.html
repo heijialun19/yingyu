@@ -807,6 +807,65 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
   .fill-opts{max-width:470px!important;gap:12px!important}
   .fill-opt{min-height:74px!important;font-size:1.8rem!important;border-radius:18px!important}
 }
+/* ★ v154：保龄球改 9 瓶 9 关 + 选项只显示单词不显示图片；答对后「下一个」在内联一行，答对前后高度不变不跳屏 */
+.bowl-opts .bowl-opt{padding:6px 4px}
+.bowl-opt b{font-size:1.02rem;font-weight:800;line-height:1.18;max-width:100%;overflow-wrap:anywhere;pointer-events:none}
+.bowl-opt b.long{font-size:.9rem}
+.bw-pin.down{transform:translate(var(--dx,0),var(--dy,-24px)) rotate(var(--rot,70deg));opacity:.22}
+.whack-exp>div,.bubble-exp>div,.bowl-exp>div,.fill-exp>div{display:inline!important;margin:0 0 0 8px!important}
+.whack-exp>div .btn,.bubble-exp>div .btn,.bowl-exp>div .btn,.fill-exp>div .btn{min-height:32px!important;padding:2px 12px!important;font-size:.86rem!important;vertical-align:middle}
+@media (max-width:560px){
+  .bowl-opt b{font-size:.92rem}
+  .bowl-opt b.long{font-size:.8rem}
+}
+@media (orientation: landscape) and (max-height: 620px){
+  .bowl-opt b{font-size:.86rem!important}
+  .bowl-opt b.long{font-size:.74rem!important}
+}
+@media (min-width: 760px) and (min-height: 640px){
+  .bowl-opt b{font-size:1.25rem!important}
+  .bowl-opt b.long{font-size:1.1rem!important}
+  .whack-exp>div .btn,.bubble-exp>div .btn,.bowl-exp>div .btn,.fill-exp>div .btn{min-height:38px!important;font-size:.94rem!important;padding:6px 16px!important}
+}
+/* ★ v154b：9 个保龄球瓶 9 种倒下动画（每个瓶的终态用 --fx/--fy/--fr，关键帧走不同轨迹） */
+.bw-pin.down{opacity:.22}
+.bw-pin.fall-1{--fx:-38px;--fy:12px;--fr:-86deg;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}
+.bw-pin.fall-2{--fx:38px;--fy:12px;--fr:86deg;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}
+.bw-pin.fall-3{--fx:0px;--fy:-36px;--fr:178deg;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}
+.bw-pin.fall-4{--fx:6px;--fy:26px;--fr:205deg;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}
+.bw-pin.fall-5{--fx:-28px;--fy:20px;--fr:-124deg;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}
+.bw-pin.fall-6{--fx:30px;--fy:14px;--fr:322deg;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}
+.bw-pin.fall-7{--fx:-20px;--fy:-24px;--fr:-300deg;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}
+.bw-pin.fall-8{--fx:26px;--fy:-32px;--fr:242deg;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}
+.bw-pin.fall-9{--fx:2px;--fy:18px;--fr:78deg;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}
+.bw-pin.down.falling{animation-duration:.66s;animation-timing-function:cubic-bezier(.25,.5,.35,1);animation-fill-mode:both}
+.bw-pin.down.falling.fall-1{animation-name:bwFall1}
+.bw-pin.down.falling.fall-2{animation-name:bwFall2}
+.bw-pin.down.falling.fall-3{animation-name:bwFall3}
+.bw-pin.down.falling.fall-4{animation-name:bwFall4}
+.bw-pin.down.falling.fall-5{animation-name:bwFall5}
+.bw-pin.down.falling.fall-6{animation-name:bwFall6}
+.bw-pin.down.falling.fall-7{animation-name:bwFall7}
+.bw-pin.down.falling.fall-8{animation-name:bwFall8}
+.bw-pin.down.falling.fall-9{animation-name:bwFall9}
+/* 1 左边直接仰倒 */
+@keyframes bwFall1{0%{transform:none}55%{transform:translate(calc(var(--fx)*.78),calc(var(--fy)*.2)) rotate(calc(var(--fr)*1.1))}100%{transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}}
+/* 2 右边直接仰倒（带一点回弹） */
+@keyframes bwFall2{0%{transform:none}60%{transform:translate(calc(var(--fx)*.9),calc(var(--fy)*.1)) rotate(calc(var(--fr)*1.08))}80%{transform:translate(calc(var(--fx)*.82),var(--fy)) rotate(calc(var(--fr)*.94))}100%{transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}}
+/* 3 被撞飞向后空翻 */
+@keyframes bwFall3{0%{transform:none}45%{transform:translate(0,calc(var(--fy)*1.25)) rotate(calc(var(--fr)*.7))}100%{transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}}
+/* 4 向前扑倒翻滚 */
+@keyframes bwFall4{0%{transform:none}40%{transform:translate(calc(var(--fx)*.4),calc(var(--fy)*-0.35)) rotate(calc(var(--fr)*.45))}100%{transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}}
+/* 5 左侧弹两下才倒 */
+@keyframes bwFall5{0%{transform:none}35%{transform:translate(calc(var(--fx)*.55),calc(var(--fy)*.2)) rotate(calc(var(--fr)*.5))}55%{transform:translate(calc(var(--fx)*.75),calc(var(--fy)*.9)) rotate(calc(var(--fr)*.7))}75%{transform:translate(calc(var(--fx)*.5),0px) rotate(calc(var(--fr)*.4))}100%{transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}}
+/* 6 右侧打转倒下 */
+@keyframes bwFall6{0%{transform:none}50%{transform:translate(calc(var(--fx)*.5),calc(var(--fy)*.6)) rotate(calc(var(--fr)*.75)) scale(.95)}100%{transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(1)}}
+/* 7 螺旋上翻再摔下 */
+@keyframes bwFall7{0%{transform:none}40%{transform:translate(calc(var(--fx)*.3),calc(var(--fy)*1.3)) rotate(calc(var(--fr)*.45))}100%{transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}}
+/* 8 高高弹起再落下 */
+@keyframes bwFall8{0%{transform:none}30%{transform:translate(calc(var(--fx)*.35),calc(var(--fy)*1.5)) rotate(calc(var(--fr)*.4))}65%{transform:translate(calc(var(--fx)*.8),calc(var(--fy)*.5)) rotate(calc(var(--fr)*.85))}100%{transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}}
+/* 9 左右晃两下最后倒下 */
+@keyframes bwFall9{0%{transform:none}20%{transform:translate(-5px,0) rotate(-22deg)}40%{transform:translate(5px,0) rotate(18deg)}60%{transform:translate(-3px,2px) rotate(-12deg)}100%{transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}}
 </style>
 
 </head>
@@ -849,7 +908,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 <script src="js/data.js?v=54"></script>
 <script src="js/build-data.js?v=3"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=292"></script>
+<script src="js/app.js?v=293"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/grammar-engine.js?v=10"></script>
@@ -2437,17 +2496,17 @@ function gBubble(pool) {
 function gBowlingPick() {
   poolPicker('🎳 单词保龄球', '🎳', m => {
     const p = getPlayPool(m, w => hasIcon(w) && !/\s/.test(w.w));
-    gBowling(p);
-  });
+    gBowling(p, m === 'learned');
+  }, 4);
 }
-function gBowling(pool) {
+function gBowling(pool, exact) {
   Flow.reset();
-  const bank = iconWordBank(pool, 3);
+  const bank = iconWordBank(pool, 5, 10, exact);
   if (bank.length < 3) { toast('词不够打保龄球，先去单词镇学几个吧～'); renderHome(); return; }
-  const total = 8;
+  const total = 9;                                  // 9 个球瓶 = 9 关
+  const PIN_XY = [[0, 2], [-13, 16], [13, 16], [-26, 30], [0, 30], [26, 30], [-13, 44], [13, 44], [0, 58]]; // 菱形 9 瓶
   const used = new Set();
-  const S = { idx: 0, score: 0, misses: 0, first: true, locked: false, done: false, q: null };
-  const PIN_XY = [[0, 2], [-13, 22], [13, 22], [-26, 42], [0, 42], [26, 42], [-39, 62], [-13, 62], [13, 62], [39, 62]];
+  const S = { idx: 0, score: 0, misses: 0, first: true, locked: false, done: false, q: null, down: Array(9).fill(false) };
 
   const makeRound = () => {
     let cand = bank.filter(w => !used.has(w.w));
@@ -2457,7 +2516,7 @@ function gBowling(pool) {
     for (const o of shuffle(bank)) {
       if (opts.length >= 3) break;
       if (o.w === right.w) continue;
-      if (opts.some(x => x.w === o.w || iconKey(x) === iconKey(o) || String(x.zh).trim() === String(o.zh).trim())) continue;
+      if (opts.some(x => x.w === o.w || String(x.zh || '').trim() === String(o.zh || '').trim())) continue;
       opts.push(o);
     }
     for (const o of shuffle(bank)) { if (opts.length >= 3) break; if (!opts.some(x => x.w === o.w)) opts.push(o); }
@@ -2469,82 +2528,89 @@ function gBowling(pool) {
     if (S.done) return;
     if (S.idx >= total) {
       S.done = true;
-      const stars = S.score >= 8 ? 3 : (S.score >= 6 ? 2 : 1);
-      addStars(stars); sfx.win(); if (S.score >= 6) confetti();
-      $('#app').innerHTML = endCard('🎳', `全中 ${S.score} / ${total} 球！`, stars, () => gBowling(pool), 'bowling');
+      const stars = S.score >= total ? 3 : (S.score >= 6 ? 2 : 1);
+      addStars(stars); sfx.win(); if (S.score >= 7) confetti();
+      $('#app').innerHTML = endCard('🎳', `打倒 ${S.score} / ${total} 个球瓶！`, stars, () => gBowling(pool, exact), 'bowling');
       return;
     }
     const q = makeRound();
     S.first = true; S.locked = false; S.q = q;
-    const pins = PIN_XY.map(p => `<span class="bw-pin" style="left:calc(50% + ${p[0]}px);top:${p[1]}px"></span>`).join('');
+    /* 球瓶：已经打倒的保持倒下，没倒的立着 */
+    const pins = PIN_XY.map((p, i) => `<span class="bw-pin${S.down[i] ? ' down fall-' + (i + 1) : ''}" style="left:calc(50% + ${p[0]}px);top:${p[1]}px"></span>`).join('');
     $('#app').innerHTML = `
       <div class="card game-stage bowling-stage">
-        <div class="score-bar"><b>🎳 单词保龄球</b><span>第 ${S.idx + 1} / ${total} 球 · 全中 ${S.score}</span></div>
+        <div class="score-bar"><b>🎳 单词保龄球</b><span>第 ${S.idx + 1} / ${total} 球 · 打倒 ${S.score} / ${total}</span></div>
         <div class="bowl-prompt">
           <button class="btn coral bowl-say" onclick="_bowlSay()">🔊 听单词</button>
-          <div class="bowl-q">选出 <b>${esc(q.right.zh)}</b>，打出全中！</div>
+          <div class="bowl-q">选出 <b>${esc(q.right.zh)}</b>，击倒一个球瓶！</div>
         </div>
         <div class="bowl-lane" id="bowlLane">
           <div class="bw-pins">${pins}</div>
           <div class="bw-ball" id="bwBall"><i></i><i></i><i></i></div>
         </div>
         <div class="bowl-opts" id="bowlOpts">
-          ${q.opts.map((w, i) => `<button class="bowl-opt" data-w="${esc(w.w)}" onclick="bowlAns(this,${i})"><span class="bowl-ic">${iconOf(w)}</span><b lang="en">${esc(w.w)}</b></button>`).join('')}
+          ${q.opts.map((w, i) => `<button class="bowl-opt" data-w="${esc(w.w)}" onclick="bowlAns(this,${i})"><b lang="en"${w.w.length >= 8 ? ' class="long"' : ''}>${esc(w.w)}</b></button>`).join('')}
         </div>
-        <div class="explain bowl-exp" id="bowlExp">选对单词，球就会滚向球瓶——全中！</div>
+        <div class="explain bowl-exp" id="bowlExp">选对英文单词，球就会撞倒一个球瓶！</div>
         <div class="bowl-foot">${gameHomeBtn()}</div>
       </div>`;
-    window._bowlQ = q.right;
-    Flow.after(320, () => window._bowlSay());
+    window._bowlQ = q;
+    Flow.after(300, () => window._bowlSay());
     armAutoSay(() => window._bowlSay(), () => S.q === q && !S.locked && !S.done && !!document.getElementById('bowlLane'));
   };
-  window._bowlSay = function () { const w = window._bowlQ; if (w) speak(String(w.w).trim(), 'en-US', 1); };
+  window._bowlSay = function () { const q = S.q; if (q) speak(String(q.right.w).trim(), 'en-US', 1); };
   window.bowlAns = function (btn, i) {
     if (S.locked || S.done || !S.q) return;
     const q = S.q, w = q.opts[i];
     if (!w) return;
+    const exp = document.getElementById('bowlExp');
+    const opts = [...document.querySelectorAll('.bowl-opt')];
     if (w.w !== q.right.w) {
       S.first = false; S.misses++;
       sfx.wrong();
-      if (btn) { btn.classList.add('shake'); setTimeout(() => btn.classList.remove('shake'), 450); }
-      const exp = document.getElementById('bowlExp');
-      if (exp) exp.innerHTML = '🤔 滑球了～再听一遍，换一个词！';
-      window._bowlSay();
+      if (btn) { btn.classList.add('shake'); }
+      /* 第一次选错：这球不打倒，直接把正确选项亮出来，看完进入下一关 */
+      S.locked = true;
+      opts.forEach(b => { b.classList.add('locked'); if (b.dataset.w === q.right.w) b.classList.add('good'); else b.classList.add('dim'); });
+      if (exp) exp.innerHTML = `💔 没打中！正确答案：<b lang="en">${esc(q.right.w)}</b> = ${esc(q.right.zh)}`;
+      speak(String(q.right.w).trim(), 'en-US', 1);
+      const go = Flow.make(() => { S.idx++; window._bowlNext(); }, 1700);
+      if (exp) exp.insertAdjacentHTML('beforeend', `<div style="margin-top:6px"><button class="btn ghost bowl-next" onclick="window._bowlGo()">下一个 ▶</button></div>`);
+      window._bowlGo = go;
       return;
     }
     S.locked = true;
     if (S.first) S.score++;
-    document.querySelectorAll('.bowl-opt').forEach(b => { b.classList.add('locked'); if (b === btn) b.classList.add('good-keep'); else b.classList.add('dim'); });
-    if (btn) btn.classList.add('good');
+    opts.forEach(b => { b.classList.add('locked'); if (b === btn) b.classList.add('good'); else b.classList.add('dim'); });
     sfx.correct(); flyStar(btn);
-    const exp = document.getElementById('bowlExp');
-    if (exp) exp.innerHTML = `🎳 <b>Strike!</b> <b lang="en">${esc(q.right.w)}</b> = ${esc(q.right.zh)}`;
-    window._bowlSay();
+    if (exp) exp.innerHTML = `🎳 <b>好球！</b> <b lang="en">${esc(q.right.w)}</b> = ${esc(q.right.zh)}`;
+    speak(String(q.right.w).trim(), 'en-US', 1);
+    /* 撞倒一个还立着的球瓶 */
     const lane = document.getElementById('bowlLane'), ball = document.getElementById('bwBall');
-    const pinsWrap = lane ? lane.querySelector('.bw-pins') : null;
+    const pinsEls = lane ? [...lane.querySelectorAll('.bw-pin')] : [];
+    const standIdx = S.down.findIndex(d => !d);
     if (lane && ball) {
       const h = lane.clientHeight || 150;
       ball.style.setProperty('--roll', Math.max(50, h * 0.62) + 'px');
       ball.classList.add('roll');
       Flow.after(360, () => {
-        if (pinsWrap) {
-          pinsWrap.classList.add('strike');
-          [...pinsWrap.children].forEach(p => {
-            p.style.setProperty('--dx', (Math.random() * 72 - 36).toFixed(0) + 'px');
-            p.style.setProperty('--dy', (-(18 + Math.random() * 28)).toFixed(0) + 'px');
-            p.style.setProperty('--rot', (Math.random() * 240 - 120).toFixed(0) + 'deg');
-          });
-          sfx.win();
+        if (standIdx >= 0) {
+          S.down[standIdx] = true;
+          const p = pinsEls[standIdx];
+          if (p) {
+            /* 9 个瓶各有一套专属倒下动画（fall-1 … fall-9），一个个按顺序倒 */
+            p.classList.add('down', 'fall-' + (standIdx + 1), 'falling');
+          }
         }
+        sfx.win();
       });
     }
-    const go = Flow.make(() => { S.idx++; window._bowlNext(); }, 1700);
+    const go = Flow.make(() => { S.idx++; window._bowlNext(); }, 1600);
     if (exp) exp.insertAdjacentHTML('beforeend', `<div style="margin-top:6px"><button class="btn ghost bowl-next" onclick="window._bowlGo()">下一个 ▶</button></div>`);
     window._bowlGo = go;
   };
   window._bowlNext();
 }
-
 
 /* ---------------- 单词连连看 ----------------
    4×4 共 16 张：8 张图 + 8 张英文单词，点图再点词配对；配对成功消除并连击，错了抖一下松开。 */
