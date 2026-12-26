@@ -472,7 +472,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 /* ---- 单词宾果 ---- */
 .bingo-stage{gap:8px}
 .bingo-prompt{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.bingo-say{padding:8px 16px;font-size:.92rem}
+.bingo-say{padding:8px 16px;font-size:.92rem;min-height:38px}
 .bingo-q{font-size:1.05rem;font-weight:800;color:var(--ink)}
 .bingo-q b{color:#C92A2A}
 .bingo-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:440px;margin:0 auto}
@@ -485,6 +485,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 .bingo-ic{width:36px;height:36px;display:grid;place-items:center;font-size:30px;line-height:1;pointer-events:none}
 .bingo-ic .wsvg,.bingo-ic svg,.bingo-ic img,.bingo-ic .emj-img{width:100%;height:100%}
 .bingo-cell b{font-size:.92rem;font-weight:800;line-height:1.15;pointer-events:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bingo-cell b.long{font-size:.82rem}
 .bingo-cell.on{background:#EAFBF0!important;border-color:#2F9E44;color:#1B7A39}
 .bingo-cell.on::after{content:'✓';position:absolute;top:4px;right:5px;width:18px;height:18px;border-radius:50%;
   background:#2F9E44;color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:900}
@@ -499,7 +500,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 /* ---- 单词泡泡岛 ---- */
 .bubble-stage{gap:6px;max-width:720px}
 .bubble-prompt{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.bubble-say{padding:8px 16px;font-size:.92rem}
+.bubble-say{padding:8px 16px;font-size:.92rem;min-height:38px}
 .bubble-q{font-size:1.02rem;font-weight:800}
 .bubble-q b{color:#0B7285}
 .bubble-sea{position:relative;width:100%;height:286px;max-width:560px;margin:0 auto;border-radius:24px;overflow:hidden;
@@ -522,6 +523,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 .bub-ic .wsvg,.bub-ic svg,.bub-ic img,.bub-ic .emj-img{width:100%;height:100%}
 .bubble b{font-size:.78rem;font-weight:800;line-height:1.1;max-width:100%;padding:1px 6px;border-radius:999px;
   background:rgba(255,255,255,.82);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble b.long{font-size:.68rem;padding:1px 4px}
 .bubble.pop{animation:bubblePop .42s forwards;pointer-events:none}
 @keyframes bubblePop{0%{transform:scale(1)}45%{transform:scale(1.25);opacity:1}100%{transform:scale(.2);opacity:0}}
 .bubble.shake{animation:bingoShake .38s}
@@ -531,7 +533,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 /* ---- 单词保龄球 ---- */
 .bowling-stage{gap:6px;max-width:640px}
 .bowl-prompt{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.bowl-say{padding:8px 16px;font-size:.92rem}
+.bowl-say{padding:8px 16px;font-size:.92rem;min-height:38px}
 .bowl-q{font-size:1.02rem;font-weight:800}
 .bowl-q b{color:#B8500B}
 .bowl-lane{position:relative;width:100%;max-width:560px;height:176px;margin:0 auto;border-radius:20px;overflow:hidden;
@@ -576,19 +578,21 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
   .bubble-sea{height:270px}
   .bubble{width:82px;height:82px;margin:-41px 0 0 -41px}
   .bubble b{font-size:.72rem}
+  .bubble b.long{font-size:.63rem;padding:1px 3px}
   .bingo-cell{min-height:80px}
 }
 
 /* 横屏：三款新游戏也压成一屏 */
 @media (orientation: landscape) and (max-height: 620px) {
   .bingo-stage,.bubble-stage,.bowling-stage{gap:4px!important;padding:6px 10px!important}
+  .bubble-stage{gap:2px!important}
   .bingo-prompt,.bubble-prompt,.bowl-prompt{gap:6px!important}
-  .bingo-say,.bubble-say,.bowl-say{padding:3px 12px!important;font-size:.78rem!important;min-height:0!important}
+  .bingo-say,.bubble-say,.bowl-say{padding:3px 12px!important;font-size:.78rem!important;min-height:34px!important}
   .bingo-q,.bubble-q,.bowl-q{font-size:.86rem!important}
   .bingo-board{max-width:360px!important;gap:5px!important}
   .bingo-cell{min-height:50px!important;padding:2px!important;border-radius:11px!important;border-width:2px!important}
   .bingo-ic{width:22px!important;height:22px!important;font-size:19px!important}
-  .bingo-cell b{font-size:.78rem!important}
+  .bingo-cell b{font-size:.78rem!important;line-height:1.3!important}
   .bingo-cell.on::after{width:14px!important;height:14px!important;font-size:9px!important;line-height:14px!important;top:2px!important;right:2px!important}
   .bingo-exp{min-height:18px!important;margin:0!important;font-size:.72rem!important;padding:2px 8px!important}
   .bingo-foot{margin-top:0!important}
@@ -596,6 +600,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
   .bubble{width:62px!important;height:62px!important;margin:-31px 0 0 -31px!important;border-width:2px!important;padding:2px!important}
   .bub-ic{width:22px!important;height:22px!important;font-size:19px!important}
   .bubble b{font-size:.62rem!important;padding:0 4px!important}
+  .bubble b.long{font-size:.54rem!important;padding:0 2px!important}
   .bubble-exp{min-height:18px!important;margin:0!important;font-size:.72rem!important;padding:2px 8px!important}
   .bubble-foot{margin-top:0!important}
   .bowl-lane{height:116px!important;max-width:520px!important;border-radius:14px!important}
@@ -649,6 +654,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 .match-ic{width:42px;height:42px;display:grid;place-items:center;font-size:34px;line-height:1;pointer-events:none}
 .match-ic .wsvg,.match-ic svg,.match-ic img,.match-ic .emj-img{width:100%;height:100%}
 .match-tile b{font-size:.78rem;font-weight:800;line-height:1.15;pointer-events:none;max-width:100%;white-space:nowrap;text-align:center}
+.match-tile b.long{font-size:.72rem}
 .match-foot{margin-top:2px}
 
 .fill-stage{gap:8px;max-width:600px}
@@ -659,7 +665,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 .fill-info{text-align:left}
 .fill-info b{display:block;font-size:1.15rem;font-weight:900;color:var(--ink);line-height:1.2}
 .fill-info small{font-size:.82rem;color:var(--ink2);font-weight:700}
-.fill-say{padding:7px 14px;font-size:.88rem;border-radius:999px}
+.fill-say{padding:7px 14px;font-size:.88rem;border-radius:999px;min-height:38px}
 .fill-word{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin:4px auto 2px;max-width:100%}
 .fill-tile{width:36px;height:44px;display:grid;place-items:center;border-radius:11px;border:2.5px solid #DCE7F5;background:#fff;
   font-size:1.3rem;font-weight:900;color:var(--ink);line-height:1;flex:0 0 auto}
@@ -694,11 +700,14 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
   .fill-ic{width:34px!important;height:34px!important;font-size:28px!important}
   .fill-info b{font-size:.9rem!important}
   .fill-info small{font-size:.7rem!important}
-  .fill-say{padding:3px 12px!important;font-size:.76rem!important;min-height:0!important}
+  .fill-say{padding:3px 12px!important;font-size:.76rem!important;min-height:34px!important}
   .fill-word{gap:3px!important;margin:0 auto!important}
   .fill-tile{width:27px!important;height:32px!important;font-size:1rem!important;border-radius:8px!important;border-width:2px!important}
   .fill-opts{gap:5px!important;max-width:300px!important}
   .fill-opt{min-height:38px!important;font-size:1.1rem!important;border-radius:11px!important;border-width:2px!important}
+}
+@media (orientation: landscape) and (max-height: 620px) {
+  .bingo-stage .btn,.bubble-stage .btn,.bowling-stage .btn,.match-stage .btn,.fill-stage .btn{min-height:34px!important}
 }
 </style>
 
@@ -742,7 +751,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 <script src="js/data.js?v=54"></script>
 <script src="js/build-data.js?v=3"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=288"></script>
+<script src="js/app.js?v=289"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/grammar-engine.js?v=10"></script>
@@ -2095,7 +2104,7 @@ function gBingo(pool) {
           <div class="bingo-q">找出：<b>${esc(target.zh)}</b></div>
         </div>
         <div class="bingo-board" id="bingoBoard">
-          ${words.map((w, i) => `<button class="bingo-cell${S.marked[i] ? ' on' : ''}" data-w="${esc(w.w)}" onclick="bingoPick(${i})"><span class="bingo-ic">${iconOf(w)}</span><b lang="en">${esc(w.w)}</b></button>`).join('')}
+          ${words.map((w, i) => `<button class="bingo-cell${S.marked[i] ? ' on' : ''}" data-w="${esc(w.w)}" onclick="bingoPick(${i})"><span class="bingo-ic">${iconOf(w)}</span><b lang="en"${w.w.length >= 11 ? ' class="long"' : ''}>${esc(w.w)}</b></button>`).join('')}
         </div>
         <div class="explain bingo-exp" id="bingoExp">听到单词，在九宫格里找到它——连成一条线就 Bingo！</div>
         <div class="bingo-foot">${gameHomeBtn()}</div>
@@ -2154,6 +2163,8 @@ function gBubblePick() {
     gBubble(p);
   });
 }
+/* 四个泡泡的固定象限（左上、右上、左下、右下），漂移范围各 ±9%/±10% 不越界 */
+const BUBBLE_LANES = [[25, 27], [75, 27], [25, 73], [75, 73]];
 function gBubble(pool) {
   Flow.reset();
   if (window.__bubbleStop) { window.__bubbleStop(); window.__bubbleStop = null; }
@@ -2190,7 +2201,9 @@ function gBubble(pool) {
     const q = makeRound();
     S.first = true; S.locked = false; S.q = q;
     const colors = ['b1', 'b2', 'b3', 'b4'];
-    const spots = shuffle([[27, 30], [73, 30], [27, 70], [73, 70]]);
+    /* 每个泡泡固定待在自己的象限里漂：左右两列中心相距 50%，活动后仍隔 32%（>泡泡直径），
+       四个泡泡永远不会叠在一起挡住字、误点。 */
+    const spots = BUBBLE_LANES;
     $('#app').innerHTML = `
       <div class="card game-stage bubble-stage">
         <div class="score-bar"><b>🫧 单词泡泡岛</b><span>第 ${S.idx + 1} / ${total} 题 · ✅ ${S.score}</span></div>
@@ -2199,7 +2212,7 @@ function gBubble(pool) {
           <div class="bubble-q">戳破 <b>${esc(q.right.zh)}</b> 的泡泡</div>
         </div>
         <div class="bubble-sea" id="bubbleSea">
-          ${q.opts.map((w, i) => `<button class="bubble ${colors[i % 4]}" data-w="${esc(w.w)}" onclick="bubblePop(${i})" style="left:${spots[i][0]}%;top:${spots[i][1]}%"><span class="bub-ic">${iconOf(w)}</span><b lang="en">${esc(w.w)}</b></button>`).join('')}
+          ${q.opts.map((w, i) => `<button class="bubble ${colors[i % 4]}" data-w="${esc(w.w)}" onclick="bubblePop(${i})" style="left:${spots[i][0]}%;top:${spots[i][1]}%"><span class="bub-ic">${iconOf(w)}</span><b lang="en"${w.w.length >= 8 ? ' class="long"' : ''}>${esc(w.w)}</b></button>`).join('')}
         </div>
         <div class="explain bubble-exp" id="bubbleExp">听一听，点中对应的单词泡泡！</div>
         <div class="bubble-foot">${gameHomeBtn()}</div>
@@ -2209,6 +2222,7 @@ function gBubble(pool) {
     const sea = document.getElementById('bubbleSea');
     const els = [...sea.querySelectorAll('.bubble')];
     const st = els.map((el, i) => ({ el, x: spots[i][0], y: spots[i][1],
+      x0: spots[i][0] - 7, x1: spots[i][0] + 7, y0: spots[i][1] - 3, y1: spots[i][1] + 3,
       vx: (Math.random() < .5 ? -1 : 1) * (1.6 + Math.random() * 0.9),
       vy: (Math.random() < .5 ? -1 : 1) * (1.3 + Math.random() * 0.8),
       ph: Math.random() * 6.28 }));
@@ -2218,13 +2232,12 @@ function gBubble(pool) {
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
       st.forEach(b => {
         b.x += b.vx * dt; b.y += b.vy * dt;
-        const mx = 12, myMin = 15, myMax = 85;
-        if (b.x < mx) { b.x = mx; b.vx = Math.abs(b.vx); }
-        if (b.x > 100 - mx) { b.x = 100 - mx; b.vx = -Math.abs(b.vx); }
-        if (b.y < myMin) { b.y = myMin; b.vy = Math.abs(b.vy); }
-        if (b.y > myMax) { b.y = myMax; b.vy = -Math.abs(b.vy); }
+        if (b.x < b.x0) { b.x = b.x0; b.vx = Math.abs(b.vx); }
+        if (b.x > b.x1) { b.x = b.x1; b.vx = -Math.abs(b.vx); }
+        if (b.y < b.y0) { b.y = b.y0; b.vy = Math.abs(b.vy); }
+        if (b.y > b.y1) { b.y = b.y1; b.vy = -Math.abs(b.vy); }
         b.el.style.left = b.x.toFixed(2) + '%';
-        b.el.style.top = (b.y + Math.sin(now / 520 + b.ph) * 0.6).toFixed(2) + '%';
+        b.el.style.top = (b.y + Math.sin(now / 520 + b.ph) * 0.45).toFixed(2) + '%';
       });
       S.raf = requestAnimationFrame(tick);
     };
@@ -2398,7 +2411,7 @@ function gMatch(pool) {
       <div class="score-bar"><b>🔗 单词连连看</b><span id="matchHead">已配对 0 / ${PAIRS} · 连击 0</span></div>
       <div class="explain match-exp" id="matchExp">点一张图，再点它的英文单词，配对成功就消除！</div>
       <div class="match-board" id="matchBoard">
-        ${deck.map((t, i) => `<button class="match-tile ${t.kind}" data-i="${i}" data-p="${t.pi}" data-kind="${t.kind}" onclick="matchTap(${i})">${t.kind === 'ic' ? `<span class="match-ic">${iconOf(t.w)}</span>` : `<b lang="en">${esc(t.w.w)}</b>`}</button>`).join('')}
+        ${deck.map((t, i) => `<button class="match-tile ${t.kind}" data-i="${i}" data-p="${t.pi}" data-kind="${t.kind}" onclick="matchTap(${i})">${t.kind === 'ic' ? `<span class="match-ic">${iconOf(t.w)}</span>` : `<b lang="en"${t.w.w.length >= 8 ? ' class="long"' : ''}>${esc(t.w.w)}</b>`}</button>`).join('')}
       </div>
       <div class="match-foot">${gameHomeBtn()}</div>
     </div>`;
@@ -2467,7 +2480,10 @@ function gFill(pool) {
     const w = shuffle(cand)[0]; used.add(w.w);
     const word = String(w.w);
     const chars = word.split('');
-    const bi = Math.floor(Math.random() * chars.length);
+    /* 挖空位置只挑「这个词里只出现一次」的字母：apple 不能挖 p、hello 不能挖 l，
+       否则词里另一个一模一样的字母就把答案摆在孩子眼前了。 */
+    const once = chars.map((c, i) => i).filter(i => !chars.some((c, j) => j !== i && c.toLowerCase() === chars[i].toLowerCase()));
+    const bi = once.length ? once[Math.floor(Math.random() * once.length)] : Math.floor(Math.random() * chars.length);
     const ans = chars[bi];
     const dis = 'abcdefghijklmnopqrstuvwxyz'.split('').filter(c => c !== ans.toLowerCase());
     const opts = shuffle([ans, ...shuffle(dis).slice(0, 3)]);
