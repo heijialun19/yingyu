@@ -712,6 +712,11 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
   .bingo-exp>div,.bubble-exp>div,.bowl-exp>div,.fill-exp>div{display:inline!important;margin:0 0 0 8px!important}
   .bingo-exp>div .btn,.bubble-exp>div .btn,.bowl-exp>div .btn,.fill-exp>div .btn{min-height:30px!important;padding:2px 10px!important}
 }
+/* 窄竖屏（≤380px，如 360×640 / 320×568）：补补乐 9 个字母格也能排成一行不折行 */
+@media (max-width:380px){
+  .fill-word{gap:3px}
+  .fill-tile{width:26px;height:38px;font-size:.98rem;border-width:2px;border-radius:9px}
+}
 /* 740×360 这类矮横屏：再压一档纵向尺寸，保证答对后出现「下一个」也仍是一屏 */
 @media (orientation: landscape) and (max-height: 380px) {
   .bingo-stage,.bubble-stage,.bowling-stage{gap:2px!important;padding:4px 10px!important}
