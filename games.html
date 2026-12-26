@@ -755,6 +755,58 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
   .whack-mole b{font-size:.68rem;padding:1px 4px}
   .whack-mole b.long{font-size:.56rem;padding:1px 2px}
 }
+/* ★ v152：网页版大屏（电脑/平板横竖屏 ≥760×640）五款新游戏放大显示，手机/手机横屏规则不受影响 */
+@media (min-width: 760px) and (min-height: 640px){
+  .whack-stage,.bubble-stage,.bowling-stage,.match-stage,.fill-stage{max-width:880px!important;padding:22px 24px 20px!important;gap:10px!important}
+  .whack-stage .score-bar,.bubble-stage .score-bar,.bowling-stage .score-bar,.match-stage .score-bar,.fill-stage .score-bar{font-size:1rem!important}
+  .whack-prompt,.bubble-prompt,.bowl-prompt{gap:14px!important}
+  .whack-say,.bubble-say,.bowl-say,.fill-say{font-size:1.02rem!important;padding:10px 20px!important;min-height:46px!important}
+  .whack-q,.bubble-q,.bowl-q{font-size:1.3rem!important}
+  .whack-exp,.bubble-exp,.bowl-exp,.match-exp,.fill-exp{font-size:.98rem!important;min-height:34px!important;padding:7px 12px!important}
+  .whack-foot .btn,.bubble-foot .btn,.bowl-foot .btn,.match-foot .btn,.fill-foot .btn{font-size:1rem!important;min-height:42px!important;padding:8px 20px!important}
+  .whack-exp .btn,.bubble-exp .btn,.bowl-exp .btn,.fill-exp .btn,.match-exp .btn{font-size:.94rem!important;min-height:38px!important;padding:6px 16px!important}
+  /* 单词打地鼠 */
+  .whack-board{max-width:600px!important;height:420px!important;gap:12px!important;padding:18px 14px 12px!important;border-radius:26px!important}
+  .whack-timer{left:14px!important;right:14px!important;top:6px!important;height:6px!important}
+  .whack-mole{left:15%!important;right:15%!important;border-width:3px!important;padding:4px 4px 8px!important;gap:2px!important}
+  .whack-mole .wm-face{font-size:34px!important}
+  .whack-mole b{font-size:1.04rem!important;padding:2px 10px!important}
+  .whack-mole b.long{font-size:.88rem!important;padding:2px 8px!important}
+  .whack-hit{font-size:42px!important}
+  /* 单词泡泡岛 */
+  .bubble-sea{max-width:760px!important;height:420px!important;border-radius:28px!important}
+  .bubble{width:116px!important;height:116px!important;margin:-58px 0 0 -58px!important;border-width:4px!important;padding:6px!important}
+  .bub-ic{width:46px!important;height:46px!important;font-size:38px!important}
+  .bubble b{font-size:.98rem!important;padding:2px 10px!important}
+  .bubble b.long{font-size:.84rem!important;padding:2px 7px!important}
+  /* 单词保龄球 */
+  .bowl-lane{max-width:720px!important;height:230px!important;border-radius:24px!important}
+  .bw-pins{top:8px!important;height:150px!important;transform:scale(1.55);transform-origin:50% 0}
+  .bw-ball{width:46px!important;height:46px!important;margin-left:-23px!important;bottom:10px!important}
+  .bw-ball i{width:7px!important;height:7px!important}
+  .bw-ball i:nth-child(1){left:13px!important;top:11px!important}
+  .bw-ball i:nth-child(2){left:24px!important;top:14px!important}
+  .bw-ball i:nth-child(3){left:16px!important;top:23px!important}
+  .bowl-opts{max-width:720px!important;gap:12px!important}
+  .bowl-opt{min-height:86px!important;border-radius:18px!important;padding:8px!important;gap:4px!important}
+  .bowl-ic{width:40px!important;height:40px!important;font-size:32px!important}
+  .bowl-opt b{font-size:1.12rem!important}
+  /* 单词连连看 */
+  .match-board{max-width:600px!important;gap:10px!important}
+  .match-tile{min-height:92px!important;border-radius:18px!important;padding:6px!important}
+  .match-ic{width:56px!important;height:56px!important;font-size:46px!important}
+  .match-tile b{font-size:1.05rem!important}
+  .match-tile b.long{font-size:.92rem!important}
+  /* 单词补补乐 */
+  .fill-head{gap:14px!important}
+  .fill-ic{width:72px!important;height:72px!important;font-size:58px!important}
+  .fill-info b{font-size:1.4rem!important}
+  .fill-info small{font-size:.95rem!important}
+  .fill-word{gap:7px!important;margin:6px auto 2px!important}
+  .fill-tile{width:46px!important;height:56px!important;font-size:1.65rem!important;border-radius:13px!important}
+  .fill-opts{max-width:470px!important;gap:12px!important}
+  .fill-opt{min-height:74px!important;font-size:1.8rem!important;border-radius:18px!important}
+}
 </style>
 
 </head>
@@ -797,7 +849,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 <script src="js/data.js?v=54"></script>
 <script src="js/build-data.js?v=3"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=290"></script>
+<script src="js/app.js?v=291"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/grammar-engine.js?v=10"></script>
@@ -867,10 +919,10 @@ function startGame(id) {
 function gameHomeBtn() { return `<button class="btn ghost" onclick="renderHome()">← 换个游戏</button>`; }
 
 /* 词库选择卡：我的年级优先，可复习学过的词、换年级或全部随机 */
-function poolPicker(title, emoji, onStart) {
+function poolPicker(title, emoji, onStart, minLearned) {
   /* 「有没有图」看 hasIcon，不能看 w.e —— 378 个词靠自绘 SVG，w.e 是空的 */
   const learned = learnedPool().filter(w => hasIcon(w) && !w.w.includes(' '));
-  const canReview = learned.length >= 4;
+  const canReview = learned.length >= (minLearned || 4);
   const g = myGrade();
   window._poolStart = onStart;
   $('#app').innerHTML = `
@@ -2096,7 +2148,7 @@ function gWordPic() {
 
 
 /* ---------------- v148 新游戏公共：带图不重词库 ---------------- */
-function iconWordBank(pool, need, maxLen) {
+function iconWordBank(pool, need, maxLen, exact) {
   const cap = maxLen || 10;
   const uniq = (list, limit) => {
     const seen = new Set(), seenW = new Set(), seenZh = new Set(), out = [];
@@ -2111,7 +2163,7 @@ function iconWordBank(pool, need, maxLen) {
     return out;
   };
   let list = uniq(pool, cap);
-  if (list.length < need) {
+  if (list.length < need && !exact) {
     const all = [];
     THEMES.forEach(t => (t.words || []).forEach(w => all.push(w)));
     list = uniq((pool || []).concat(all), cap);
@@ -2126,13 +2178,14 @@ function iconWordBank(pool, need, maxLen) {
 function gWhackPick() {
   poolPicker('🔨 单词打地鼠', '🔨', m => {
     const p = getPlayPool(m, w => hasIcon(w) && !/\s/.test(w.w));
-    gWhack(p);
-  });
+    gWhack(p, m === 'learned');
+  }, 4);
 }
-function gWhack(pool) {
+function gWhack(pool, exact) {
   Flow.reset();
-  const bank = iconWordBank(pool, 7, 8);
-  if (bank.length < 6) { toast('词不够打地鼠，先去单词镇学几个吧～'); renderHome(); return; }
+  const bank = iconWordBank(pool, 5, 8, exact);
+  if (bank.length < 4) { toast('词不够打地鼠，先去单词镇学几个吧～'); renderHome(); return; }
+  const OPTN = Math.min(5, bank.length);            // 学过的词只有 4 个时，4 只地鼠照样能玩
   const total = 10, HOLES = 9, PER = 7;            // 每题 7 秒倒计时
   const used = new Set();
   const S = { idx: 0, score: 0, misses: 0, first: true, locked: false, done: false, q: null };
@@ -2143,7 +2196,7 @@ function gWhack(pool) {
     const right = shuffle(cand)[0]; used.add(right.w);
     const opts = [right];
     for (const o of shuffle(bank)) {
-      if (opts.length >= 5) break;
+      if (opts.length >= OPTN) break;
       if (o.w === right.w) continue;
       if (opts.some(x => x.w === o.w || iconKey(x) === iconKey(o) || String(x.zh || '').trim() === String(o.zh || '').trim())) continue;
       opts.push(o);
@@ -2165,7 +2218,7 @@ function gWhack(pool) {
     if (!keepTarget || !q) { q = makeRound(); S.q = q; S.first = true; }
     S.locked = false;
     const holes = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]);
-    const placed = q.opts.slice(0, 5).map((w, i) => ({ hole: holes[i], w }));
+    const placed = q.opts.slice(0, OPTN).map((w, i) => ({ hole: holes[i], w }));
     $('#app').innerHTML = `
       <div class="card game-stage whack-stage">
         <div class="score-bar"><b>🔨 单词打地鼠</b><span>第 ${S.idx + 1} / ${total} 题 · ✅ ${S.score}</span></div>
@@ -2468,13 +2521,13 @@ function gBowling(pool) {
 function gMatchPick() {
   poolPicker('🔗 单词连连看', '🔗', m => {
     const p = getPlayPool(m, w => hasIcon(w) && !/\s/.test(w.w));
-    gMatch(p);
-  });
+    gMatch(p, m === 'learned');
+  }, 8);
 }
-function gMatch(pool) {
+function gMatch(pool, exact) {
   Flow.reset();
   const PAIRS = 8;
-  const bank = iconWordBank(pool, PAIRS, 8);
+  const bank = iconWordBank(pool, PAIRS, 8, exact);
   if (bank.length < PAIRS) { toast('词不够开一局连连看，先去单词镇学几个吧～'); renderHome(); return; }
   const pairs = bank.slice(0, PAIRS);
   const tiles = [];
@@ -2540,13 +2593,15 @@ function gMatch(pool) {
 function gFillPick() {
   poolPicker('🧩 单词补补乐', '🧩', m => {
     const p = getPlayPool(m, w => hasIcon(w) && /^[a-zA-Z]{3,9}$/.test(w.w));
-    gFill(p);
-  });
+    gFill(p, m === 'learned');
+  }, 4);
 }
-function gFill(pool) {
+function gFill(pool, exact) {
   Flow.reset();
-  const bank = iconWordBank(pool, 10, 9).filter(w => /^[a-zA-Z]{3,9}$/.test(w.w));
-  if (bank.length < 5) { toast('词不够玩补补乐，先去单词镇学几个吧～'); renderHome(); return; }
+  /* 至少得有一个「全词只出现一次」的字母可挖（noon 这种每个字母都重复的没法出题） */
+  const bank = iconWordBank(pool, 10, 9, exact).filter(w => /^[a-zA-Z]{3,9}$/.test(w.w)
+    && w.w.split('').some((c, i, a) => a.filter(x => x.toLowerCase() === c.toLowerCase()).length === 1));
+  if (bank.length < 4) { toast('词不够玩补补乐，先去单词镇学几个吧～'); renderHome(); return; }
   const total = 10;
   const used = new Set();
   const S = { idx: 0, score: 0, misses: 0, first: true, locked: false, done: false, q: null };
@@ -2562,7 +2617,9 @@ function gFill(pool) {
     const bi = once.length ? once[Math.floor(Math.random() * once.length)] : Math.floor(Math.random() * chars.length);
     const ans = chars[bi];
     const dis = 'abcdefghijklmnopqrstuvwxyz'.split('').filter(c => c !== ans.toLowerCase());
-    const opts = shuffle([ans, ...shuffle(dis).slice(0, 3)]);
+    /* 选项和答案统一大小写：Monday 挖掉 M 时，四个选项都是大写，不会靠「唯一的大写」猜出答案 */
+    const up = ans !== ans.toLowerCase();
+    const opts = shuffle([ans, ...shuffle(dis).slice(0, 3).map(c => up ? c.toUpperCase() : c)]);
     return { w, word, chars, bi, ans, opts };
   };
   window._fillDraw = function () {
