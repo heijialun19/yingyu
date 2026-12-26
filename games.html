@@ -849,7 +849,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 <script src="js/data.js?v=54"></script>
 <script src="js/build-data.js?v=3"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=291"></script>
+<script src="js/app.js?v=292"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/grammar-engine.js?v=10"></script>
@@ -1049,6 +1049,7 @@ function gListenStart(mode) {
       </div>`;
     window._curQ = q;
     Flow.after(350, () => window._listenSay());
+    armAutoSay(() => window._listenSay(), () => window._curQ === q && !S.answered && !!document.getElementById('lexp'));
   };
   window._listenSay = function () {
     const q = window._curQ;
@@ -2114,6 +2115,7 @@ function gWordPic() {
       </div>`;
     window._wpQ = q;
     Flow.after(350, () => window._wpSay());
+    armAutoSay(() => window._wpSay(), () => window._wpQ === q && !S.answered && !!document.getElementById('wpexp'));
   };
   window._wpSay = function () {
     const q = window._wpQ;
@@ -2169,6 +2171,31 @@ function iconWordBank(pool, need, maxLen, exact) {
     list = uniq((pool || []).concat(all), cap);
   }
   return list;
+}
+
+/* ★ v153：延迟自动发音兜底（与拼读闯关 armWord 同一套做法）。
+   iOS Safari / 微信内置浏览器会拒掉 setTimeout 里的 play()（题目渲染 280–350ms 后才响），
+   桌面 Chrome 有 5 秒粘性激活所以测不出来。1.25 秒后看 window.__lastMediaStart（play() 真成功才写）
+   有没有更新；没响就挂一次性 pointerdown：孩子下一次点屏幕任意处先补播当前单词，再走他本来点的动作。
+   换题/答对/离开后 live() 变 false，旧监听自动失效。 */
+let __autoSayTimer = 0, __autoSayStop = null;
+function armAutoSay(say, live) {
+  const run = typeof say === 'function' ? say : () => speak(String(say || '').trim(), 'en-US', 1);
+  if (__autoSayStop) { __autoSayStop(); __autoSayStop = null; }
+  if (__autoSayTimer) { clearTimeout(__autoSayTimer); __autoSayTimer = 0; }
+  const t0 = Date.now();
+  __autoSayTimer = setTimeout(() => {
+    __autoSayTimer = 0;
+    if ((window.__lastMediaStart || 0) > t0 || !live()) return;
+    const h = () => {
+      stop();
+      if ((window.__lastMediaStart || 0) <= t0 && live()) run();
+    };
+    const stop = () => { document.removeEventListener('pointerdown', h, true); if (__autoSayStop === stop) __autoSayStop = null; };
+    __autoSayStop = stop;
+    document.addEventListener('pointerdown', h, true);
+    setTimeout(stop, 12000);
+  }, 1250);
 }
 
 /* ---------------- 单词打地鼠（v151 替换 单词宾果） ----------------
@@ -2243,6 +2270,7 @@ function gWhack(pool, exact) {
     const bar = document.getElementById('whackBar');
     if (bar) { bar.style.animationDuration = PER + 's'; bar.classList.add('run'); }
     Flow.after(280, () => window._whackSay());
+    armAutoSay(() => window._whackSay(), () => S.q === q && !S.locked && !S.done && !!document.getElementById('whackBoard'));
     // 超时：这轮不算首答，目标地鼠换个洞重新冒头
     Flow.after(PER * 1000 + 150, () => {
       if (S.locked || S.done) return;
@@ -2348,6 +2376,7 @@ function gBubble(pool) {
       </div>`;
     window._bubbleQ = q.right;
     Flow.after(300, () => window._bubbleSay());
+    armAutoSay(() => window._bubbleSay(), () => S.q === q && !S.locked && !S.done && !!document.getElementById('bubbleSea'));
     const sea = document.getElementById('bubbleSea');
     const els = [...sea.querySelectorAll('.bubble')];
     const st = els.map((el, i) => ({ el, x: spots[i][0], y: spots[i][1],
@@ -2467,6 +2496,7 @@ function gBowling(pool) {
       </div>`;
     window._bowlQ = q.right;
     Flow.after(320, () => window._bowlSay());
+    armAutoSay(() => window._bowlSay(), () => S.q === q && !S.locked && !S.done && !!document.getElementById('bowlLane'));
   };
   window._bowlSay = function () { const w = window._bowlQ; if (w) speak(String(w.w).trim(), 'en-US', 1); };
   window.bowlAns = function (btn, i) {
@@ -2652,6 +2682,7 @@ function gFill(pool, exact) {
         <div class="fill-foot">${gameHomeBtn()}</div>
       </div>`;
     Flow.after(300, () => window._fillSay());
+    armAutoSay(() => window._fillSay(), () => S.q === q && !S.locked && !S.done && !!document.getElementById('fillWord'));
   };
   window._fillSay = function () { const q = S.q; if (q) speak(String(q.w.w).trim(), 'en-US', 1); };
   window.fillAns = function (btn, i) {
