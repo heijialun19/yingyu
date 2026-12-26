@@ -708,6 +708,20 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 }
 @media (orientation: landscape) and (max-height: 620px) {
   .bingo-stage .btn,.bubble-stage .btn,.bowling-stage .btn,.match-stage .btn,.fill-stage .btn{min-height:34px!important}
+  /* 答对后「下一个」按钮与提示同一行，避免横屏里多出一行把整页顶出屏幕 */
+  .bingo-exp>div,.bubble-exp>div,.bowl-exp>div,.fill-exp>div{display:inline!important;margin:0 0 0 8px!important}
+  .bingo-exp>div .btn,.bubble-exp>div .btn,.bowl-exp>div .btn,.fill-exp>div .btn{min-height:30px!important;padding:2px 10px!important}
+}
+/* 740×360 这类矮横屏：再压一档纵向尺寸，保证答对后出现「下一个」也仍是一屏 */
+@media (orientation: landscape) and (max-height: 380px) {
+  .bingo-stage,.bubble-stage,.bowling-stage{gap:2px!important;padding:4px 10px!important}
+  .bingo-board{gap:4px!important}
+  .bingo-cell{min-height:44px!important}
+  .bingo-ic{width:18px!important;height:18px!important;font-size:16px!important}
+  .bingo-exp>div,.bubble-exp>div,.bowl-exp>div{display:inline!important;margin:0 0 0 6px!important}
+  .bubble-sea{height:160px!important}
+  .bowl-lane{height:104px!important}
+  .bw-pins{transform:scale(.7);top:0!important}
 }
 </style>
 
