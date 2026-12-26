@@ -5,13 +5,13 @@
 <meta name="keywords" content="小学英语,英语启蒙,自然拼读,儿童英语,免费" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#4EC5F1">
-<meta name="description" content="听音选字母、听词选图、图词翻翻乐、拼词小火车、句子火车员、造词实验室、拼读闯关、单词宾果、单词泡泡岛、单词保龄球 10 个游戏，优先复习学过的单词。">
+<meta name="description" content="听音选字母、听词选图、图词翻翻乐、拼词小火车、句子火车员、造词实验室、拼读闯关、单词宾果、单词泡泡岛、单词保龄球、单词连连看、单词补补乐 12 个游戏，优先复习学过的单词。">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="小鸟英语乐园 Birdie ABC">
 <meta property="og:title" content="游戏乐园 · 边玩边学 · 小鸟英语乐园">
-<meta property="og:description" content="听音选字母、听词选图、图词翻翻乐、拼词小火车、句子火车员、造词实验室、拼读闯关、单词宾果、单词泡泡岛、单词保龄球 10 个游戏，优先复习学过的单词。">
+<meta property="og:description" content="听音选字母、听词选图、图词翻翻乐、拼词小火车、句子火车员、造词实验室、拼读闯关、单词宾果、单词泡泡岛、单词保龄球、单词连连看、单词补补乐 12 个游戏，优先复习学过的单词。">
 <meta property="og:image" content="https://heijialun19.github.io/yingyu/og-cover.png">
 <meta property="og:url" content="https://heijialun19.github.io/yingyu/games.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -96,7 +96,7 @@
      这里把 body 的留位归零，改由 main 内部的 padding-bottom 负责避让底栏。 */
   body{padding-bottom:0!important}
   main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;height:100dvh;
-    padding-bottom:76px;box-sizing:border-box}
+    padding-bottom:80px;box-sizing:border-box}
   .page-title{flex:0 0 auto}
   main>#app{flex:1 1 auto!important;display:flex;flex-direction:column;min-height:0!important;height:auto!important}
   /* ★ 2026-12-09：用户要求游戏页一屏化。原来 7 张卡排成「3 行 + 招牌位」，
@@ -107,7 +107,7 @@
      v110 改 4 行等分但招牌位 align-self:end → 第 4 行被拉高、中间空一整行。
      现在：4 行等分 + 招牌位 stretch 铺满第 4 行 + 内容仍用**竖排**（图标在上、文字在下），
      于是 7 张卡视觉一致，既没有空白也不显得某一张被压扁。 */
-  .game-grid{flex:1 1 auto;grid-template-rows:repeat(5,minmax(0,1fr))!important;
+  .game-grid{flex:1 1 auto;grid-template-rows:repeat(6,minmax(0,1fr))!important;
     grid-auto-rows:minmax(0,1fr)!important;gap:8px!important;min-height:0!important}
   .game-grid .island{padding:6px 8px!important;min-height:0!important;height:auto!important;
     justify-content:center!important;overflow:hidden!important}
@@ -123,6 +123,13 @@
   .game-grid .island.isl-wide .isl-emoji{font-size:clamp(22px,3.4vh,34px)!important;margin:0 0 2px!important}
   .game-grid .island.isl-wide h3{margin:0!important;font-size:.92rem!important}
   .game-grid .island.isl-wide p{min-height:0!important;-webkit-line-clamp:2!important;font-size:.66rem!important}
+}
+/* v149：12 个游戏 6 行；矮屏（≤700 高）隐藏描述只留图标+标题，保证 360×640 也一屏不挤 */
+@media (max-width:560px) and (max-height:700px){
+  .game-grid .island p{display:none!important}
+  .game-grid .island .isl-emoji{font-size:24px!important;margin:0 0 1px!important}
+  .game-grid .island h3{font-size:.86rem!important;line-height:1.15!important}
+  .game-grid .island.isl-wide p{display:none!important}
 }
 </style>
 <style>
@@ -613,7 +620,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
     display:flex!important;flex-direction:column!important;padding:4px 10px 6px!important;overflow:hidden!important}
   body:not(.in-game) main>#app{flex:1 1 auto!important;min-height:0!important;display:flex!important}
   body:not(.in-game) .game-grid{flex:1 1 auto!important;min-height:0!important;
-    grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;
     grid-auto-rows:minmax(0,1fr)!important;gap:6px!important}
   body:not(.in-game) .game-grid .island{min-height:0!important;height:auto!important;padding:4px 6px!important;
     flex-direction:column!important;justify-content:center!important;gap:1px!important;overflow:hidden!important}
@@ -624,12 +631,83 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 }
 </style>
 
+
+<style>
+/* ★ v149 新游戏：单词连连看 / 单词补补乐 */
+.match-stage{gap:8px;max-width:600px}
+.match-exp{min-height:24px;margin-top:0}
+.match-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:420px;margin:0 auto}
+.match-tile{min-height:66px;display:flex;align-items:center;justify-content:center;padding:4px;border-radius:15px;
+  border:2.5px solid #DDE9F5;background:#fff;cursor:pointer;font:inherit;color:var(--ink);
+  transition:transform .12s,background .15s,opacity .25s;box-shadow:0 3px 0 rgba(45,49,66,.08)}
+.match-tile.ic{background:linear-gradient(180deg,#FFFDF5,#FFF6E3);border-color:#FFDCA8}
+.match-tile.wd{background:linear-gradient(180deg,#F7FBFF,#EAF4FF);border-color:#A9CFF7;color:#1B5FAB}
+.match-tile:active{transform:scale(.95)}
+.match-tile.sel{border-color:#FFB703!important;box-shadow:0 0 0 3px #FFE08A inset,0 4px 0 rgba(240,160,0,.16)!important;transform:translateY(-2px)}
+.match-tile.wrong{border-color:#FF6B6B!important;background:#FFF0F0!important;animation:bingoShake .4s}
+.match-tile.matched{opacity:.12;pointer-events:none;transform:scale(.9)}
+.match-ic{width:42px;height:42px;display:grid;place-items:center;font-size:34px;line-height:1;pointer-events:none}
+.match-ic .wsvg,.match-ic svg,.match-ic img,.match-ic .emj-img{width:100%;height:100%}
+.match-tile b{font-size:.78rem;font-weight:800;line-height:1.15;pointer-events:none;max-width:100%;white-space:nowrap;text-align:center}
+.match-foot{margin-top:2px}
+
+.fill-stage{gap:8px;max-width:600px}
+.fill-exp{min-height:24px;margin-top:0}
+.fill-head{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.fill-ic{width:54px;height:54px;display:grid;place-items:center;font-size:44px;line-height:1}
+.fill-ic .wsvg,.fill-ic svg,.fill-ic img,.fill-ic .emj-img{width:100%;height:100%}
+.fill-info{text-align:left}
+.fill-info b{display:block;font-size:1.15rem;font-weight:900;color:var(--ink);line-height:1.2}
+.fill-info small{font-size:.82rem;color:var(--ink2);font-weight:700}
+.fill-say{padding:7px 14px;font-size:.88rem;border-radius:999px}
+.fill-word{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin:4px auto 2px;max-width:100%}
+.fill-tile{width:36px;height:44px;display:grid;place-items:center;border-radius:11px;border:2.5px solid #DCE7F5;background:#fff;
+  font-size:1.3rem;font-weight:900;color:var(--ink);line-height:1;flex:0 0 auto}
+.fill-tile.blank{border-style:dashed;border-color:#FFB703;background:#FFF9DB;color:#B8860B}
+.fill-tile.blank.filled{border-style:solid;border-color:#2F9E44;background:#EAFBF0;color:#1B7A39;animation:bingoPop .4s}
+.fill-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:360px;margin:0 auto}
+.fill-opt{min-height:58px;border-radius:16px;border:2.5px solid #C7D8FF;background:linear-gradient(180deg,#fff,#F3F6FF);
+  cursor:pointer;font:900 1.45rem/1 inherit;color:#3641C9;box-shadow:0 3px 0 rgba(60,80,180,.12);transition:transform .12s}
+.fill-opt:active{transform:scale(.95)}
+.fill-opt.good,.fill-opt.good-keep{background:#EAFBF0!important;border-color:#2F9E44!important;color:#1B7A39}
+.fill-opt.dim{opacity:.4}
+.fill-opt.locked{cursor:default}
+.fill-opt.shake{animation:bingoShake .38s}
+.fill-foot{margin-top:2px}
+
+@media (max-width:560px){
+  .match-board{gap:7px;max-width:380px}
+  .match-tile{min-height:62px}
+  .fill-tile{width:31px;height:40px;font-size:1.15rem}
+  .fill-opts{max-width:320px}
+  .fill-opt{min-height:52px;font-size:1.3rem}
+}
+@media (orientation: landscape) and (max-height: 620px) {
+  .match-stage,.fill-stage{gap:4px!important;padding:6px 10px!important}
+  .match-board{gap:5px!important;max-width:360px!important}
+  .match-tile{min-height:44px!important;border-radius:10px!important;border-width:2px!important;padding:2px!important}
+  .match-ic{width:26px!important;height:26px!important;font-size:22px!important}
+  .match-tile b{font-size:.78rem!important}
+  .match-exp,.fill-exp{min-height:18px!important;margin:0!important;font-size:.72rem!important;padding:2px 8px!important}
+  .match-foot,.fill-foot{margin-top:0!important}
+  .fill-head{gap:6px!important}
+  .fill-ic{width:34px!important;height:34px!important;font-size:28px!important}
+  .fill-info b{font-size:.9rem!important}
+  .fill-info small{font-size:.7rem!important}
+  .fill-say{padding:3px 12px!important;font-size:.76rem!important;min-height:0!important}
+  .fill-word{gap:3px!important;margin:0 auto!important}
+  .fill-tile{width:27px!important;height:32px!important;font-size:1rem!important;border-radius:8px!important;border-width:2px!important}
+  .fill-opts{gap:5px!important;max-width:300px!important}
+  .fill-opt{min-height:38px!important;font-size:1.1rem!important;border-radius:11px!important;border-width:2px!important}
+}
+</style>
+
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
 <noscript>
   <section class="card" style="margin-top:18px">
-    <p style="font-size:1.1rem;font-weight:700;margin:0 0 8px">🎡 游戏乐园 · 10 个游戏（不依赖脚本）</p>
+    <p style="font-size:1.1rem;font-weight:700;margin:0 0 8px">🎡 游戏乐园 · 12 个游戏（不依赖脚本）</p>
     <p>所有游戏都用单词镇学过的词与拼读课学过的规则出题，题目和发音全部在站内，断网也能玩：</p>
     <ul style="line-height:1.9">
       <li><b>👂 听音选字母</b>：先选「字母名」或「字母音」，再听音选出字母。</li>
@@ -642,6 +720,8 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
       <li><b>🍭 单词宾果</b>：听单词，在九宫格里找到它，连成一线就 Bingo！</li>
       <li><b>🫧 单词泡泡岛</b>：听到哪个词，就戳破哪个泡泡。</li>
       <li><b>🎳 单词保龄球</b>：选对单词，打出全中 Strike！</li>
+      <li><b>🔗 单词连连看</b>：把图片和英文单词两两配对，清空全部卡片。</li>
+      <li><b>🧩 单词补补乐</b>：单词缺了一个字母，听一听把它补上。</li>
     </ul>
   </section>
 </noscript>
@@ -652,7 +732,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 <main>
   <div class="page-title">
     <h1>🎡 游戏乐园</h1>
-    <p><b id="gameCount">10</b> 个游戏 · 优先复习<b>你学过的词</b></p>
+    <p><b id="gameCount">12</b> 个游戏 · 优先复习<b>你学过的词</b></p>
   </div>
   <div id="app"><div id="bootPlaceholder" class="card" style="max-width:560px;margin:22px auto;text-align:center;padding:26px 18px"><div style="font-size:34px">🐤</div><p style="color:#4A5162;font-size:.9rem;margin:8px 0 0">正在打开，请稍等…</p></div></div>
 </main>
@@ -662,7 +742,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 <script src="js/data.js?v=54"></script>
 <script src="js/build-data.js?v=3"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=287"></script>
+<script src="js/app.js?v=288"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/grammar-engine.js?v=10"></script>
@@ -696,6 +776,8 @@ const GAMES = [
     { id: 'bingo',    emoji: '🍭', name: '单词宾果', desc: '听单词，在九宫格里找到它，连成一线就 Bingo！', color: '#FF6B6B' },
     { id: 'bubble',   emoji: '🫧', name: '单词泡泡岛', desc: '听一听，戳破正确的单词泡泡！', color: '#22B8CF' },
     { id: 'bowling',  emoji: '🎳', name: '单词保龄球', desc: '选对单词，打出全中 Strike！', color: '#F59F00' },
+    { id: 'match',    emoji: '🔗', name: '单词连连看', desc: '把图片和英文单词两两配对，清空全部卡片！', color: '#20C997' },
+    { id: 'fill',     emoji: '🧩', name: '单词补补乐', desc: '单词缺了一个字母，听一听把它补上！', color: '#845EF7' },
 ];
 
 /* 游戏数量的唯一真相源是 js/app.js 的 GAME_COUNT；增删游戏必须同步改它，
@@ -726,7 +808,7 @@ function startGame(id) {
   sfx.pop();
   document.body.classList.add('in-game');
   try { window.scrollTo(0, 0); } catch (e) {}
-  ({ listen: gListen, memory: gMemoryPick, scramble: gScramblePick, sentence: gSentencePick, wordpic: gWordPic, wordlab: gWordLab, phonics: gPhonics, bingo: gBingoPick, bubble: gBubblePick, bowling: gBowlingPick })[id](); }
+  ({ listen: gListen, memory: gMemoryPick, scramble: gScramblePick, sentence: gSentencePick, wordpic: gWordPic, wordlab: gWordLab, phonics: gPhonics, bingo: gBingoPick, bubble: gBubblePick, bowling: gBowlingPick, match: gMatchPick, fill: gFillPick })[id](); }
 function gameHomeBtn() { return `<button class="btn ghost" onclick="renderHome()">← 换个游戏</button>`; }
 
 /* 词库选择卡：我的年级优先，可复习学过的词、换年级或全部随机 */
@@ -1959,11 +2041,12 @@ function gWordPic() {
 
 
 /* ---------------- v148 新游戏公共：带图不重词库 ---------------- */
-function iconWordBank(pool, need) {
-  const uniq = list => {
+function iconWordBank(pool, need, maxLen) {
+  const cap = maxLen || 10;
+  const uniq = (list, limit) => {
     const seen = new Set(), seenW = new Set(), seenZh = new Set(), out = [];
     for (const w of shuffle(list || [])) {
-      if (!w || !w.w || /\s/.test(w.w) || w.w.length > 12 || !hasIcon(w)) continue;
+      if (!w || !w.w || /\s/.test(w.w) || w.w.length > limit || !hasIcon(w)) continue;
       const lw = String(w.w).trim().toLowerCase(), zh = String(w.zh || '').trim();
       if (seenW.has(lw) || (zh && seenZh.has(zh))) continue;
       const k = iconKey(w);
@@ -1972,11 +2055,11 @@ function iconWordBank(pool, need) {
     }
     return out;
   };
-  let list = uniq(pool);
+  let list = uniq(pool, cap);
   if (list.length < need) {
     const all = [];
     THEMES.forEach(t => (t.words || []).forEach(w => all.push(w)));
-    list = uniq((pool || []).concat(all));
+    list = uniq((pool || []).concat(all), cap);
   }
   return list;
 }
@@ -2074,7 +2157,7 @@ function gBubblePick() {
 function gBubble(pool) {
   Flow.reset();
   if (window.__bubbleStop) { window.__bubbleStop(); window.__bubbleStop = null; }
-  const bank = iconWordBank(pool, 4);
+  const bank = iconWordBank(pool, 4, 9);
   if (bank.length < 4) { toast('词不够玩泡泡岛，先去单词镇学几个吧～'); renderHome(); return; }
   const total = 10;
   const used = new Set();
@@ -2288,6 +2371,170 @@ function gBowling(pool) {
     window._bowlGo = go;
   };
   window._bowlNext();
+}
+
+
+/* ---------------- 单词连连看 ----------------
+   4×4 共 16 张：8 张图 + 8 张英文单词，点图再点词配对；配对成功消除并连击，错了抖一下松开。 */
+function gMatchPick() {
+  poolPicker('🔗 单词连连看', '🔗', m => {
+    const p = getPlayPool(m, w => hasIcon(w) && !/\s/.test(w.w));
+    gMatch(p);
+  });
+}
+function gMatch(pool) {
+  Flow.reset();
+  const PAIRS = 8;
+  const bank = iconWordBank(pool, PAIRS, 8);
+  if (bank.length < PAIRS) { toast('词不够开一局连连看，先去单词镇学几个吧～'); renderHome(); return; }
+  const pairs = bank.slice(0, PAIRS);
+  const tiles = [];
+  pairs.forEach((w, pi) => { tiles.push({ kind: 'ic', pi, w }); tiles.push({ kind: 'wd', pi, w }); });
+  const deck = shuffle(tiles);
+  const S = { sel: null, locked: false, matched: 0, misses: 0, combo: 0, best: 0, t0: Date.now(), done: false };
+  const head = () => { const el = document.getElementById('matchHead'); if (el) el.textContent = `已配对 ${S.matched} / ${PAIRS} · 连击 ${S.combo}`; };
+  $('#app').innerHTML = `
+    <div class="card game-stage match-stage">
+      <div class="score-bar"><b>🔗 单词连连看</b><span id="matchHead">已配对 0 / ${PAIRS} · 连击 0</span></div>
+      <div class="explain match-exp" id="matchExp">点一张图，再点它的英文单词，配对成功就消除！</div>
+      <div class="match-board" id="matchBoard">
+        ${deck.map((t, i) => `<button class="match-tile ${t.kind}" data-i="${i}" data-p="${t.pi}" data-kind="${t.kind}" onclick="matchTap(${i})">${t.kind === 'ic' ? `<span class="match-ic">${iconOf(t.w)}</span>` : `<b lang="en">${esc(t.w.w)}</b>`}</button>`).join('')}
+      </div>
+      <div class="match-foot">${gameHomeBtn()}</div>
+    </div>`;
+  window.matchTap = function (i) {
+    if (S.locked || S.done) return;
+    const all = document.querySelectorAll('.match-tile');
+    const el = all[i], t = deck[i];
+    if (!el || !t || el.classList.contains('matched') || S.sel === i) return;
+    if (S.sel == null) {
+      S.sel = i; el.classList.add('sel'); sfx.pop();
+      if (t.kind === 'wd') speak(String(t.w.w).trim(), 'en-US', 1);
+      return;
+    }
+    const first = deck[S.sel], firstEl = all[S.sel];
+    if (first.pi === t.pi && first.kind !== t.kind) {
+      el.classList.add('matched'); firstEl.classList.remove('sel'); firstEl.classList.add('matched');
+      S.sel = null; S.matched++; S.combo++; if (S.combo > S.best) S.best = S.combo;
+      sfx.correct(); flyStar(el);
+      speak(String(t.w.w).trim(), 'en-US', 1);
+      const exp = document.getElementById('matchExp');
+      if (exp) exp.innerHTML = `✅ <b lang="en">${esc(t.w.w)}</b> = ${esc(t.w.zh)}${S.combo >= 2 ? ` · 🔥 ${S.combo} 连击` : ''}`;
+      head();
+      if (S.matched >= PAIRS) {
+        S.done = true;
+        const secs = Math.max(1, Math.round((Date.now() - S.t0) / 1000));
+        const stars = S.misses <= 2 ? 3 : (S.misses <= 5 ? 2 : 1);
+        addStars(stars); sfx.win(); confetti();
+        if (exp) exp.innerHTML = `🎉 全部配对成功！用时 ${secs} 秒 · 连击 ${S.best}`;
+        Flow.after(1200, () => {
+          $('#app').innerHTML = endCard('🔗', `全部配对成功！用时 ${secs} 秒 · 错 ${S.misses} 次`, stars, () => gMatch(pool), 'match');
+        });
+      }
+    } else {
+      S.locked = true; S.misses++; S.combo = 0;
+      el.classList.add('wrong'); firstEl.classList.remove('sel'); firstEl.classList.add('wrong');
+      sfx.wrong();
+      const exp = document.getElementById('matchExp');
+      if (exp) exp.innerHTML = '🤔 不是一对，再仔细看看图和单词～';
+      head();
+      Flow.after(460, () => {
+        el.classList.remove('wrong'); firstEl.classList.remove('wrong');
+        S.sel = null; S.locked = false;
+      });
+    }
+  };
+}
+
+/* ---------------- 单词补补乐 ----------------
+   图 + 中文 + 英文发音，单词缺一个字母（3–9 字母词），从 4 个字母里补上缺的那个。 */
+function gFillPick() {
+  poolPicker('🧩 单词补补乐', '🧩', m => {
+    const p = getPlayPool(m, w => hasIcon(w) && /^[a-zA-Z]{3,9}$/.test(w.w));
+    gFill(p);
+  });
+}
+function gFill(pool) {
+  Flow.reset();
+  const bank = iconWordBank(pool, 10, 9).filter(w => /^[a-zA-Z]{3,9}$/.test(w.w));
+  if (bank.length < 5) { toast('词不够玩补补乐，先去单词镇学几个吧～'); renderHome(); return; }
+  const total = 10;
+  const used = new Set();
+  const S = { idx: 0, score: 0, misses: 0, first: true, locked: false, done: false, q: null };
+  const makeQ = () => {
+    let cand = bank.filter(w => !used.has(w.w));
+    if (!cand.length) { used.clear(); cand = bank.slice(); }
+    const w = shuffle(cand)[0]; used.add(w.w);
+    const word = String(w.w);
+    const chars = word.split('');
+    const bi = Math.floor(Math.random() * chars.length);
+    const ans = chars[bi];
+    const dis = 'abcdefghijklmnopqrstuvwxyz'.split('').filter(c => c !== ans.toLowerCase());
+    const opts = shuffle([ans, ...shuffle(dis).slice(0, 3)]);
+    return { w, word, chars, bi, ans, opts };
+  };
+  window._fillDraw = function () {
+    Flow.reset();
+    if (S.done) return;
+    if (S.idx >= total) {
+      S.done = true;
+      const stars = S.score >= 9 ? 3 : (S.score >= 7 ? 2 : 1);
+      addStars(stars); sfx.win(); if (S.score >= 8) confetti();
+      $('#app').innerHTML = endCard('🧩', `补对 ${S.score} / ${total} 个字母`, stars, () => gFill(pool), 'fill');
+      return;
+    }
+    const q = makeQ();
+    S.q = q; window._fillQ = q; S.first = true; S.locked = false;
+    $('#app').innerHTML = `
+      <div class="card game-stage fill-stage">
+        <div class="score-bar"><b>🧩 单词补补乐</b><span>第 ${S.idx + 1} / ${total} 题 · ✅ ${S.score}</span></div>
+        <div class="fill-head">
+          <span class="fill-ic">${iconOf(q.w)}</span>
+          <div class="fill-info"><b>${esc(q.w.zh || '')}</b><small>缺了一个字母，听一听补上它</small></div>
+          <button class="btn coral fill-say" onclick="_fillSay()">🔊 听单词</button>
+        </div>
+        <div class="fill-word" id="fillWord">
+          ${q.chars.map((c, i) => `<span class="fill-tile${i === q.bi ? ' blank' : ''}" data-k="${i}">${i === q.bi ? '?' : esc(c)}</span>`).join('')}
+        </div>
+        <div class="fill-opts" id="fillOpts">
+          ${q.opts.map((c, i) => `<button class="fill-opt" data-l="${esc(c)}" onclick="fillAns(this,${i})">${esc(c)}</button>`).join('')}
+        </div>
+        <div class="explain fill-exp" id="fillExp">听一听单词，再从下面挑出缺的字母！</div>
+        <div class="fill-foot">${gameHomeBtn()}</div>
+      </div>`;
+    Flow.after(300, () => window._fillSay());
+  };
+  window._fillSay = function () { const q = S.q; if (q) speak(String(q.w.w).trim(), 'en-US', 1); };
+  window.fillAns = function (btn, i) {
+    const q = S.q;
+    if (!q || S.locked || S.done) return;
+    const c = q.opts[i];
+    const exp = document.getElementById('fillExp');
+    if (!c || c.toLowerCase() !== q.ans.toLowerCase()) {
+      S.first = false; S.misses++;
+      sfx.wrong();
+      if (btn) { btn.classList.add('shake'); Flow.after(400, () => btn.classList.remove('shake')); }
+      if (exp) exp.innerHTML = '🤔 再听一遍，想想缺的是哪个字母～';
+      window._fillSay();
+      return;
+    }
+    S.locked = true;
+    if (S.first) S.score++;
+    sfx.correct(); flyStar(btn);
+    const slot = document.querySelector('.fill-tile[data-k="' + q.bi + '"]');
+    if (slot) { slot.textContent = q.ans; slot.classList.add('filled'); }
+    document.querySelectorAll('.fill-opt').forEach(b => {
+      b.classList.add('locked');
+      if (b === btn) b.classList.add('good-keep'); else b.classList.add('dim');
+    });
+    if (btn) btn.classList.add('good');
+    if (exp) exp.innerHTML = `✅ <b lang="en">${esc(q.word)}</b> = ${esc(q.w.zh || '')}`;
+    window._fillSay();
+    const go = Flow.make(() => { S.idx++; window._fillDraw(); }, 1500);
+    if (exp) exp.insertAdjacentHTML('beforeend', `<div style="margin-top:6px"><button class="btn ghost fill-next" onclick="window._fillGo()">下一个 ▶</button></div>`);
+    window._fillGo = go;
+  };
+  window._fillDraw();
 }
 
 /* ---------------- 结束卡片 ---------------- */
