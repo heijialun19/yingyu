@@ -5,13 +5,13 @@
 <meta name="keywords" content="小学英语,英语启蒙,自然拼读,儿童英语,免费" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#4EC5F1">
-<meta name="description" content="听音选字母、听词选图、图词翻翻乐、拼词小火车、句子火车员、造词实验室、拼读闯关 7 个游戏，优先复习学过的单词。">
+<meta name="description" content="听音选字母、听词选图、图词翻翻乐、拼词小火车、句子火车员、造词实验室、拼读闯关、单词宾果、单词泡泡岛、单词保龄球 10 个游戏，优先复习学过的单词。">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="小鸟英语乐园 Birdie ABC">
 <meta property="og:title" content="游戏乐园 · 边玩边学 · 小鸟英语乐园">
-<meta property="og:description" content="听音选字母、听词选图、图词翻翻乐、拼词小火车、句子火车员、造词实验室、拼读闯关 7 个游戏，优先复习学过的单词。">
+<meta property="og:description" content="听音选字母、听词选图、图词翻翻乐、拼词小火车、句子火车员、造词实验室、拼读闯关、单词宾果、单词泡泡岛、单词保龄球 10 个游戏，优先复习学过的单词。">
 <meta property="og:image" content="https://heijialun19.github.io/yingyu/og-cover.png">
 <meta property="og:url" content="https://heijialun19.github.io/yingyu/games.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -107,7 +107,7 @@
      v110 改 4 行等分但招牌位 align-self:end → 第 4 行被拉高、中间空一整行。
      现在：4 行等分 + 招牌位 stretch 铺满第 4 行 + 内容仍用**竖排**（图标在上、文字在下），
      于是 7 张卡视觉一致，既没有空白也不显得某一张被压扁。 */
-  .game-grid{flex:1 1 auto;grid-template-rows:repeat(4,minmax(0,1fr))!important;
+  .game-grid{flex:1 1 auto;grid-template-rows:repeat(5,minmax(0,1fr))!important;
     grid-auto-rows:minmax(0,1fr)!important;gap:8px!important;min-height:0!important}
   .game-grid .island{padding:6px 8px!important;min-height:0!important;height:auto!important;
     justify-content:center!important;overflow:hidden!important}
@@ -459,12 +459,177 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 </style>
 
 
+
+<style>
+/* ★ v148 新游戏三款：单词宾果 / 单词泡泡岛 / 单词保龄球 —— 原创玩法，全部用站内词图与发音 */
+/* ---- 单词宾果 ---- */
+.bingo-stage{gap:8px}
+.bingo-prompt{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.bingo-say{padding:8px 16px;font-size:.92rem}
+.bingo-q{font-size:1.05rem;font-weight:800;color:var(--ink)}
+.bingo-q b{color:#C92A2A}
+.bingo-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:440px;margin:0 auto}
+.bingo-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:84px;padding:5px 3px;border-radius:16px;border:2.5px solid #DDE9F5;
+  background:linear-gradient(180deg,#fff,#F7FBFF);cursor:pointer;font:inherit;color:var(--ink);
+  transition:transform .12s,background .2s,border-color .2s;box-shadow:0 3px 0 rgba(45,49,66,.08)}
+.bingo-cell:nth-child(2),.bingo-cell:nth-child(4),.bingo-cell:nth-child(6),.bingo-cell:nth-child(8){background:linear-gradient(180deg,#fff,#FFFBF0)}
+.bingo-cell:active{transform:scale(.96)}
+.bingo-ic{width:36px;height:36px;display:grid;place-items:center;font-size:30px;line-height:1;pointer-events:none}
+.bingo-ic .wsvg,.bingo-ic svg,.bingo-ic img,.bingo-ic .emj-img{width:100%;height:100%}
+.bingo-cell b{font-size:.92rem;font-weight:800;line-height:1.15;pointer-events:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bingo-cell.on{background:#EAFBF0!important;border-color:#2F9E44;color:#1B7A39}
+.bingo-cell.on::after{content:'✓';position:absolute;top:4px;right:5px;width:18px;height:18px;border-radius:50%;
+  background:#2F9E44;color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:900}
+.bingo-cell.on .bingo-ic{opacity:.5}
+.bingo-cell.line{border-color:#FFB703!important;box-shadow:0 0 0 3px #FFE08A inset,0 4px 0 rgba(240,160,0,.18)!important;animation:bingoPop .45s}
+@keyframes bingoPop{0%{transform:scale(1)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
+.bingo-cell.shake{animation:bingoShake .38s}
+@keyframes bingoShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bingo-exp{min-height:26px;margin-top:0}
+.bingo-foot{margin-top:2px}
+
+/* ---- 单词泡泡岛 ---- */
+.bubble-stage{gap:6px;max-width:720px}
+.bubble-prompt{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.bubble-say{padding:8px 16px;font-size:.92rem}
+.bubble-q{font-size:1.02rem;font-weight:800}
+.bubble-q b{color:#0B7285}
+.bubble-sea{position:relative;width:100%;height:286px;max-width:560px;margin:0 auto;border-radius:24px;overflow:hidden;
+  background:linear-gradient(180deg,#E8F7FF 0%,#D3F1FF 55%,#BFE8FF 100%);border:2px solid #B9E3FA;
+  box-shadow:inset 0 6px 18px rgba(80,160,220,.12)}
+.bubble-sea::before{content:'';position:absolute;left:0;right:0;bottom:0;height:34px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.7),transparent 70%);pointer-events:none}
+.bubble{position:absolute;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;
+  font:inherit;padding:4px;border:3px solid var(--bb);color:var(--bi);
+  background:radial-gradient(circle at 32% 25%,#fff 0%,var(--bg) 42%,var(--bg2) 100%);
+  box-shadow:inset -6px -8px 14px rgba(0,0,0,.08),inset 5px 6px 10px rgba(255,255,255,.9),0 6px 14px rgba(40,110,160,.16);
+  transition:transform .12s;touch-action:manipulation;will-change:left,top}
+.bubble.b1{--bb:#74C0FC;--bg:#EAF6FF;--bg2:#C9E9FF;--bi:#1864AB}
+.bubble.b2{--bb:#FF8787;--bg:#FFF0F0;--bg2:#FFD6D6;--bi:#C92A2A}
+.bubble.b3{--bb:#63E6BE;--bg:#E6FCF5;--bg2:#C3FAE8;--bi:#087F5B}
+.bubble.b4{--bb:#FFD43B;--bg:#FFFBE6;--bg2:#FFF0B3;--bi:#8A6A00}
+.bubble:active{transform:scale(.94)}
+.bub-ic{width:34px;height:34px;display:grid;place-items:center;font-size:28px;line-height:1;pointer-events:none}
+.bub-ic .wsvg,.bub-ic svg,.bub-ic img,.bub-ic .emj-img{width:100%;height:100%}
+.bubble b{font-size:.78rem;font-weight:800;line-height:1.1;max-width:100%;padding:1px 6px;border-radius:999px;
+  background:rgba(255,255,255,.82);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble.pop{animation:bubblePop .42s forwards;pointer-events:none}
+@keyframes bubblePop{0%{transform:scale(1)}45%{transform:scale(1.25);opacity:1}100%{transform:scale(.2);opacity:0}}
+.bubble.shake{animation:bingoShake .38s}
+.bubble-exp{min-height:24px;margin-top:0}
+.bubble-foot{margin-top:0}
+
+/* ---- 单词保龄球 ---- */
+.bowling-stage{gap:6px;max-width:640px}
+.bowl-prompt{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.bowl-say{padding:8px 16px;font-size:.92rem}
+.bowl-q{font-size:1.02rem;font-weight:800}
+.bowl-q b{color:#B8500B}
+.bowl-lane{position:relative;width:100%;max-width:560px;height:176px;margin:0 auto;border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,#EAF3FF 0%,#F6FAFF 48%,#FFF4DE 100%);border:2px solid #D9E7F5;
+  box-shadow:inset 0 4px 14px rgba(70,120,180,.08)}
+.bowl-lane::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;
+  background:repeating-linear-gradient(180deg,rgba(140,175,215,.28) 0 9px,transparent 9px 18px);transform:translateX(-50%)}
+.bowl-lane::after{content:'';position:absolute;left:50%;bottom:7px;width:64px;height:12px;margin-left:-32px;border-radius:50%;
+  background:rgba(230,160,70,.28);filter:blur(2px)}
+.bw-pins{position:absolute;left:0;right:0;top:6px;height:96px;pointer-events:none}
+.bw-pin{position:absolute;width:11px;height:28px;border-radius:50% 50% 46% 46%;border:1.5px solid #C6D6E8;
+  background:linear-gradient(180deg,#fff 0 56%,#FF5A5A 56% 68%,#fff 68% 100%);
+  box-shadow:0 2px 2px rgba(50,80,120,.14);transform-origin:50% 85%;
+  transition:transform .5s cubic-bezier(.22,-0.15,.5,1.15),opacity .5s}
+.bw-pins.strike .bw-pin{transform:translate(var(--dx,0),var(--dy,-34px)) rotate(var(--rot,70deg));opacity:.2}
+.bw-ball{position:absolute;left:50%;bottom:8px;width:38px;height:38px;margin-left:-19px;border-radius:50%;
+  background:radial-gradient(circle at 33% 28%,#8C6BFF 0%,#5B3BE0 55%,#32218F 100%);
+  box-shadow:0 5px 10px rgba(40,25,110,.28),inset -4px -5px 8px rgba(0,0,0,.22);
+  transition:transform .42s cubic-bezier(.25,.55,.35,1);z-index:2}
+.bw-ball i{position:absolute;width:6px;height:6px;border-radius:50%;background:#241668;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.bw-ball i:nth-child(1){left:11px;top:9px}
+.bw-ball i:nth-child(2){left:20px;top:12px}
+.bw-ball i:nth-child(3){left:13px;top:19px}
+.bw-ball.roll{transform:translateY(calc(-1 * var(--roll,110px))) rotate(560deg) scale(.86)}
+.bowl-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:560px;margin:0 auto}
+.bowl-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:66px;padding:5px 6px;
+  border-radius:16px;border:2.5px solid #FFD39A;background:linear-gradient(180deg,#fff,#FFF7E8);cursor:pointer;
+  font:inherit;color:var(--ink);box-shadow:0 3px 0 rgba(240,150,40,.14);transition:transform .12s}
+.bowl-opt:active{transform:scale(.96)}
+.bowl-ic{width:30px;height:30px;display:grid;place-items:center;font-size:24px;line-height:1;pointer-events:none}
+.bowl-ic .wsvg,.bowl-ic svg,.bowl-ic img,.bowl-ic .emj-img{width:100%;height:100%}
+.bowl-opt b{font-size:.95rem;font-weight:800;line-height:1.2;pointer-events:none;max-width:100%;overflow-wrap:anywhere}
+.bowl-opt.good,.bowl-opt.good-keep{background:#EAFBF0!important;border-color:#2F9E44!important;color:#1B7A39}
+.bowl-opt.dim{opacity:.45}
+.bowl-opt.locked{cursor:default}
+.bowl-opt.shake{animation:bingoShake .38s}
+.bowl-exp{min-height:24px;margin-top:0}
+.bowl-foot{margin-top:0}
+
+/* 竖屏小屏 */
+@media (max-width:560px){
+  .bubble-sea{height:270px}
+  .bubble{width:82px;height:82px;margin:-41px 0 0 -41px}
+  .bubble b{font-size:.72rem}
+  .bingo-cell{min-height:80px}
+}
+
+/* 横屏：三款新游戏也压成一屏 */
+@media (orientation: landscape) and (max-height: 620px) {
+  .bingo-stage,.bubble-stage,.bowling-stage{gap:4px!important;padding:6px 10px!important}
+  .bingo-prompt,.bubble-prompt,.bowl-prompt{gap:6px!important}
+  .bingo-say,.bubble-say,.bowl-say{padding:3px 12px!important;font-size:.78rem!important;min-height:0!important}
+  .bingo-q,.bubble-q,.bowl-q{font-size:.86rem!important}
+  .bingo-board{max-width:360px!important;gap:5px!important}
+  .bingo-cell{min-height:50px!important;padding:2px!important;border-radius:11px!important;border-width:2px!important}
+  .bingo-ic{width:22px!important;height:22px!important;font-size:19px!important}
+  .bingo-cell b{font-size:.78rem!important}
+  .bingo-cell.on::after{width:14px!important;height:14px!important;font-size:9px!important;line-height:14px!important;top:2px!important;right:2px!important}
+  .bingo-exp{min-height:18px!important;margin:0!important;font-size:.72rem!important;padding:2px 8px!important}
+  .bingo-foot{margin-top:0!important}
+  .bubble-sea{height:172px!important;max-width:520px!important;border-radius:16px!important}
+  .bubble{width:62px!important;height:62px!important;margin:-31px 0 0 -31px!important;border-width:2px!important;padding:2px!important}
+  .bub-ic{width:22px!important;height:22px!important;font-size:19px!important}
+  .bubble b{font-size:.62rem!important;padding:0 4px!important}
+  .bubble-exp{min-height:18px!important;margin:0!important;font-size:.72rem!important;padding:2px 8px!important}
+  .bubble-foot{margin-top:0!important}
+  .bowl-lane{height:116px!important;max-width:520px!important;border-radius:14px!important}
+  .bw-pins{top:2px!important;height:72px!important;transform:scale(.78);transform-origin:50% 0}
+  .bw-ball{width:30px!important;height:30px!important;margin-left:-15px!important;bottom:4px!important}
+  .bw-ball i{width:5px!important;height:5px!important}
+  .bw-ball i:nth-child(1){left:8px!important;top:7px!important}
+  .bw-ball i:nth-child(2){left:16px!important;top:9px!important}
+  .bw-ball i:nth-child(3){left:10px!important;top:15px!important}
+  .bowl-opts{gap:5px!important;max-width:520px!important}
+  .bowl-opt{min-height:44px!important;padding:2px 4px!important;border-radius:11px!important;border-width:2px!important}
+  .bowl-ic{width:20px!important;height:20px!important;font-size:17px!important}
+  .bowl-opt b{font-size:.78rem!important}
+  .bowl-exp{min-height:18px!important;margin:0!important;font-size:.72rem!important;padding:2px 8px!important}
+  .bowl-foot{margin-top:0!important}
+}
+
+/* ★ v148 游戏主页 10 个游戏：横屏也铺成 5×2 一屏，不用滚 */
+@media (orientation: landscape) and (max-height: 620px) {
+  body:not(.in-game){padding-bottom:calc(44px + env(safe-area-inset-bottom))!important}
+  body:not(.in-game) main{height:calc(100dvh - 44px - env(safe-area-inset-bottom))!important;min-height:0!important;
+    display:flex!important;flex-direction:column!important;padding:4px 10px 6px!important;overflow:hidden!important}
+  body:not(.in-game) main>#app{flex:1 1 auto!important;min-height:0!important;display:flex!important}
+  body:not(.in-game) .game-grid{flex:1 1 auto!important;min-height:0!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;
+    grid-auto-rows:minmax(0,1fr)!important;gap:6px!important}
+  body:not(.in-game) .game-grid .island{min-height:0!important;height:auto!important;padding:4px 6px!important;
+    flex-direction:column!important;justify-content:center!important;gap:1px!important;overflow:hidden!important}
+  body:not(.in-game) .game-grid .island .isl-emoji{font-size:24px!important;margin:0!important;line-height:1.1!important}
+  body:not(.in-game) .game-grid .island h3{font-size:.84rem!important;line-height:1.2!important;margin:0!important}
+  body:not(.in-game) .game-grid .island p{display:none!important}
+  body:not(.in-game) .game-grid .island.isl-wide{align-self:stretch!important;height:auto!important}
+}
+</style>
+
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
 <noscript>
   <section class="card" style="margin-top:18px">
-    <p style="font-size:1.1rem;font-weight:700;margin:0 0 8px">🎡 游戏乐园 · 7 个游戏（不依赖脚本）</p>
+    <p style="font-size:1.1rem;font-weight:700;margin:0 0 8px">🎡 游戏乐园 · 10 个游戏（不依赖脚本）</p>
     <p>所有游戏都用单词镇学过的词与拼读课学过的规则出题，题目和发音全部在站内，断网也能玩：</p>
     <ul style="line-height:1.9">
       <li><b>👂 听音选字母</b>：先选「字母名」或「字母音」，再听音选出字母。</li>
@@ -474,6 +639,9 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
       <li><b>🖼️ 听词选图</b>：只听一个单词，选出它的图片。</li>
       <li><b>🧪 造词实验室</b>：每轮 10 个新词，black + board 会变成什么？</li>
       <li><b>🔤 拼读闯关</b>：听音拼词，cat 就是 c + a + t 拼出来的。</li>
+      <li><b>🍭 单词宾果</b>：听单词，在九宫格里找到它，连成一线就 Bingo！</li>
+      <li><b>🫧 单词泡泡岛</b>：听到哪个词，就戳破哪个泡泡。</li>
+      <li><b>🎳 单词保龄球</b>：选对单词，打出全中 Strike！</li>
     </ul>
   </section>
 </noscript>
@@ -484,7 +652,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 <main>
   <div class="page-title">
     <h1>🎡 游戏乐园</h1>
-    <p><b id="gameCount">7</b> 个游戏 · 优先复习<b>你学过的词</b></p>
+    <p><b id="gameCount">10</b> 个游戏 · 优先复习<b>你学过的词</b></p>
   </div>
   <div id="app"><div id="bootPlaceholder" class="card" style="max-width:560px;margin:22px auto;text-align:center;padding:26px 18px"><div style="font-size:34px">🐤</div><p style="color:#4A5162;font-size:.9rem;margin:8px 0 0">正在打开，请稍等…</p></div></div>
 </main>
@@ -494,7 +662,7 @@ body.in-game main>#app>.card{margin-top:0!important;margin-bottom:0!important}
 <script src="js/data.js?v=54"></script>
 <script src="js/build-data.js?v=3"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=286"></script>
+<script src="js/app.js?v=287"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/grammar-engine.js?v=10"></script>
@@ -525,6 +693,9 @@ const GAMES = [
     { id: 'wordpic',  emoji: '🖼️', name: '听词选图', desc: '只听一个单词，选出它的图片！', color: '#8B5CF6' },
     { id: 'wordlab',  emoji: '🧪', name: '造词实验室', desc: '每轮 10 个新词，black + board 会变成什么？', color: 'var(--coral)' },
     { id: 'phonics',  emoji: '🔤', name: '拼读闯关', desc: '听音拼词：cat 就是 c + a + t 拼出来的', color: '#0EA5E9' },
+    { id: 'bingo',    emoji: '🍭', name: '单词宾果', desc: '听单词，在九宫格里找到它，连成一线就 Bingo！', color: '#FF6B6B' },
+    { id: 'bubble',   emoji: '🫧', name: '单词泡泡岛', desc: '听一听，戳破正确的单词泡泡！', color: '#22B8CF' },
+    { id: 'bowling',  emoji: '🎳', name: '单词保龄球', desc: '选对单词，打出全中 Strike！', color: '#F59F00' },
 ];
 
 /* 游戏数量的唯一真相源是 js/app.js 的 GAME_COUNT；增删游戏必须同步改它，
@@ -555,7 +726,7 @@ function startGame(id) {
   sfx.pop();
   document.body.classList.add('in-game');
   try { window.scrollTo(0, 0); } catch (e) {}
-  ({ listen: gListen, memory: gMemoryPick, scramble: gScramblePick, sentence: gSentencePick, wordpic: gWordPic, wordlab: gWordLab, phonics: gPhonics })[id](); }
+  ({ listen: gListen, memory: gMemoryPick, scramble: gScramblePick, sentence: gSentencePick, wordpic: gWordPic, wordlab: gWordLab, phonics: gPhonics, bingo: gBingoPick, bubble: gBubblePick, bowling: gBowlingPick })[id](); }
 function gameHomeBtn() { return `<button class="btn ghost" onclick="renderHome()">← 换个游戏</button>`; }
 
 /* 词库选择卡：我的年级优先，可复习学过的词、换年级或全部随机 */
@@ -1784,6 +1955,339 @@ function gWordPic() {
     }
   };
   window._wpNext();
+}
+
+
+/* ---------------- v148 新游戏公共：带图不重词库 ---------------- */
+function iconWordBank(pool, need) {
+  const uniq = list => {
+    const seen = new Set(), seenW = new Set(), seenZh = new Set(), out = [];
+    for (const w of shuffle(list || [])) {
+      if (!w || !w.w || /\s/.test(w.w) || w.w.length > 12 || !hasIcon(w)) continue;
+      const lw = String(w.w).trim().toLowerCase(), zh = String(w.zh || '').trim();
+      if (seenW.has(lw) || (zh && seenZh.has(zh))) continue;
+      const k = iconKey(w);
+      if (seen.has(k)) continue;
+      seen.add(k); seenW.add(lw); if (zh) seenZh.add(zh); out.push(w);
+    }
+    return out;
+  };
+  let list = uniq(pool);
+  if (list.length < need) {
+    const all = [];
+    THEMES.forEach(t => (t.words || []).forEach(w => all.push(w)));
+    list = uniq((pool || []).concat(all));
+  }
+  return list;
+}
+
+/* ---------------- 单词宾果 ----------------
+   听单词 → 在 3×3 的图词格里找到它；点对了盖章，连成一条线就 Bingo。
+   每步显示中文提示 + 自动发音 + 「听一听」重播，错点只抖动并重播、不扣进度。 */
+function gBingoPick() {
+  poolPicker('🍭 单词宾果', '🍭', m => {
+    const p = getPlayPool(m, w => hasIcon(w) && !/\s/.test(w.w));
+    gBingo(p);
+  });
+}
+function gBingo(pool) {
+  Flow.reset();
+  const bank = iconWordBank(pool, 9);
+  if (bank.length < 9) { toast('词不够开一局宾果，先去单词镇学几个吧～'); renderHome(); return; }
+  const words = bank.slice(0, 9);
+  const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const S = { marked: Array(9).fill(false), order: shuffle([0,1,2,3,4,5,6,7,8]), step: 0, score: 0, misses: 0, first: true, locked: false, done: false };
+
+  window._bingoDraw = function () {
+    Flow.reset();
+    if (S.done) return;
+    const target = words[S.order[S.step]];
+    S.first = true; S.locked = false;
+    const got = S.marked.filter(Boolean).length;
+    $('#app').innerHTML = `
+      <div class="card game-stage bingo-stage">
+        <div class="score-bar"><b>🍭 单词宾果</b><span>已找到 ${got} / 9 · ✅ ${S.score}</span></div>
+        <div class="bingo-prompt">
+          <button class="btn coral bingo-say" onclick="_bingoSay()">🔊 听一听</button>
+          <div class="bingo-q">找出：<b>${esc(target.zh)}</b></div>
+        </div>
+        <div class="bingo-board" id="bingoBoard">
+          ${words.map((w, i) => `<button class="bingo-cell${S.marked[i] ? ' on' : ''}" data-w="${esc(w.w)}" onclick="bingoPick(${i})"><span class="bingo-ic">${iconOf(w)}</span><b lang="en">${esc(w.w)}</b></button>`).join('')}
+        </div>
+        <div class="explain bingo-exp" id="bingoExp">听到单词，在九宫格里找到它——连成一条线就 Bingo！</div>
+        <div class="bingo-foot">${gameHomeBtn()}</div>
+      </div>`;
+    window._bingoQ = target;
+    Flow.after(300, () => window._bingoSay());
+  };
+  window._bingoSay = function () { const w = window._bingoQ; if (w) speak(String(w.w).trim(), 'en-US', 1); };
+  window.bingoPick = function (i) {
+    if (S.locked || S.done || S.marked[i]) return;
+    const target = words[S.order[S.step]];
+    const el = document.querySelectorAll('.bingo-cell')[i];
+    if (words[i].w !== target.w) {
+      S.first = false; S.misses++;
+      sfx.wrong();
+      if (el) { el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 450); }
+      const exp = document.getElementById('bingoExp');
+      if (exp) exp.innerHTML = '🤔 不是这个，点「听一听」再认一认～';
+      window._bingoSay();
+      return;
+    }
+    S.marked[i] = true; S.locked = true;
+    if (S.first) S.score++;
+    sfx.correct(); flyStar(el);
+    if (el) el.classList.add('on');
+    const exp = document.getElementById('bingoExp');
+    if (exp) exp.innerHTML = `✅ <b lang="en">${esc(target.w)}</b> = ${esc(target.zh)}`;
+    window._bingoSay();
+    const hit = LINES.filter(L => L.every(k => S.marked[k]));
+    if (hit.length) {
+      S.done = true;
+      hit.forEach(L => L.forEach(k => { const c = document.querySelectorAll('.bingo-cell')[k]; if (c) c.classList.add('line'); }));
+      sfx.win(); confetti();
+      const stars = S.misses <= 1 ? 3 : (S.misses <= 3 ? 2 : 1);
+      addStars(stars);
+      if (exp) exp.innerHTML = `🎉 <b>BINGO!</b> 连成 ${hit.length} 条线！<div style="margin-top:6px"><button class="btn grape" onclick="window._bingoDone()">看成绩 🏁</button></div>`;
+      const go = Flow.make(() => {
+        $('#app').innerHTML = endCard('🍭', `Bingo! 答对 ${S.score} / ${S.step + 1} · 连成 ${hit.length} 条线`, stars, () => gBingo(pool), 'bingo');
+      }, 1800);
+      window._bingoDone = go;
+      return;
+    }
+    const go = Flow.make(() => { S.step++; window._bingoDraw(); }, 1300);
+    if (exp) exp.insertAdjacentHTML('beforeend', `<div style="margin-top:6px"><button class="btn ghost bingo-next" onclick="window._bingoGo()">下一个 ▶</button></div>`);
+    window._bingoGo = go;
+  };
+  window._bingoDraw();
+}
+
+/* ---------------- 单词泡泡岛 ----------------
+   4 个彩色泡泡在海水里慢慢漂；顶部念一个词，戳破写对的泡泡。
+   泡泡只靠轻缓的漂浮，不会自己消失；点错只抖一下重播，孩子不紧张。 */
+function gBubblePick() {
+  poolPicker('🫧 单词泡泡岛', '🫧', m => {
+    const p = getPlayPool(m, w => hasIcon(w) && !/\s/.test(w.w));
+    gBubble(p);
+  });
+}
+function gBubble(pool) {
+  Flow.reset();
+  if (window.__bubbleStop) { window.__bubbleStop(); window.__bubbleStop = null; }
+  const bank = iconWordBank(pool, 4);
+  if (bank.length < 4) { toast('词不够玩泡泡岛，先去单词镇学几个吧～'); renderHome(); return; }
+  const total = 10;
+  const used = new Set();
+  const S = { idx: 0, score: 0, misses: 0, first: true, locked: false, done: false, raf: 0, q: null };
+
+  const makeRound = () => {
+    let cand = bank.filter(w => !used.has(w.w));
+    if (!cand.length) { used.clear(); cand = bank.slice(); }
+    const right = shuffle(cand)[0]; used.add(right.w);
+    const opts = [right];
+    for (const o of shuffle(bank)) {
+      if (opts.length >= 4) break;
+      if (o.w === right.w) continue;
+      if (opts.some(x => x.w === o.w || iconKey(x) === iconKey(o) || String(x.zh || '').trim() === String(o.zh || '').trim())) continue;
+      opts.push(o);
+    }
+    for (const o of shuffle(bank)) { if (opts.length >= 4) break; if (!opts.some(x => x.w === o.w)) opts.push(o); }
+    return { right, opts: shuffle(opts) };
+  };
+  window._bubbleNext = function () {
+    Flow.reset();
+    if (window.__bubbleStop) { window.__bubbleStop(); window.__bubbleStop = null; }
+    if (S.idx >= total) {
+      S.done = true;
+      const stars = S.score >= 9 ? 3 : (S.score >= 7 ? 2 : 1);
+      addStars(stars); sfx.win(); if (S.score >= 8) confetti();
+      $('#app').innerHTML = endCard('🫧', `戳破 ${S.score} / ${total} 个泡泡`, stars, () => gBubble(pool), 'bubble');
+      return;
+    }
+    const q = makeRound();
+    S.first = true; S.locked = false; S.q = q;
+    const colors = ['b1', 'b2', 'b3', 'b4'];
+    const spots = shuffle([[27, 30], [73, 30], [27, 70], [73, 70]]);
+    $('#app').innerHTML = `
+      <div class="card game-stage bubble-stage">
+        <div class="score-bar"><b>🫧 单词泡泡岛</b><span>第 ${S.idx + 1} / ${total} 题 · ✅ ${S.score}</span></div>
+        <div class="bubble-prompt">
+          <button class="btn coral bubble-say" onclick="_bubbleSay()">🔊 再听一遍</button>
+          <div class="bubble-q">戳破 <b>${esc(q.right.zh)}</b> 的泡泡</div>
+        </div>
+        <div class="bubble-sea" id="bubbleSea">
+          ${q.opts.map((w, i) => `<button class="bubble ${colors[i % 4]}" data-w="${esc(w.w)}" onclick="bubblePop(${i})" style="left:${spots[i][0]}%;top:${spots[i][1]}%"><span class="bub-ic">${iconOf(w)}</span><b lang="en">${esc(w.w)}</b></button>`).join('')}
+        </div>
+        <div class="explain bubble-exp" id="bubbleExp">听一听，点中对应的单词泡泡！</div>
+        <div class="bubble-foot">${gameHomeBtn()}</div>
+      </div>`;
+    window._bubbleQ = q.right;
+    Flow.after(300, () => window._bubbleSay());
+    const sea = document.getElementById('bubbleSea');
+    const els = [...sea.querySelectorAll('.bubble')];
+    const st = els.map((el, i) => ({ el, x: spots[i][0], y: spots[i][1],
+      vx: (Math.random() < .5 ? -1 : 1) * (1.6 + Math.random() * 0.9),
+      vy: (Math.random() < .5 ? -1 : 1) * (1.3 + Math.random() * 0.8),
+      ph: Math.random() * 6.28 }));
+    let last = performance.now();
+    const tick = now => {
+      if (!document.body.contains(sea)) return;
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+      st.forEach(b => {
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        const mx = 12, myMin = 15, myMax = 85;
+        if (b.x < mx) { b.x = mx; b.vx = Math.abs(b.vx); }
+        if (b.x > 100 - mx) { b.x = 100 - mx; b.vx = -Math.abs(b.vx); }
+        if (b.y < myMin) { b.y = myMin; b.vy = Math.abs(b.vy); }
+        if (b.y > myMax) { b.y = myMax; b.vy = -Math.abs(b.vy); }
+        b.el.style.left = b.x.toFixed(2) + '%';
+        b.el.style.top = (b.y + Math.sin(now / 520 + b.ph) * 0.6).toFixed(2) + '%';
+      });
+      S.raf = requestAnimationFrame(tick);
+    };
+    S.raf = requestAnimationFrame(tick);
+    window.__bubbleStop = () => { cancelAnimationFrame(S.raf); };
+  };
+  window._bubbleSay = function () { const w = window._bubbleQ; if (w) speak(String(w.w).trim(), 'en-US', 1); };
+  window.bubblePop = function (i) {
+    if (S.locked || S.done || !S.q) return;
+    const q = S.q, w = q.opts[i];
+    if (!w) return;
+    const el = document.querySelectorAll('.bubble-sea .bubble')[i];
+    if (w.w === q.right.w) {
+      S.locked = true;
+      if (S.first) S.score++;
+      sfx.correct(); flyStar(el);
+      if (el) el.classList.add('pop');
+      if (window.__bubbleStop) { window.__bubbleStop(); window.__bubbleStop = null; }
+      const exp = document.getElementById('bubbleExp');
+      if (exp) exp.innerHTML = `✅ <b lang="en">${esc(q.right.w)}</b> = ${esc(q.right.zh)}`;
+      window._bubbleSay();
+      const go = Flow.make(() => { S.idx++; window._bubbleNext(); }, 1150);
+      if (exp) exp.insertAdjacentHTML('beforeend', `<div style="margin-top:6px"><button class="btn ghost bubble-next" onclick="window._bubbleGo()">下一个 ▶</button></div>`);
+      window._bubbleGo = go;
+    } else {
+      S.first = false; S.misses++;
+      sfx.wrong();
+      if (el) { el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 450); }
+      const exp = document.getElementById('bubbleExp');
+      if (exp) exp.innerHTML = '🤔 再听一遍，找对泡泡～';
+      window._bubbleSay();
+    }
+  };
+  window._bubbleNext();
+}
+
+/* ---------------- 单词保龄球 ----------------
+   每球 3 个单词球瓶选项：听单词/看中文选对词 → 保龄球滚出去把 10 个瓶全打飞。 */
+function gBowlingPick() {
+  poolPicker('🎳 单词保龄球', '🎳', m => {
+    const p = getPlayPool(m, w => hasIcon(w) && !/\s/.test(w.w));
+    gBowling(p);
+  });
+}
+function gBowling(pool) {
+  Flow.reset();
+  const bank = iconWordBank(pool, 3);
+  if (bank.length < 3) { toast('词不够打保龄球，先去单词镇学几个吧～'); renderHome(); return; }
+  const total = 8;
+  const used = new Set();
+  const S = { idx: 0, score: 0, misses: 0, first: true, locked: false, done: false, q: null };
+  const PIN_XY = [[0, 2], [-13, 22], [13, 22], [-26, 42], [0, 42], [26, 42], [-39, 62], [-13, 62], [13, 62], [39, 62]];
+
+  const makeRound = () => {
+    let cand = bank.filter(w => !used.has(w.w));
+    if (!cand.length) { used.clear(); cand = bank.slice(); }
+    const right = shuffle(cand)[0]; used.add(right.w);
+    const opts = [right];
+    for (const o of shuffle(bank)) {
+      if (opts.length >= 3) break;
+      if (o.w === right.w) continue;
+      if (opts.some(x => x.w === o.w || iconKey(x) === iconKey(o) || String(x.zh).trim() === String(o.zh).trim())) continue;
+      opts.push(o);
+    }
+    for (const o of shuffle(bank)) { if (opts.length >= 3) break; if (!opts.some(x => x.w === o.w)) opts.push(o); }
+    return { right, opts: shuffle(opts) };
+  };
+
+  window._bowlNext = function () {
+    Flow.reset();
+    if (S.done) return;
+    if (S.idx >= total) {
+      S.done = true;
+      const stars = S.score >= 8 ? 3 : (S.score >= 6 ? 2 : 1);
+      addStars(stars); sfx.win(); if (S.score >= 6) confetti();
+      $('#app').innerHTML = endCard('🎳', `全中 ${S.score} / ${total} 球！`, stars, () => gBowling(pool), 'bowling');
+      return;
+    }
+    const q = makeRound();
+    S.first = true; S.locked = false; S.q = q;
+    const pins = PIN_XY.map(p => `<span class="bw-pin" style="left:calc(50% + ${p[0]}px);top:${p[1]}px"></span>`).join('');
+    $('#app').innerHTML = `
+      <div class="card game-stage bowling-stage">
+        <div class="score-bar"><b>🎳 单词保龄球</b><span>第 ${S.idx + 1} / ${total} 球 · 全中 ${S.score}</span></div>
+        <div class="bowl-prompt">
+          <button class="btn coral bowl-say" onclick="_bowlSay()">🔊 听单词</button>
+          <div class="bowl-q">选出 <b>${esc(q.right.zh)}</b>，打出全中！</div>
+        </div>
+        <div class="bowl-lane" id="bowlLane">
+          <div class="bw-pins">${pins}</div>
+          <div class="bw-ball" id="bwBall"><i></i><i></i><i></i></div>
+        </div>
+        <div class="bowl-opts" id="bowlOpts">
+          ${q.opts.map((w, i) => `<button class="bowl-opt" data-w="${esc(w.w)}" onclick="bowlAns(this,${i})"><span class="bowl-ic">${iconOf(w)}</span><b lang="en">${esc(w.w)}</b></button>`).join('')}
+        </div>
+        <div class="explain bowl-exp" id="bowlExp">选对单词，球就会滚向球瓶——全中！</div>
+        <div class="bowl-foot">${gameHomeBtn()}</div>
+      </div>`;
+    window._bowlQ = q.right;
+    Flow.after(320, () => window._bowlSay());
+  };
+  window._bowlSay = function () { const w = window._bowlQ; if (w) speak(String(w.w).trim(), 'en-US', 1); };
+  window.bowlAns = function (btn, i) {
+    if (S.locked || S.done || !S.q) return;
+    const q = S.q, w = q.opts[i];
+    if (!w) return;
+    if (w.w !== q.right.w) {
+      S.first = false; S.misses++;
+      sfx.wrong();
+      if (btn) { btn.classList.add('shake'); setTimeout(() => btn.classList.remove('shake'), 450); }
+      const exp = document.getElementById('bowlExp');
+      if (exp) exp.innerHTML = '🤔 滑球了～再听一遍，换一个词！';
+      window._bowlSay();
+      return;
+    }
+    S.locked = true;
+    if (S.first) S.score++;
+    document.querySelectorAll('.bowl-opt').forEach(b => { b.classList.add('locked'); if (b === btn) b.classList.add('good-keep'); else b.classList.add('dim'); });
+    if (btn) btn.classList.add('good');
+    sfx.correct(); flyStar(btn);
+    const exp = document.getElementById('bowlExp');
+    if (exp) exp.innerHTML = `🎳 <b>Strike!</b> <b lang="en">${esc(q.right.w)}</b> = ${esc(q.right.zh)}`;
+    window._bowlSay();
+    const lane = document.getElementById('bowlLane'), ball = document.getElementById('bwBall');
+    const pinsWrap = lane ? lane.querySelector('.bw-pins') : null;
+    if (lane && ball) {
+      const h = lane.clientHeight || 150;
+      ball.style.setProperty('--roll', Math.max(50, h * 0.62) + 'px');
+      ball.classList.add('roll');
+      Flow.after(360, () => {
+        if (pinsWrap) {
+          pinsWrap.classList.add('strike');
+          [...pinsWrap.children].forEach(p => {
+            p.style.setProperty('--dx', (Math.random() * 72 - 36).toFixed(0) + 'px');
+            p.style.setProperty('--dy', (-(18 + Math.random() * 28)).toFixed(0) + 'px');
+            p.style.setProperty('--rot', (Math.random() * 240 - 120).toFixed(0) + 'deg');
+          });
+          sfx.win();
+        }
+      });
+    }
+    const go = Flow.make(() => { S.idx++; window._bowlNext(); }, 1700);
+    if (exp) exp.insertAdjacentHTML('beforeend', `<div style="margin-top:6px"><button class="btn ghost bowl-next" onclick="window._bowlGo()">下一个 ▶</button></div>`);
+    window._bowlGo = go;
+  };
+  window._bowlNext();
 }
 
 /* ---------------- 结束卡片 ---------------- */
