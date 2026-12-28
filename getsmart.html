@@ -458,19 +458,19 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <style>
 /* ★ v158 小横屏（≤340 高，如 568×320）：Get Smart 选册页再收一档一屏 */
 @media (orientation: landscape) and (max-height: 340px) {
-  #app>.card{padding:3px 9px!important}
-  #app>.card h2{font-size:.76rem!important;margin:0!important}
-  #app>.card p{font-size:.58rem!important;line-height:1.35!important;margin:2px 0 0!important;
+  #app.gs-v-levels>.card{padding:3px 9px!important}
+  #app.gs-v-levels>.card h2{font-size:.76rem!important;margin:0!important}
+  #app.gs-v-levels>.card p{font-size:.58rem!important;line-height:1.35!important;margin:2px 0 0!important;
     display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
-  #app>.card>div{margin-top:3px!important}
-  #app>.card .btn{min-height:28px!important;height:28px!important;font-size:.68rem!important;padding:2px 8px!important}
-  .gs-levels{height:86px!important;margin-top:4px!important;gap:3px!important}
-  .gs-levels .gs-level{max-height:86px!important;padding:2px 4px!important;border-radius:9px!important;border-width:2px!important;overflow:hidden!important}
-  .gs-levels .gs-level .gle{font-size:20px!important;line-height:1!important}
-  .gs-levels .gs-level b{font-size:.68rem!important;margin-top:1px!important;line-height:1.15!important}
-  .gs-levels .gs-level small{font-size:.5rem!important;margin-top:0!important;line-height:1.15!important}
-  .gs-levels .gs-prog{height:4px!important;margin-top:2px!important}
-  .gs-levels .gs-level small:last-child{margin-top:1px!important;font-size:.5rem!important}
+  #app.gs-v-levels>.card>div{margin-top:3px!important}
+  #app.gs-v-levels>.card .btn{min-height:28px!important;height:28px!important;font-size:.68rem!important;padding:2px 8px!important}
+  #app.gs-v-levels .gs-levels{height:86px!important;margin-top:4px!important;gap:3px!important}
+  #app.gs-v-levels .gs-levels .gs-level{max-height:86px!important;padding:2px 4px!important;border-radius:9px!important;border-width:2px!important;overflow:hidden!important}
+  #app.gs-v-levels .gs-levels .gs-level .gle{font-size:20px!important;line-height:1!important}
+  #app.gs-v-levels .gs-levels .gs-level b{font-size:.68rem!important;margin-top:1px!important;line-height:1.15!important}
+  #app.gs-v-levels .gs-levels .gs-level small{font-size:.5rem!important;margin-top:0!important;line-height:1.15!important}
+  #app.gs-v-levels .gs-levels .gs-prog{height:4px!important;margin-top:2px!important}
+  #app.gs-v-levels .gs-levels .gs-level small:last-child{margin-top:1px!important;font-size:.5rem!important}
 }
 </style>
 </head>
@@ -506,7 +506,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="js/ipa-gs.js?v=4"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=297"></script>
+<script src="js/app.js?v=298"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/getsmart-data.js?v=19"></script>
@@ -568,6 +568,7 @@ function renderLevels() {
     : `和学校的 <b>Get Smart 课本</b> 一课一课对应：每个格子就是课本里的一个单元（或复习课）。
        点开就能学——不用怕请假落下，<b>落下的课会排在最前面等你补上</b>。
        <b>「正在学」跟着每个小伙伴的档案走</b>，兄妹俩各学各的互不打扰。`;
+  $('#app').className = 'gs-v-levels';
   $('#app').innerHTML = `
     <div class="card" style="border-color:var(--lemon)">
       <h2>🎒 学哪一册？</h2>
@@ -628,6 +629,7 @@ function renderLevelHome() {
     if (!byModule[mk]) byModule[mk] = [];
     byModule[mk].push(u);
   });
+  $('#app').className = '';
   $('#app').innerHTML = `
     <button class="btn ghost" style="margin-bottom:12px" onclick="renderLevels()">← 换一册</button>
     <div class="card" style="border-color:${lv.color}">
@@ -740,6 +742,7 @@ function renderStep() {
 /* ---- Step 0 开场 ---- */
 function renderIntro() {
   const u = curUnit, lv = curLevel;
+  $('#app').className = '';
   $('#app').innerHTML = `
     <button class="btn ghost" style="margin-bottom:12px" onclick="renderLevelHome()">← 回课程表</button>
     ${stepBar()}
@@ -761,6 +764,7 @@ function renderIntro() {
 function renderLearn() {
   const u = curUnit, w = u.words[L.wIdx];
   const ipa = ipaOf(w.w);
+  $('#app').className = '';
   $('#app').innerHTML = `
     <button class="btn ghost" style="margin-bottom:12px" onclick="renderLevelHome()">← 回课程表</button>
     ${stepBar()}
@@ -941,6 +945,7 @@ function renderQuiz() {
   }
   const q = L.qs[L.qIdx];
   const label = q.type === 'listen' ? '👂 听音辨词' : q.type === 'look' ? '👀 认词选义' : '💬 句型闯关';
+  $('#app').className = '';
   $('#app').innerHTML = `
     <button class="btn ghost" style="margin-bottom:12px" onclick="renderLevelHome()">← 回课程表</button>
     ${stepBar()}
@@ -982,6 +987,7 @@ function renderSentences() {
   const sents = u.sentences || [];
   if (!sents.length || L.sIdx >= sents.length) { L.step = 4; return renderStep(); }
   const s = sents[L.sIdx];
+  $('#app').className = '';
   $('#app').innerHTML = `
     <button class="btn ghost" style="margin-bottom:12px" onclick="renderLevelHome()">← 回课程表</button>
     ${stepBar()}
@@ -1033,6 +1039,7 @@ function renderFinish() {
   confetti(); sfx.win();
   const next = nextUnitOf(lv, u);
   __lessonToken++;
+  $('#app').className = '';
   $('#app').innerHTML = `
     <div class="card bounce-in" style="max-width:560px;margin:0 auto;text-align:center;padding:34px 24px">
       <div style="font-size:70px">${perfect ? '🏆' : '🌟'}</div>
@@ -1108,6 +1115,7 @@ function renderTestFinish() {
   markActivity('getsmart'); Store.save();
   if (pct >= 0.6) confetti();
   sfx.win(); __lessonToken++;
+  $('#app').className = '';
   $('#app').innerHTML = `
     <div class="card bounce-in" style="max-width:560px;margin:0 auto;text-align:center;padding:34px 24px">
       <div style="font-size:70px">${gr.emoji}</div>
@@ -1184,6 +1192,7 @@ function renderTodayFlow() {
   ];
   const doneN = steps.filter(s => s.done).length;
   const allDone = doneN === 3 && !bonusGot;
+  $('#app').className = '';
   $('#app').innerHTML = `
     <button class="btn ghost" style="margin-bottom:12px" onclick="renderLevels()">← 换一册</button>
     <div class="card" style="border-color:var(--mint)">
@@ -1245,6 +1254,7 @@ function renderFlowDone() {
     bonusMsg = '<p style="color:#4E9E59;font-weight:800">🎉 今日三步全部完成！奖励 5 颗星星！</p>';
     confetti();
   }
+  $('#app').className = '';
   $('#app').innerHTML = `
     <div class="card bounce-in" style="max-width:560px;margin:0 auto;text-align:center;padding:34px 24px">
       <div style="font-size:70px">🔔</div>
