@@ -18,7 +18,7 @@
 <title>字母岛 · 小鸟英语乐园</title>
 <link rel="canonical" href="https://heijialun19.github.io/yingyu/letters.html">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/style.css?v=69" onerror="this.onerror=null;this.href='css/style.css?v=69&amp;retry=1'">
+<link rel="stylesheet" href="css/style.css?v=70" onerror="this.onerror=null;this.href='css/style.css?v=70&amp;retry=1'">
 <style>
 .letter-more{margin-top:10px}
 .letter-more>summary{cursor:pointer;padding:9px 12px;background:#EAF7FF;border:2px dashed var(--lake);
@@ -387,6 +387,22 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 }
 </style>
 
+<style>
+/* ★ v157 字母岛网格横屏一屏化：9 列 × 3 行（原 7 列 × 4 行要滚动），26 个字母全在一屏 */
+@media (orientation: landscape) and (max-height: 620px) {
+  #letterGrid{grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:6px!important;margin-top:4px!important}
+  #letterGrid .letter-card{aspect-ratio:auto!important;height:82px!important;min-height:0!important;border-width:2px!important;border-radius:14px!important;padding:2px!important}
+  #letterGrid .letter-card .big{font-size:1.5rem!important;line-height:1.05!important}
+  #letterGrid .letter-card .sm{font-size:.56rem!important;line-height:1.15!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis}
+  #gridSection>.card{padding:6px 10px!important}
+  #gridSection h2{font-size:.86rem!important;margin:0 0 2px!important}
+  #gridSection .card>p{font-size:.68rem!important;margin:2px 0!important}
+}
+@media (orientation: landscape) and (max-height: 380px) {
+  #letterGrid .letter-card{height:70px!important}
+  #letterGrid .letter-card .big{font-size:1.3rem!important}
+}
+</style>
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
@@ -438,7 +454,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=295"></script>
+<script src="js/app.js?v=296"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
 <script>

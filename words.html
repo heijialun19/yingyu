@@ -18,7 +18,7 @@
 <title>单词镇 · 小鸟英语乐园</title>
 <link rel="canonical" href="https://heijialun19.github.io/yingyu/words.html">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/style.css?v=69" onerror="this.onerror=null;this.href='css/style.css?v=69&amp;retry=1'">
+<link rel="stylesheet" href="css/style.css?v=70" onerror="this.onerror=null;this.href='css/style.css?v=70&amp;retry=1'">
 <style>
 /* ---------- 拼写工坊 · 六步法 ---------- */
 .sp-steps{display:flex;gap:4px;list-style:none;padding:0;margin:0 0 14px}
@@ -472,6 +472,29 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 </style>
 
 
+<style>
+/* ★ v157 单词镇首页横屏一屏化：左「今日主题」卡 / 右「换年级·换主题·词单错题·搜索·词表」，两栏并排整页不滚动 */
+@media (orientation: landscape) and (max-height: 620px) {
+  #app.wd-v-browse{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;row-gap:5px;align-items:start}
+  #app.wd-v-browse>*{margin:0!important}
+  #app.wd-v-browse>.today-card{grid-column:1;grid-row:1 / span 6;align-self:start;padding:8px 12px!important}
+  #app.wd-v-browse>.today-card .tc-head h2{font-size:1rem!important}
+  #app.wd-v-browse>.today-card .tc-sub{font-size:.68rem!important}
+  #app.wd-v-browse>.today-card .tip{font-size:.66rem!important;margin:2px 0!important;padding:2px 6px!important}
+  #app.wd-v-browse>.today-card .tc-bar{height:7px!important;margin-top:3px!important}
+  #app.wd-v-browse>.today-card .tc-big{margin-top:6px!important;min-height:42px!important;height:42px!important;font-size:.98rem!important;padding:4px 10px!important}
+  #app.wd-v-browse>.today-card .tc-row{margin-top:5px!important;gap:5px!important}
+  #app.wd-v-browse>.today-card .tc-row .btn{height:34px!important;min-height:34px!important;padding:2px 6px!important;font-size:.76rem!important}
+  #app.wd-v-browse>details.picker{padding:0 10px!important}
+  #app.wd-v-browse>details.picker>summary{padding:6px 2px!important;font-size:.74rem!important}
+  #app.wd-v-browse>.pool-row{gap:6px!important}
+  #app.wd-v-browse>.pool-row .theme-tab{min-height:34px!important;height:34px!important;padding:2px 4px!important;font-size:.72rem!important}
+  #app.wd-v-browse>.search-row{gap:6px!important}
+  #app.wd-v-browse>.search-row input{padding:7px 14px!important;font-size:.82rem!important}
+  #app.wd-v-browse>details.card{padding:0 10px!important}
+  #app.wd-v-browse>details.card>summary{padding:6px 2px!important;font-size:.74rem!important}
+}
+</style>
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
@@ -512,7 +535,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=295"></script>
+<script src="js/app.js?v=296"></script>
 <script src="js/grammar-engine.js?v=10"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
@@ -596,6 +619,7 @@ function showPool(kind) {
     : list.length < 4
       ? `<p style="margin:12px 0;color:#B26A00;font-weight:700">已经攒了 ${list.length} 个，再攒到 4 个就能「练这一批」啦～ 现在可以点词卡先听一听。</p>`
       : '<div style="margin:12px 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn mint" onclick="startPractice()">✏️ 练这一批（得星星）</button><button class="btn grape" onclick="startSpell()">🔤 拼写工坊 · 六步法</button></div>';
+  $('#app').className = '';
   $('#app').innerHTML = `
     <div class="theme-tabs" id="poolTabs">
       <button class="theme-tab ${plan ? 'on' : ''}" onclick="showPool('plan')">🎯 我的词单</button>
@@ -651,6 +675,7 @@ function renderSearch() {
       hits.push(Object.assign({ themeName: t.name, themeEmoji: t.emoji, themeColor: t.color }, w));
     }
   }));
+  $('#app').className = '';
   $('#app').innerHTML = `
     <div class="card">
             <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center">
@@ -689,6 +714,7 @@ function renderBrowse() {
   const gMastered = g.themes.reduce((s, th) => s + th.words.filter(w => (Store.d.words[w.w] || {}).box >= 2).length, 0);
   const gTotal = g.themes.reduce((s, th) => s + th.words.length, 0);
 
+  $('#app').className = 'wd-v-browse';
   $('#app').innerHTML = `
     ${due.length ? `
     <div class="review-banner">
@@ -876,6 +902,7 @@ function renderCardFlow() {
   const c = cardFlow, w = c.list[c.idx];
   stopAllSpeech();
   const last = c.idx >= c.list.length - 1;
+  $('#app').className = '';
   $('#app').innerHTML = `
     <div class="card" style="max-width:520px;margin:0 auto;text-align:center">
       <div class="score-bar"><b>🃏 卡片学 · ${esc(c.themeLabel)}</b><span>${c.idx + 1} / ${c.list.length}</span></div>
@@ -913,6 +940,7 @@ function cardFlowDone() {
   const c = cardFlow;
   completeDailyTask('words');
   addStars(2); confetti(); sfx.win();
+  $('#app').className = '';
   $('#app').innerHTML = `
     <div class="card bounce-in" style="max-width:520px;margin:0 auto;text-align:center;padding:26px 20px">
       <div style="font-size:56px">🃏</div>
@@ -1112,6 +1140,7 @@ function renderQuiz() {
   s.answered = false;
   s.tries = 0;
 
+  $('#app').className = '';
   $('#app').innerHTML = `
     <div class="card" style="max-width:640px;margin:0 auto;text-align:center">
       <div class="score-bar">
@@ -1202,6 +1231,7 @@ function renderQuizEnd() {
   if (s.kind === 'practice' || s.kind === 'review') completeDailyTask('words'); // 练新词和复习都算每日任务
   if (perfect) confetti();
   sfx.win();
+  $('#app').className = '';
   $('#app').innerHTML = `
     <div class="card bounce-in" style="max-width:560px;margin:0 auto;text-align:center;padding:34px 24px">
       <div style="font-size:70px">${perfect ? '🏆' : s.score >= s.qs.length * 0.6 ? '🌟' : '💪'}</div>
@@ -1258,6 +1288,7 @@ function startDictation() {
 function renderDict() {
   const w = dict.words[dict.idx];
   prewarmWord(w.w);
+  $('#app').className = '';
   $('#app').innerHTML = `
     <div class="card" style="max-width:520px;margin:0 auto;text-align:center">
       <div class="score-bar"><b>📝 听写</b><span>第 ${dict.idx + 1}/${dict.words.length} 词 · ⭐${dict.score}</span></div>
@@ -1310,6 +1341,7 @@ function dictEnd() {
   addStars(Math.max(2, Math.round(dict.score / 2)));
   let gradeTxt = pct >= 0.9 ? '🏅 优' : pct >= 0.7 ? '🎖️ 良' : pct >= 0.5 ? '✅ 合格' : '💪 再练';
   const wrongWords = dict.wrongList.length ? `<p style="color:#E05656;font-size:.88rem;margin:8px 0">错的词已自动放进复习计划：${dict.wrongList.join('、')}</p>` : '';
+  $('#app').className = '';
   $('#app').innerHTML = `
     <div class="card bounce-in" style="max-width:520px;margin:0 auto;text-align:center;padding:34px 24px">
       <div style="font-size:70px">${pct >= 0.9 ? '🏆' : pct >= 0.7 ? '🎖️' : pct >= 0.5 ? '👍' : '🌱'}</div>
@@ -1436,6 +1468,7 @@ function renderSpell() {
       ${wr.fails >= 2 && !wr.revealed ? '<div class="sp-next"><button class="btn ghost" onclick="spReveal()">👀 想不起来了，看答案</button></div>' : ''}`;
     setTimeout(() => { const el = document.getElementById('spWriteInput'); if (el) el.focus(); }, 200);
   }
+  $('#app').className = '';
   $('#app').innerHTML = `<div class="card" style="max-width:640px;margin:0 auto">${spHead()}${body}${spFoot()}</div>`;
 }
 
@@ -1549,6 +1582,7 @@ function spEnd() {
   completeDailyTask('words');
   if (spell.stars >= spell.words.length) confetti();
   sfx.win();
+  $('#app').className = '';
   $('#app').innerHTML = `
     <div class="card bounce-in" style="max-width:560px;margin:0 auto;text-align:center;padding:34px 24px">
       <div style="font-size:70px">${spell.stars >= spell.words.length ? '🏆' : spell.stars > 0 ? '🌟' : '💪'}</div>
@@ -1664,6 +1698,7 @@ if (window.__isNativeShell) {
     const scores = (s.best || []).filter(Boolean);
     const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
     const t = themeById(curTheme);
+    $('#app').className = '';
     $('#app').innerHTML = `
       <div class="card bounce-in" style="max-width:560px;margin:0 auto;text-align:center;padding:32px 22px">
         <div style="font-size:64px">${avg >= 90 ? '🏆' : avg >= 75 ? '🌟' : '💪'}</div>
@@ -1683,6 +1718,7 @@ if (window.__isNativeShell) {
     if (s.idx >= s.qs.length) return window.__dtwEnd();
     const q = s.qs[s.idx], w = q.word;
     const syls = splitSyllables(w.w);
+    $('#app').className = '';
     $('#app').innerHTML = `
       <div class="card bounce-in" style="max-width:560px;margin:0 auto;text-align:center;padding:26px 18px">
         <div class="score-bar"><b>🎤 跟读 · ${esc(s.label)}</b><span>第 ${s.idx + 1} / ${s.qs.length} 词 · ⭐${s.score}</span></div>

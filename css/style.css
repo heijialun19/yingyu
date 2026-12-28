@@ -1073,7 +1073,7 @@ main { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; paddin
    · 入场：内容淡入，只动 opacity（不建 transform 包含块，固定定位不受影响）
    ========================================================================== */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-html, body { overscroll-behavior-y: none; }
+html, body { overscroll-behavior-y: none; overscroll-behavior-x: none; }
 body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
 /* 点按目标：禁双击缩放（仍可双指缩放，不伤无障碍）、禁长按选中 */

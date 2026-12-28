@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://heijialun19.github.io/yingyu/powerup.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/style.css?v=69" onerror="this.onerror=null;this.href='css/style.css?v=69&amp;retry=1'">
+<link rel="stylesheet" href="css/style.css?v=70" onerror="this.onerror=null;this.href='css/style.css?v=70&amp;retry=1'">
 <style>
 /* ---- Power Up 专栏样式（与人教页同一套视觉组件） ---- */
 .pep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -553,6 +553,49 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 </style>
 
 
+<style>
+/* ★ v157 Power Up 选册页 / 单元列表页 横屏一屏化 */
+@media (orientation: landscape) and (max-height: 620px) {
+  /* 选册页：6 级横排一行 */
+  #app.pu-v-levels > .card{padding:6px 12px!important}
+  #app.pu-v-levels .pep-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;margin-top:5px!important}
+  #app.pu-v-levels .pep-book{padding:5px 2px!important;border-radius:14px!important;border-width:2px!important}
+  #app.pu-v-levels .pep-book .pb-cover{width:52px!important;height:60px!important;margin-bottom:3px!important;padding:3px 2px 3px 8px!important;border-radius:4px 9px 9px 4px!important}
+  #app.pu-v-levels .pb-pub{font-size:.38rem!important;letter-spacing:.2px!important;margin-bottom:1px!important}
+  #app.pu-v-levels .pb-g{font-size:.62rem!important;line-height:1.1!important}
+  #app.pu-v-levels .pb-e{font-size:14px!important;margin-top:1px!important}
+  #app.pu-v-levels .pep-book b{font-size:.78rem!important;line-height:1.15!important;margin-top:1px!important}
+  #app.pu-v-levels .pep-book small{font-size:.58rem!important}
+  #app.pu-v-levels .pu-ed{margin:3px 0 0!important;gap:4px!important}
+  #app.pu-v-levels .pu-ed-l,#app.pu-v-levels .pu-ed-h{font-size:.62rem!important}
+  #app.pu-v-levels .pu-ed-b{padding:2px 9px!important;font-size:.66rem!important;border-width:1.5px!important}
+  #app.pu-v-levels .pep-note{margin-top:3px!important}
+  #app.pu-v-levels .pep-note > summary{padding:4px 10px!important;font-size:.68rem!important}
+  #app.pu-v-levels .card > div:last-child{margin-top:5px!important;font-size:.72rem!important}
+
+  /* 单元列表页：13 个单元 4 列 × 4 行，整页一屏 */
+  #app.pu-v-units{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px 6px!important;align-items:stretch}
+  #app.pu-v-units > *:not(.pep-unit){grid-column:1 / -1}
+  #app.pu-v-units > button.btn{height:26px!important;min-height:26px!important;padding:1px 9px!important;margin:0!important;font-size:.72rem!important;justify-self:start}
+  #app.pu-v-units > .card{padding:2px 12px 3px!important;margin:0!important}
+  #app.pu-v-units > .card > div:first-child{gap:5px!important}
+  #app.pu-v-units > .card > div:first-child > div:first-child{font-size:18px!important;line-height:1.05!important}
+  #app.pu-v-units > .card b{font-size:.82rem!important;line-height:1.2!important}
+  #app.pu-v-units > .card > div:first-child > div:last-child{font-size:.58rem!important;line-height:1.2!important}
+  #app.pu-v-units .pu-ed{margin:0!important;gap:4px!important}
+  #app.pu-v-units .pu-ed-l,#app.pu-v-units .pu-ed-h{font-size:.58rem!important}
+  #app.pu-v-units .pu-ed-b{padding:1px 8px!important;font-size:.6rem!important;border-width:1.5px!important}
+  #app.pu-v-units > .pep-unit{margin:0!important;padding:2px 5px!important;border-radius:10px!important;gap:2px!important;min-height:0!important}
+  #app.pu-v-units .pep-unit .pu-main{padding:0!important}
+  #app.pu-v-units .pep-unit .pu-main b{font-size:.68rem!important;line-height:1.18!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  #app.pu-v-units .pep-unit .pu-main small{font-size:.54rem!important;line-height:1.22!important;margin-top:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+  #app.pu-v-units .pep-unit .pu-mis{display:none!important}
+  #app.pu-v-units .pu-acts{gap:2px!important}
+  #app.pu-v-units .pu-act{width:24px!important;height:24px!important;font-size:11px!important;border-radius:6px!important}
+  #app.pu-v-units > div[style*="text-align:center"]{margin-top:1px!important;line-height:1.2!important;font-size:.68rem!important}
+  #app.pu-v-units > div[style*="text-align:center"] .btn{height:28px!important;min-height:28px!important;padding:1px 10px!important;font-size:.72rem!important}
+}
+</style>
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
@@ -593,7 +636,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="js/ipa.js?v=13"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=295"></script>
+<script src="js/app.js?v=296"></script>
 <script defer src="js/sentence.js?v=52"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <!-- 2026-11-12.3：课本页是唯一用到全部三块的页面；数据先载、工具后载。 -->
@@ -741,6 +784,7 @@ function renderLevels() {
       <b>${esc(lv.name)}</b><small>${puLevelProgress(lv)} 单元 · ${esc(lv.exam)}</small>
     </div>`;
   }).join('');
+  $('#app').className = 'pu-v-levels';
   $('#app').innerHTML = `
     <button class="btn ghost" style="margin-bottom:12px" onclick="location.href='learn.html'">← 回学习</button>
     <div class="card" style="padding:16px 18px">
@@ -792,6 +836,7 @@ function renderLevelHome() {
       </div>
     </div>`;
   }).join('');
+  $('#app').className = 'pu-v-units';
   $('#app').innerHTML = `
     <button class="btn ghost" style="margin-bottom:12px" onclick="renderLevels()">← 换一册</button>
     <div class="card" style="padding:16px 18px">
@@ -837,6 +882,7 @@ function renderPoints(uid) {
   if (!pts.length) {
     /* 无卡也无词：互递归守卫（startLearn 对 0 词单元会回这里） */
     if (!(u.words || []).length) {
+      $('#app').className = '';
       $('#app').innerHTML = `
         <button class="btn ghost" style="margin-bottom:12px" onclick="renderLevelHome()">← 回单元列表</button>
         <div class="card" style="padding:16px 18px"><b>${esc(u.title)}</b>
@@ -876,6 +922,7 @@ function renderPoints(uid) {
   if (lit) infoRows.push(`<div class="pu-info-r"><b>📖 本单元阅读</b>${esc(lit)}</div>`);
   if (sel) infoRows.push(`<div class="pu-info-r"><b>💛 社会情感</b>${esc(sel)}</div>`);
   const infoCard = infoRows.length ? `<div class="card pu-info">${infoRows.join('')}</div>` : '';
+  $('#app').className = '';
   $('#app').innerHTML = `
     <button class="btn ghost" style="margin-bottom:12px" onclick="renderLevelHome()">← 回单元列表</button>
     <div class="card" style="padding:16px 18px;border-color:#B9A5F5">
@@ -923,6 +970,7 @@ function renderLearnCard() {
   try { if (typeof posInfo === 'function') pos = posInfo(posK); } catch (e) {}
   const dec = puMemOf(w);
   const pts = puPointsOf(u.id);
+  $('#app').className = '';
   $('#app').innerHTML = `
     <button class="btn ghost" style="margin-bottom:12px" onclick="renderLevelHome()">← 回单元列表</button>
     <div class="card pu-learn" style="max-width:560px;margin:0 auto;text-align:center;padding:22px 18px">
@@ -1036,6 +1084,7 @@ function renderSpell() {
         i === SP.partIdx ? `<b style="color:#FF6B6B;letter-spacing:1px" aria-label="正在拼这一段">▁▁▁▁</b>` :
         `<span style="color:#9CA3AF">……</span>`).join('<span style="color:#D5DAE6;margin:0 6px">·</span>')}</div>`
     : '';
+  $('#app').className = '';
   $('#app').innerHTML = `
     <button class="btn ghost" style="margin-bottom:12px" onclick="spellQuit()">← 退出拼词</button>
     <div class="card" style="max-width:560px;margin:0 auto">
@@ -1173,6 +1222,7 @@ function spellFinish() {
       <span class="rk">${good ? '✅' : '❌'}</span>
     </div>`;
   }).join('');
+  $('#app').className = '';
   $('#app').innerHTML = `
     <div class="card" style="max-width:560px;margin:0 auto;text-align:center;padding:24px 18px">
       <div style="font-size:56px">${pct === 100 ? '🏆' : pct >= 60 ? '🎉' : '💪'}</div>
