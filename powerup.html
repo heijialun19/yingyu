@@ -636,6 +636,27 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   #app.pu-v-units>div[style*="text-align:center"] .btn{height:24px!important;min-height:24px!important;font-size:.64rem!important}
 }
 </style>
+<style>
+/* ★ v161 小横屏（≤340 高，如 568×320 / 480×320）：拼词页再收一档——整页一屏不压底栏 */
+@media (orientation: landscape) and (max-height: 340px) {
+  #app > button.btn{height:24px!important;min-height:24px!important;font-size:.66rem!important;padding:0 8px!important;margin-bottom:3px!important}
+  #app > .card{padding:3px 8px!important}
+  .score-bar{margin-bottom:2px!important;font-size:.68rem!important}
+  .spell-progress{height:5px!important;margin:2px 0 1px!important}
+  .spell-stage{padding:0!important}
+  .spell-stage .sp-ic{font-size:20px!important;min-height:18px!important;height:18px!important}
+  .spell-stage .sp-zh{font-size:.82rem!important;line-height:1.1!important}
+  .spell-stage .sp-speaker{height:24px!important;min-height:24px!important;margin-top:1px!important;padding:1px 10px!important;font-size:.66rem!important}
+  .spell-stage > div[style*="min-height:1.3em"]{font-size:.66rem!important;min-height:1em!important}
+  .spell-slots{margin:2px 0 1px!important;min-height:30px!important}
+  .spell-slots .slot{height:30px!important;min-height:30px!important;min-width:34px!important;font-size:.96rem!important;padding:0 6px!important}
+  .spell-tiles{margin-top:3px!important;gap:5px!important}
+  .spell-tiles .tile{height:28px!important;min-height:28px!important;min-width:34px!important;font-size:.88rem!important;padding:0 7px!important;border-radius:9px!important}
+  .spell-tip{margin-top:1px!important;font-size:.62rem!important}
+  .spell-tip + div{margin-top:2px!important}
+  .spell-tip + div .btn{height:26px!important;min-height:26px!important;font-size:.68rem!important;padding:1px 10px!important}
+}
+</style>
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
@@ -676,7 +697,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="js/ipa.js?v=13"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=299"></script>
+<script src="js/app.js?v=300"></script>
 <script defer src="js/sentence.js?v=52"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <!-- 2026-11-12.3：课本页是唯一用到全部三块的页面；数据先载、工具后载。 -->
