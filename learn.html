@@ -425,6 +425,24 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   .ln-card .cd-due{display:none!important}
 }
 </style>
+<style>
+/* ★ v160 小横屏（≤340 高，如 568×320）：学习首页再收一档——卡片 80 高，两行 5+4 一屏不压底栏 */
+@media (orientation: landscape) and (max-height: 340px) {
+  main{padding:2px 8px 0!important}
+  .ln-hero{padding:1px 8px!important;margin-bottom:1px!important;gap:8px!important}
+  .ln-hero .ln-avatar{width:22px!important;height:22px!important;font-size:13px!important;border-radius:7px!important}
+  .ln-hero b{font-size:.8rem!important}
+  .ln-hero span{font-size:.6rem!important}
+  .ln-group{margin:1px 2px!important;font-size:.54rem!important}
+  #lnMain,#lnMore{gap:4px!important}
+  .ln-card{min-height:80px!important;padding:4px 6px!important}
+  .ln-card .ce{width:19px!important;height:19px!important;font-size:12px!important;margin-bottom:1px!important}
+  .ln-card .cn{font-size:.78rem!important}
+  .ln-card .cp{padding-top:1px!important;font-size:.54rem!important}
+  .ln-card .ctip{font-size:.52rem!important}
+  .ln-card .cgo{font-size:.66rem!important}
+}
+</style>
 </head>
 <noscript><div style="padding:24px;font-size:16px;line-height:1.8"><b>小鸟英语乐园 · 学习中心</b><br>这个页面需要开启 JavaScript 才能学习。<br>全站内容：1031 个小学必背词（按 62 个主题）、26 个字母的自然拼读、120 本分级读物、12 个复习游戏，以及人教 PEP / Get Smart / 剑桥 Power Up 三套课本同步。<br>进度只保存在本机，不上传、不注册。</div></noscript>
 <body>
@@ -453,7 +471,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="js/words-data.js?v=49"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=298"></script>
+<script src="js/app.js?v=299"></script>
 <script src="js/getsmart-data.js?v=19"></script>
 <script>
 renderNav('learn'); renderDecor();
