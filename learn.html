@@ -121,8 +121,7 @@
   .ln-card{min-height:0!important;padding:6px 9px 5px!important;border-radius:13px!important;gap:0!important}
   .ln-card .ce{width:24px!important;height:24px!important;font-size:14px!important;margin-bottom:2px!important;border-radius:8px!important}
   .ln-card .cn{font-size:.84rem!important;line-height:1.18!important}
-  .ln-card .cd{font-size:.63rem!important;line-height:1.28!important;margin-top:0!important;
-    display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+  .ln-card .cd{display:none!important}
   .ln-card .cp{padding-top:4px!important;font-size:.62rem!important}
   .ln-card .cb{height:4px!important}
   .ln-card .ctip{font-size:.6rem!important}
@@ -381,6 +380,51 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 .ln-hero.need-profile #lnMeta{color:#8A6A00!important;font-size:.72rem!important}
 .ln-hero.need-profile #lnMeta a{color:#B45309!important;text-decoration:none}
 </style>
+<style>
+/* ★ v155：手机横屏首页一屏化——8 张入口卡 + 顶部欢迎条压进一屏，不再滚动、不被底栏遮住 */
+@media (orientation: landscape) and (max-height: 620px){
+  main{padding:3px 10px 2px!important}
+  .ln-hero{margin:0 0 2px!important;padding:2px 10px!important;border-radius:12px!important;align-items:center!important}
+  .ln-hero .ln-avatar{width:28px!important;height:28px!important;font-size:16px!important;border-radius:9px!important}
+  .ln-hero b{font-size:.92rem!important;line-height:1.2!important}
+  .ln-hero span{font-size:.68rem!important}
+  .ln-group{margin:2px 2px 2px!important;font-size:.62rem!important;letter-spacing:1.5px!important;line-height:1.2!important}
+  .ln-group:first-child{margin-top:0!important}
+  #lnMain{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important}
+  #lnMore{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+  #lnMain>.ln-card:last-child:nth-child(odd){grid-column:auto!important}
+  .ln-card{min-height:96px!important;padding:8px 8px 6px!important;border-radius:12px!important;gap:0!important;justify-content:center!important}
+  .ln-card .ce{width:24px!important;height:24px!important;font-size:15px!important;margin-bottom:2px!important;border-radius:8px!important}
+  .ln-card .cn{font-size:.86rem!important;line-height:1.18!important;white-space:nowrap}
+  .ln-card .cd{display:none!important}
+  .ln-card .cp{padding-top:3px!important;font-size:.6rem!important;min-height:0!important;margin-top:0!important}
+  .ln-card .ctip{font-size:.58rem!important}
+  .ln-card .cgo{font-size:.78rem!important}
+  .ln-card .cd-due{display:none!important}
+  main > div[style*="margin-top:22px"]{margin-top:3px!important;font-size:.58rem!important}
+}
+</style>
+<style>
+/* ★ v155：360×640 这类矮竖屏（≤699 高）隐藏卡片副标题，9 张卡一屏不滚、不被底栏压住 */
+@media (max-width:560px) and (max-height:699px){
+  .ln-card .cd{display:none!important}
+}
+</style>
+<style>
+/* ★ v155：超小屏竖屏（320×568 等，高度 ≤620）只留图标+标题，9 张卡也一屏放下 */
+@media (max-width:560px) and (max-height:620px){
+  main{padding:2px 8px 2px!important}
+  .ln-hero{padding:3px 8px!important;margin-bottom:2px!important}
+  .ln-hero .ln-avatar{width:28px!important;height:28px!important;font-size:16px!important}
+  .ln-group{margin:2px 2px!important;font-size:.62rem!important}
+  .ln-grid{gap:5px!important}
+  .ln-card{padding:4px 8px!important;min-height:0!important;border-radius:12px!important}
+  .ln-card .ce{width:20px!important;height:20px!important;font-size:12px!important;margin-bottom:1px!important}
+  .ln-card .cn{font-size:.8rem!important}
+  .ln-card .cp{display:none!important}
+  .ln-card .cd-due{display:none!important}
+}
+</style>
 </head>
 <noscript><div style="padding:24px;font-size:16px;line-height:1.8"><b>小鸟英语乐园 · 学习中心</b><br>这个页面需要开启 JavaScript 才能学习。<br>全站内容：1031 个小学必背词（按 62 个主题）、26 个字母的自然拼读、120 本分级读物、12 个复习游戏，以及人教 PEP / Get Smart / 剑桥 Power Up 三套课本同步。<br>进度只保存在本机，不上传、不注册。</div></noscript>
 <body>
@@ -409,7 +453,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="js/words-data.js?v=49"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=293"></script>
+<script src="js/app.js?v=294"></script>
 <script src="js/getsmart-data.js?v=19"></script>
 <script>
 renderNav('learn'); renderDecor();
