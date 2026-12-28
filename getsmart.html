@@ -455,6 +455,24 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   #app>.card{padding:4px 10px!important}
 }
 </style>
+<style>
+/* ★ v158 小横屏（≤340 高，如 568×320）：Get Smart 选册页再收一档一屏 */
+@media (orientation: landscape) and (max-height: 340px) {
+  #app>.card{padding:3px 9px!important}
+  #app>.card h2{font-size:.76rem!important;margin:0!important}
+  #app>.card p{font-size:.58rem!important;line-height:1.35!important;margin:2px 0 0!important;
+    display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+  #app>.card>div{margin-top:3px!important}
+  #app>.card .btn{min-height:28px!important;height:28px!important;font-size:.68rem!important;padding:2px 8px!important}
+  .gs-levels{height:86px!important;margin-top:4px!important;gap:3px!important}
+  .gs-levels .gs-level{max-height:86px!important;padding:2px 4px!important;border-radius:9px!important;border-width:2px!important;overflow:hidden!important}
+  .gs-levels .gs-level .gle{font-size:20px!important;line-height:1!important}
+  .gs-levels .gs-level b{font-size:.68rem!important;margin-top:1px!important;line-height:1.15!important}
+  .gs-levels .gs-level small{font-size:.5rem!important;margin-top:0!important;line-height:1.15!important}
+  .gs-levels .gs-prog{height:4px!important;margin-top:2px!important}
+  .gs-levels .gs-level small:last-child{margin-top:1px!important;font-size:.5rem!important}
+}
+</style>
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
@@ -488,7 +506,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="js/ipa-gs.js?v=4"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=296"></script>
+<script src="js/app.js?v=297"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/getsmart-data.js?v=19"></script>

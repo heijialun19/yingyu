@@ -560,6 +560,28 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   #phMapSection .ph-audio > summary{padding:3px 12px!important}
 }
 </style>
+<style>
+/* ★ v158 小横屏（≤340 高，如 568×320）：地图页改 5 列（每组一行）并收小，一屏不截字 */
+@media (orientation: landscape) and (max-height: 340px) {
+  body:not(.ph-lesson) main{padding:2px 8px 0!important}
+  #phMapSection .card{padding:3px 8px!important}
+  #phMapSection .ph-streak{font-size:.6rem!important;margin-bottom:1px!important}
+  #phMapSection .ph-grp{margin:1px 2px!important;font-size:.54rem!important}
+  #phMapSection .ph-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important}
+  #phMapSection .ph-lv{min-height:26px!important;padding:1px 4px!important;gap:0 3px!important;border-radius:8px!important}
+  #phMapSection .ph-lv-icon{font-size:.82rem!important}
+  #phMapSection .ph-lv b{font-size:.46rem!important;padding:0 3px!important}
+  #phMapSection .ph-lv-name{font-size:.58rem!important}
+  #phMapSection .ph-lv-star{font-size:.52rem!important}
+  #phMapSection .ph-actions{margin:2px 0 0!important;gap:4px!important}
+  #phMapSection .ph-actions .btn{min-height:26px!important;height:26px!important;font-size:.66rem!important;padding:1px 8px!important}
+  #phMapSection .ph-earn{margin:2px 0 0!important;padding-top:2px!important}
+  #phMapSection .ph-earn>summary{font-size:.58rem!important}
+  #phMapSection .ph-audio{margin:2px 0 0!important}
+  #phMapSection .ph-audio>summary{min-height:0!important;padding:3px 8px!important;font-size:.6rem!important}
+  #phMapSection .ph-foot{margin:1px 0 0!important;font-size:.54rem!important}
+}
+</style>
 </head>
 <!-- data-emoji="full"：词卡要画全量表情库的图（和游戏乐园同规格） -->
 <body data-emoji="full">
@@ -624,7 +646,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=296"></script>
+<script src="js/app.js?v=297"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/phonics.js?v=16"></script>
@@ -1703,17 +1725,34 @@ window.addEventListener('load', () => {
    与全站同一套 WBSwipe 阈值（单指/水平≥60/垂直<50/≤600ms/横向1.4倍），滑动后 400ms 屏蔽点击。 */
 (function(){
   if (typeof WBSwipe !== 'function') return;
+  /* v158：从横向可滚动条（目标胶囊 .ph-goals 等）上开始的滑动留给滚动，不切关 */
+  var __lastT = null;
+  document.addEventListener('touchstart', function(e){ __lastT = e.target || null; }, { capture: true, passive: true });
+  function inHScroll(){
+    var el = __lastT;
+    while (el && el !== document.body && el.nodeType === 1) {
+      var ox = '';
+      try { ox = getComputedStyle(el).overflowX; } catch (e) {}
+      /* 只要起点落在一个「横向可滚动」的容器里（目标胶囊 .ph-goals 等），
+         这次滑动就留给它滚动，不切关（不管它当前有没有溢出）。 */
+      if (ox === 'auto' || ox === 'scroll') return true;
+      el = el.parentElement;
+    }
+    return false;
+  }
   function idxNow(){
     try { return PH_LEVELS.findIndex(function(l){ return l.id === CUR; }); } catch (e) { return -1; }
   }
   WBSwipe(document.body, {
     onLeft: function(){
       if (typeof PH_LESSON === 'undefined' || !PH_LESSON) return false;
+      if (inHScroll()) return false;
       var i = idxNow(); if (i < 0 || i >= PH_LEVELS.length - 1) return false;
       phGo(PH_LEVELS[i + 1].id); return true;
     },
     onRight: function(){
       if (typeof PH_LESSON === 'undefined' || !PH_LESSON) return false;
+      if (inHScroll()) return false;
       var i = idxNow(); if (i <= 0) return false;
       phGo(PH_LEVELS[i - 1].id); return true;
     }

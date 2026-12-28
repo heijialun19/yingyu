@@ -403,6 +403,19 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
   #letterGrid .letter-card .big{font-size:1.3rem!important}
 }
 </style>
+<style>
+/* ★ v158 小横屏（≤340 高）：字母岛网格再收一档，3 行一屏 */
+@media (orientation: landscape) and (max-height: 340px) {
+  #letterGrid{gap:5px!important;margin-top:3px!important}
+  #letterGrid .letter-card{height:64px!important;border-radius:11px!important}
+  #letterGrid .letter-card .big{font-size:1.25rem!important}
+  #letterGrid .letter-card .sm{font-size:.46rem!important}
+  #gridSection>.card{padding:4px 8px!important}
+  #gridSection h2{font-size:.74rem!important;margin:0!important}
+  #gridSection .card>p{font-size:.6rem!important;margin:0!important}
+  main{padding-top:2px!important;padding-bottom:0!important}
+}
+</style>
 </head>
 <!-- data-emoji="full"：这一页要画词卡/徽章，直接取全量表情库（见 app.js 加载器） -->
 <body data-emoji="full">
@@ -454,7 +467,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=296"></script>
+<script src="js/app.js?v=297"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
 <script>
