@@ -214,16 +214,24 @@ function dtwDistance(a, b) {
   return cost[n][m] / Math.max(n, m);
 }
 
-/* ---------- 录音 → PCM ---------- */
-function dtwRecord(seconds) {
+/* ---------- 录音 → PCM ----------
+   ★ v163（审查报告 A 档）：加两个可感知的钩子——
+     ① ctl.onStart()：getUserMedia 真正拿到流、录音真的开始后才回调（UI 此刻才显示「正在录音」，
+        不会出现「对着权限弹窗念完了、录到的全是静音」）；
+     ② __dtwStopNow：UI 的「✅ 我说完了」可提前收尾，不用干等窗口到点。 */
+let __dtwStopNow = null;
+function dtwRecord(seconds, ctl) {
   return new Promise((resolve, reject) => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
       reject(new Error('no-recorder')); return;
     }
     let stream = null, rec = null, timer = null;
     const chunks = [];
+    const stopNow = () => { clearTimeout(timer); try { if (rec && rec.state !== 'inactive') rec.stop(); } catch (e) {} };
+    __dtwStopNow = stopNow;
     const done = () => {
       clearTimeout(timer);
+      if (__dtwStopNow === stopNow) __dtwStopNow = null;
       try { if (rec && rec.state !== 'inactive') rec.stop(); } catch (e) {}
       try { if (stream) stream.getTracks().forEach(t => t.stop()); } catch (e) {}
     };
@@ -240,10 +248,28 @@ function dtwRecord(seconds) {
         rec.onstop = () => { done(); resolve(new Blob(chunks, { type: rec.mimeType || mime })); };
         rec.onerror = e => { done(); reject(e.error || new Error('record-fail')); };
         rec.start();
+        if (ctl && typeof ctl.onStart === 'function') { try { ctl.onStart(); } catch (e) {} }
         timer = setTimeout(() => { try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {} }, (seconds || 3.6) * 1000);
       })
       .catch(e => { done(); reject(e); });
   });
+}
+
+/* 稳态噪声门：真说话有音节/停顿起伏，纯底噪或持续嗡声的帧能量几乎不变。
+   取帧能量 90 分位 / 20 分位，< 4 倍（约 6dB）判为「不像人声」——
+   修「对着空气/底噪也能拿 40 多分」（原测试显示纯底噪得 44 分）。 */
+function dtwDynamics(x) {
+  const N = 512, hop = Math.round(DTW_CFG.sampleRate * DTW_CFG.hopMs / 1000);
+  const n = Math.max(0, Math.floor((x.length - N) / hop) + 1);
+  if (n < 5) return 0;
+  const E = [];
+  for (let fi = 0; fi < n; fi++) {
+    let e = 0; const s0 = fi * hop;
+    for (let i = 0; i < N; i++) { const v = x[s0 + i] || 0; e += v * v; }
+    E.push(e);
+  }
+  E.sort((a, b) => a - b);
+  return E[Math.min(n - 1, Math.floor(n * 0.9))] / Math.max(E[Math.floor(n * 0.2)], 1e-9);
 }
 
 async function dtwDecode(blobOrBuf, ctx) {
@@ -300,19 +326,22 @@ async function scoreRepeat(opts) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return { ok: false, detail: 'no-webaudio' };
     ctx = new AC();
-    if (ctx.state === 'suspended') { try { await ctx.resume(); } catch (e) {} }
+    /* resume 最多等 400ms：没有用户手势/无声卡时它可能永远 pending，别把录音卡在门外 */
+    if (ctx.state === 'suspended') { try { await Promise.race([ctx.resume(), new Promise(res => setTimeout(res, 400))]); } catch (e) {} }
 
     const [refBuf, voiceBlob] = await Promise.all([
       fetch(refUrl, { cache: 'force-cache' }).then(r => {
         if (!r.ok) throw new Error('ref-http-' + r.status);
         return r.arrayBuffer();
       }),
-      dtwRecord(opts.seconds || 3.6),
+      dtwRecord(opts.seconds || 3.6, { onStart: opts.onStart }),
     ]);
 
     const refD = await dtwDecode(refBuf, ctx), testD = await dtwDecode(voiceBlob, ctx);
     /* 最低电平判定：归一前峰值 -36dBFS 以下视为没说话（防对着空气/纯底噪得星） */
-    if (testD.peak < 0.015) return { ok: false, detail: 'too-quiet' };
+    if (testD.peak < 0.015) return { ok: false, detail: 'too-quiet', blob: voiceBlob };
+    /* 稳态噪声判定：没有起伏 = 不是人声（底噪/风扇/嗡声） */
+    if (dtwDynamics(testD.x) < 4) return { ok: false, detail: 'too-quiet', blob: voiceBlob };
     const ref = dtwTrim(refD.x), test = dtwTrim(testD.x);
     const refF = dtwFeatures(ref, 1);
 
@@ -324,10 +353,10 @@ async function scoreRepeat(opts) {
       const d = dtwDistance(refF.frames, tf.frames);
       if (d < best) { best = d; bestFeat = tf; }
     }
-    if (!bestFeat) return { ok: false, detail: 'too-quiet' };
+    if (!bestFeat) return { ok: false, detail: 'too-quiet', blob: voiceBlob };
 
     /* 最低开口判定：有效语音不足 0.25s 视为没说话（防对着空气得星） */
-    if (test.length < DTW_CFG.sampleRate * 0.25) return { ok: false, detail: 'too-quiet' };
+    if (test.length < DTW_CFG.sampleRate * 0.25) return { ok: false, detail: 'too-quiet', blob: voiceBlob };
     const duration = test.length / DTW_CFG.sampleRate;
     const refDur = ref.length / DTW_CFG.sampleRate;
     const ratio = duration / Math.max(0.1, refDur);
@@ -349,12 +378,14 @@ async function scoreRepeat(opts) {
       ok: true, score, accuracy, complete, fluent,
       detail: 'ok', voiced: bestFeat.voicedRatio,
       duration: +duration.toFixed(2), refDuration: +refDur.toFixed(2),
-      dNorm: +best.toFixed(3),
+      dNorm: +best.toFixed(3), blob: voiceBlob,
     };
   } catch (e) {
     const msg = String((e && e.message) || e || '');
-    if (/NotAllowed|Permission/i.test(msg)) return { ok: false, detail: 'mic-denied' };
-    if (/too-quiet|no-recorder/i.test(msg)) return { ok: false, detail: msg };
+    const name = String((e && e.name) || '');
+    if (/NotAllowed|Permission|Security/i.test(msg + ' ' + name)) return { ok: false, detail: 'mic-denied' };
+    if (/NotFound|DevicesNotFound|NotReadable|Overconstrained/i.test(name + ' ' + msg)) return { ok: false, detail: 'no-mic' };
+    if (/too-quiet|no-recorder|NotSupported/i.test(msg + ' ' + name)) return { ok: false, detail: 'no-recorder' };
     return { ok: false, detail: 'error', error: msg.slice(0, 80) };
   } finally {
     try { if (ctx) ctx.close(); } catch (e) {}
@@ -364,8 +395,10 @@ async function scoreRepeat(opts) {
 /* 诚实文案：叫「还原度」，绝不叫「发音分」 */
 function dtwVerdict(r) {
   if (!r || !r.ok) {
-    if (r && r.detail === 'mic-denied') return { emoji: '🎙️', text: '没拿到麦克风权限，先点音节跟着念也行' };
-    if (r && r.detail === 'too-quiet') return { emoji: '🤫', text: '没听到声音，凑近一点再说一次' };
+    if (r && r.detail === 'mic-denied') return { emoji: '🎙️', text: '没拿到麦克风权限：在浏览器地址栏/系统设置里允许麦克风，或先点下面的音节跟着念' };
+    if (r && r.detail === 'no-mic') return { emoji: '🎙️', text: '没找到可用的麦克风（或被别的程序占用了），先点下面的音节跟着念' };
+    if (r && (r.detail === 'no-recorder' || r.detail === 'no-webaudio')) return { emoji: '🎙️', text: '这个浏览器不支持录音，先点下面的音节跟着念也一样' };
+    if (r && r.detail === 'too-quiet') return { emoji: '🤫', text: '没听到声音，凑近一点、大声一点再说一次' };
     return { emoji: '🤔', text: '这次没听清，再来一次吧' };
   }
   if (r.score >= 88) return { emoji: '🎉', text: '很像录音里的话！' };
@@ -374,4 +407,4 @@ function dtwVerdict(r) {
   return { emoji: '🌱', text: '先听两遍，再一句一句跟着说' };
 }
 
-window.SpeechDTW = { scoreRepeat: scoreRepeat, verdict: dtwVerdict, cfg: DTW_CFG };
+window.SpeechDTW = { scoreRepeat: scoreRepeat, verdict: dtwVerdict, cfg: DTW_CFG, stopRecord: function () { if (__dtwStopNow) { try { __dtwStopNow(); } catch (e) {} } } };

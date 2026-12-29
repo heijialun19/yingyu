@@ -13,8 +13,10 @@
 <meta property="og:title" content="字母岛 · 26 个字母朋友 · 小鸟英语乐园">
 <meta property="og:description" content="26 个英文字母的象形小故事 + 自然拼读（字母名 + 字母音 + 例词），还有拼音小桥梁，防止 b/d/p/q 混淆。">
 <meta property="og:image" content="https://heijialun19.github.io/yingyu/og-cover.png">
+<meta property="og:image:alt" content="小鸟英语乐园 Birdie ABC">
 <meta property="og:url" content="https://heijialun19.github.io/yingyu/letters.html">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://heijialun19.github.io/yingyu/og-cover.png">
 <title>字母岛 · 小鸟英语乐园</title>
 <link rel="canonical" href="https://heijialun19.github.io/yingyu/letters.html">
 <link rel="manifest" href="manifest.json">
@@ -467,18 +469,11 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=301"></script>
+<script src="js/app.js?v=302"></script>
 <script defer src="js/audio-list.js?v=23"></script>
 <script src="js/sentence.js?v=52"></script>
 <script>
 renderNav('letters'); renderDecor();
-function skipLetters() {
-  askConfirm('确认：把 26 个字母都标记为已学会？<br><small style="color:#4A5162">以后直接从单词开始。</small>', function () {
-    markAllLettersKnown();
-    setTimeout(() => location.href = 'words.html', 800);
-  });
-}
-
 let cur = 0;
 let q1ok = false, q2ok = false;
 
@@ -486,7 +481,7 @@ let q1ok = false, q2ok = false;
 function renderGrid() {
   $('#letterGrid').innerHTML = LETTERS.map((l, i) => {
     const learned = !!Store.d.letters[l.L];
-    return `<button class="letter-card ${l.v ? 'vowel' : ''} ${i === cur ? 'active' : ''}" onclick="pick(${i})">
+    return `<button class="letter-card ${l.v ? 'vowel' : ''} ${i === cur ? 'active' : ''}" onclick="pick(${i})" aria-label="字母 ${l.L}${learned ? '，已学会' : ''}">
       ${learned ? '<span class="mark">⭐</span>' : ''}
       <span class="big">${l.L}</span><span class="sm">${l.L.toLowerCase()} · ${l.short || l.shape}</span>
     </button>`;
@@ -532,7 +527,7 @@ function renderStage(speakIt) {
 
   $('#letterStage').innerHTML = `
     <div class="letter-hero bounce-in" style="background:${l.color}">
-      <button class="speak-btn" onclick="sayChant()" title="听拼读口诀">🎵</button>
+      <button class="speak-btn" onclick="sayChant()" aria-label="听拼读口诀" title="听拼读口诀">🎵</button>
       <div class="glyph">${l.L}<small> ${l.L.toLowerCase()}</small></div>
       <div class="shape">${l.emoji} ${l.shape}</div>
       <div style="margin-top:6px;font-size:.8rem;opacity:.95">${type}</div>
@@ -632,6 +627,7 @@ function sayChant() {
 function sayWord(el, w) { flyStar(el); speakWord(w); } /* 点一下，读一遍 */
 
 function q1(btn, w, right) {
+  if (!right && q1ok) return;   /* ★ v163：已经答对了，再点错项不再弹「再想想」 */
   if (right) {
     if (!q1ok) { q1ok = true; addStars(1); flyStar(btn); confetti(); /* 字母题不写单词 SRS（修复：首字母题答对会把词标记为已复习，污染掌握统计/错题本/今日任务。2026-11-28） */ }
     feedback(btn, true); sfx.correct();
@@ -640,6 +636,7 @@ function q1(btn, w, right) {
 }
 function q2(btn, right) {
   const l = LETTERS[cur];
+  if (!right && q2ok) return;   /* ★ v163：同上 */
   if (right) {
     if (!q2ok) { q2ok = true; addStars(1); flyStar(btn); }
     feedback(btn, true); sfx.correct();

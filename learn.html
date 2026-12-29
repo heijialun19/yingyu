@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#4EC5F1">
-<meta name="description" content="小鸟英语乐园学习主页：继续上次的学习、今日任务，以及单词镇、自然拼读、字母岛、读书馆、课本同步与句子工厂。">
+<meta name="description" content="小鸟英语乐园学习主页：继续上次的学习、今日任务，以及单词镇、自然拼读、字母岛、读书馆、听力馆、课本同步与句子工厂。">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta property="og:type" content="website">
@@ -12,7 +12,10 @@
 <meta property="og:title" content="学习 · 小鸟英语乐园">
 <meta property="og:image" content="https://heijialun19.github.io/yingyu/og-cover.png">
 <meta property="og:url" content="https://heijialun19.github.io/yingyu/learn.html">
+<meta property="og:description" content="学习主页：继续上次的学习、今日任务，以及单词镇、自然拼读、字母岛、读书馆、听力馆、课本同步与句子工厂。">
+<meta property="og:image:alt" content="小鸟英语乐园 Birdie ABC">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://heijialun19.github.io/yingyu/og-cover.png">
 <title>学习 · 小鸟英语乐园</title>
 <link rel="canonical" href="https://heijialun19.github.io/yingyu/learn.html">
 <link rel="manifest" href="manifest.json">
@@ -457,7 +460,7 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
       <button type="button" class="ln-avatar" id="lnAvatar" onclick="openProfileModal()" aria-label="我的档案">🐤</button>
       <div class="ln-who">
         <b id="lnHello">👋 小朋友</b>
-        <span id="lnMeta">正在读取进度…</span>
+        <span id="lnMeta" aria-live="polite">正在读取进度…</span>
       </div>
     </div>
 
@@ -471,9 +474,12 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="js/words-data.js?v=49"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=301"></script>
+<script src="js/app.js?v=302"></script>
 <script src="js/getsmart-data.js?v=19"></script>
 <script>
+/* ★ v163：脚本链任一文件加载失败（504/解析错）时不让 #app 永远空白（审查报告 L-ROBUST-1）：
+   整段渲染包 try/catch，失败时给出可点的「重新加载」卡片。 */
+try {
 renderNav('learn'); renderDecor();
 
 (function () {
@@ -552,6 +558,20 @@ renderNav('learn'); renderDecor();
 
   maybeShowInstallHint();
 })();
+} catch (err) {
+  try {
+    var __main = document.getElementById('lnMain');
+    var __app = document.getElementById('app');
+    if (__app && (!__main || !__main.children.length)) {
+      __app.innerHTML = '<div class="card" style="text-align:center;padding:26px 18px">' +
+        '<div style="font-size:52px">🐥</div><h2 style="justify-content:center">页面没加载出来</h2>' +
+        '<p style="color:#3F4658">可能是网络不稳定，点下面重新试一次～</p>' +
+        '<button class="btn coral big" onclick="location.reload()">🔄 重新加载</button></div>';
+      __app.className = '';
+    }
+  } catch (e2) {}
+  if (window.console && console.warn) console.warn('[learn] 渲染失败', err);
+}
 </script>
 </body>
 </html>

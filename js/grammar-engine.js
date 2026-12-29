@@ -455,6 +455,8 @@ function gxThirdItem(verb, zh, subj) {
    都和中文词义对不上，直接教错。breakfast / lunch / dinner 同理——
    小学阶段说 have breakfast，不说 a breakfast、two breakfasts。 */
 const UNCOUNTABLE = new Set(['bread','milk','water','juice','rice','meat','soup','tea',
+  /* ★ v163：审查报告 L9 —— wind/fog/soap/knowledge/yoga 原来被当可数名词放行（two winds 类错误） */
+  'wind','fog','soap','knowledge','yoga',
   'coffee','butter','cheese','food','ice','grass','snow','rain','paper','money',
   'music','homework','sugar','salt','fruit','news',
   /* ★ 2026-11-09：颜色作「颜色」义不可数 —— 原来 red 等被当可数名词，

@@ -1,6 +1,6 @@
 /* ============================================================
    小鸟英语乐园 · 内容数据（字母故事 / 语法关卡 / 徽章）
-   词库见 words-data.js（小学 1030 词，按年级分主题）
+   词库见 words-data.js（小学 1031 词，按年级分主题）
    ============================================================ */
 
 /* 主题列表（供单词镇/游戏/首页使用），由词库按年级展开。
@@ -189,7 +189,7 @@ const LETTERS = [
             {w:'bat',zh:'球棒',e:'🏏',dec:'bat 就是棒子本棒！'},
             {w:'bed',zh:'床',e:'🛏️',dec:'b 和 d 像床的两头的挡板，e 在中间睡大觉。'} ]},
   { L:'C', nameEn:'C', v:false, shape:'小手抓', short:'小手', emoji:'🤏', color:'#FFD93D', s:'kuh', szh:'/k/ 克',
-    story:'c 像一只弯弯的小手，看见东西就想抓——catch（抓住）！',
+    story:'c 像一只弯弯的小手，看见东西就想抓——cat（小猫）、cake（蛋糕）都靠它开头！',
     words:[ {w:'cat',zh:'小猫',e:'🐱',dec:'c 小手抓——小猫是抓老鼠的小能手！'},
             {w:'car',zh:'小汽车',e:'🚗',dec:'小手 c 握住方向盘，嘀嘀！'},
             {w:'cake',zh:'蛋糕',e:'🎂',dec:'用手捧来的蛋糕，真香！'} ]},
@@ -200,7 +200,7 @@ const LETTERS = [
             {w:'dig',zh:'挖土',e:'⛏️',dec:'往低处挖呀挖。'},
             {w:'dog',zh:'小狗',e:'🐶',dec:'小狗爱低头闻来闻去。'} ]},
   { L:'E', nameEn:'ee', v:true, shape:'小眼睛', short:'眼睛', emoji:'👁️', color:'#4EC5F1', s:'eh', szh:'/e/ 小嘴“诶”',
-    story:'小写 e 像一只亮晶晶的小眼睛，眨呀眨，什么新奇事都逃不过它。两只小手(p p)搭在眼睛(e e)上偷看，就是 peep（偷看）！',
+    story:'小写 e 像一只亮晶晶的小眼睛，眨呀眨，什么新奇事都逃不过它。它爱发短短的 /e/——egg（鸡蛋）、elephant（大象）、red（红色）里都有它！',
     words:[ {w:'egg',zh:'鸡蛋',e:'🥚',dec:'e 小眼睛开头的词。'},
             {w:'elephant',zh:'大象',e:'🐘',dec:'e 开头的大象甩鼻子。'},
             {w:'red',zh:'红色',e:'🔴',dec:'r + e 唱歌 + d，红红的！'} ]},
@@ -308,7 +308,7 @@ const LETTERS = [
             {w:'violin',zh:'小提琴',e:'🎻',dec:'v 开头：拉起小提琴。'},
             {w:'five',zh:'五',e:'🖐️',dec:'fi-ve，五里藏着 v！'} ]},
   { L:'W', nameEn:'W', v:false, shape:'水波波', short:'水波波', emoji:'🌊', color:'#4EC5F1', s:'wuh', szh:'/w/ 窝',
-    story:'W 像水面上一串波浪！一个大发现：w 开头的词常常和水有关——water（水）、wash（洗）、wave（波浪）。sweat（汗水）也是身上的水。',
+    story:'W 像水面上一串波浪！一个大发现：w 开头的词常常和水有关——water（水）、wash（洗）、wave（波浪）。',
     words:[ {w:'water',zh:'水',e:'💧',dec:'w 水波 + ater = 水！'},
             {w:'wash',zh:'洗',e:'🧼',dec:'用水 wash 洗手手。'},
             {w:'wave',zh:'波浪',e:'🌊',dec:'W 就是波浪本浪！'} ]},
@@ -627,8 +627,8 @@ const GRAMMAR_LEVELS = [
         zh:'Did you go to the zoo? 你去动物园了吗？', explain:'问过去用 Did，不用 Do；后面跟原形 go。'},
       {type:'choice', prompt:'「你几点起床的？」哪个说法对？', options:['When did you get up?','When did you got up?','When you got up?'], answer:0, say:'When did you get up?',
         zh:'When did you get up? 你几点起床的？', explain:'疑问词放最前面，接着 did + 主语 + 原形。'},
-      {type:'choice', prompt:'「我去年去了北京」哪个说法对？', options:['I go to Beijing last year.','I went to Beijing last year.','I did go to Beijing last year.'], answer:1, say:'I went to Beijing last year.',
-        zh:'I went to Beijing last year. 我去年去了北京。', explain:'这是陈述句，不用 did；直接把 go 变成过去式 went。'},
+      {type:'choice', prompt:'「我去年去了北京」哪个说法对？', options:['I go to Beijing last year.','I went to Beijing last year.','I did went to Beijing last year.'], answer:1, say:'I went to Beijing last year.',
+        zh:'I went to Beijing last year. 我去年去了北京。', explain:'last year 是过去时间，陈述句直接用过去式 went；不用 did，也不能写 did went。'},
       {type:'choice', prompt:'「你上周末做了什么？」哪个说法对？', options:['What did you did last weekend?','What do you did last weekend?','What did you do last weekend?'], answer:2, say:'What did you do last weekend?',
         zh:'What did you do last weekend? 你上周末做了什么？', explain:'do 在这里是实义动词"做"，所以是 did + you + do（原形）。'} ]},
   /* ============ s6 将来·情态·比较：be going to / will / 时间信号词 / 情态动词 / 祈使 / 感叹 / 比较级 / 综合闯关 ============ */

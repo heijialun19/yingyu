@@ -7,7 +7,7 @@
 /* 构建标识：家长中心底部会显示它。
    用户报"还是有问题"时，第一句要问的就是"你手上是哪一版" ——
    Service Worker 缓存 + 离线包分发，两个都会造成版本混用（已经踩过两次）。 */
-const BUILD = '2026-12-28.7';
+const BUILD = '2026-12-29.1';
 
 /* 游戏数量的唯一真相源：首页岛屿文案、SEO 元信息、games.html 的 GAMES 数组
    都跟它对账。增删游戏时改这里 + 各页 meta，并跑 _audit/check_facts.py。
@@ -3314,7 +3314,7 @@ function renderNav(activeId) {
 
   /* 底部栏（手机端 App 风格，桌面端由 CSS 隐藏）：5 个常用页面 + 「我的」，
      档案/星星/声音都收在底部，顶部完全让给内容 */
-/* 底部栏最终定为 4 格：学习 / 读书馆 / 游戏 / 我的（2026-11-22.2）。
+/* 底部栏最终定为 4 格：学习 / 读书馆 / 游戏乐园 / 我的（2026-11-22.2；v163 名称图标与顶栏统一）。
    ★ 为什么去掉「首页」：首页的「继续学习 / 今日任务 / 阅读游戏入口」
      和这四格几乎一一重复，孩子进来先看见一遍入口、再点一遍导航。
      现在「学习」页就是首页：顶部是继续学习 + 今日任务，下面是课程地图。
@@ -3324,7 +3324,7 @@ function renderNav(activeId) {
 const TABS = [
     { id: 'learn',   href: 'learn.html',   emoji: '🎯', label: '学习' },
     { id: 'read',    href: 'read.html',    emoji: '📚', label: '读书馆' },
-    { id: 'games',   href: 'games.html',   emoji: '🎮', label: '游戏' },
+    { id: 'games',   href: 'games.html',   emoji: '🎡', label: '游戏乐园' },
     { id: 'parents', href: 'parents.html', emoji: '👤', label: '我的', stars: true },
   ];
   document.body.insertAdjacentHTML('beforeend', `
