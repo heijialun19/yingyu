@@ -157,9 +157,9 @@
 .search-row input{flex:1 1 auto;min-width:0;padding:13px 18px;border:2px solid #E9D98A;border-radius:999px;font-size:1rem;font-family:inherit;background:#fff;box-shadow:0 2px 8px rgba(24,39,75,.05)}
 .search-row .search-clear{flex:0 0 auto}
 @media (max-width:720px){
-  /* ★ 2026-11-24.5 App 一屏：四个练法从 2×2 收成一行四列（省 56px），
+  /* ★ 2026-11-24.5 App 一屏：三个练法收成一行三列（练一练 / 听写 / 拼写），
      主卡 + 换年级/主题 + 词单/错题 + 搜索 一屏内排得下 */
-  .today-card .tc-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .today-card .tc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .today-card .tc-row .btn{min-width:0;padding:9px 2px;font-size:.76rem;min-height:44px;flex:none;
     flex-direction:column;gap:1px;line-height:1.15}
 }
@@ -559,10 +559,9 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script src="svg/word-svg.js?v=7"></script>
 <script src="js/data.js?v=54"></script>
 <script src="js/shell.js?v=1"></script>
-<script src="js/app.js?v=302"></script>
+<script src="js/app.js?v=303"></script>
 <script src="js/grammar-engine.js?v=10"></script>
 <script defer src="js/audio-list.js?v=23"></script>
-<script defer src="js/speech-dtw.js?v=2"></script>
 <script src="js/sentence.js?v=52"></script>
 <script src="js/ipa.js?v=13"></script>
 <script src="js/pep-data.js?v=3"></script>
@@ -573,10 +572,6 @@ span.emj-img.emj-img{display:inline-block!important;width:1em!important;height:1
 <script>
 renderNav('words'); renderDecor();
 document.getElementById('totalWords').textContent = TOTAL_WORDS;
-/* ★ v163：壳内「跟读 v2」的 DtwRead 引擎在 js/speech.js（壳补丁 P7 追加），按需加载 */
-if (window.__isNativeShell && typeof window.DtwRead === 'undefined') {
-  var __spjs = document.createElement('script'); __spjs.src = 'js/speech.js?v=2'; document.head.appendChild(__spjs);
-}
 
 /* ---------------- 工具 ---------------- */
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -770,7 +765,6 @@ function renderBrowse() {
       <div class="tc-row">
         <button class="btn mint" onclick="startPractice()">✏️ 练一练</button>
         <button class="btn" onclick="startDictation()">📝 听写</button>
-        <button class="btn" onclick="startSpeak()">🎤 跟读</button>
         <button class="btn grape" onclick="startSpell()">🔤 拼写</button>
       </div>
     </div>
@@ -1649,7 +1643,7 @@ else if (__m === 'plan') showPool('plan');
 else if (__m === 'wrong') showPool('wrong');
 
 /* ★ 壳内百词斩式重排（App 适配，网页版不受影响）：
-   主页只留一个决定——「开始学习」大卡提前；练/听写/跟读/拼写收成一行小入口；
+   主页只留一个决定——「开始学习」大卡提前；练/听写/拼写收成一行小入口；
    年级与词单/错题本收成一行折叠入口；词表保持折叠。 */
 if (window.__isNativeShell) {
   const st = document.createElement('style');
@@ -1665,7 +1659,7 @@ if (window.__isNativeShell) {
     '.native-words .today-card { padding: 18px 16px; border-width: 2px }',
     '.native-words .today-card h2 { margin: 0 0 6px }',
     '.native-words .today-card .tc-big { width: 100%; min-height: 58px; font-size: 1.12rem; border-radius: 18px; margin-top: 12px }',
-    '.native-words .today-card .tc-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px }',
+    '.native-words .today-card .tc-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px }',
     '.native-words .today-card .tc-row .btn { min-height: 0; padding: 11px 2px; font-size: .92rem; border-radius: 14px }',
     '.native-words .tab-label { font-size: .85rem; margin: 4px 0 6px }',
     '.native-words .theme-tabs { margin-bottom: 6px }',
@@ -1701,251 +1695,6 @@ if (window.__isNativeShell) {
   const __rb0 = window.renderBrowse;
   window.renderBrowse = function() { __rb0(); setTimeout(appify, 0); };
   setTimeout(appify, 0);
-}
-
-/* ================= 🎤 念一念 · 跟读（v163 恢复） =================
-   ★ 2026-12 单词镇改版时把「跟读」入口弄丢了（CSS 的 4 列排法还在，按钮却只剩 3 个），
-     2026-11-27 审查报告第七章据此判「跟读打分失效」。这次按报告 A 档重建：
-     · 引擎 js/speech-dtw.js（离线 DTW，本机算，录音不上传、不保存；已修相对能量静音门限 + 稳态噪声门）
-     · 先听标准音 → 点「开始跟读」→ 浏览器弹权限时先不显示「正在录音」，
-       引擎真正拿到麦克风、开始录音后才切提示（onStart 回调）
-     · 录音中可点「✅ 我说完了」提前结束，不必干等窗口到点
-     · 录完给「还原度」分数 + 三项分项 + 回放自己的录音 + 再听标准音
-     · 得星与分数解耦：只要真的录到一次就 +1⭐（不拿分数卡孩子）；重试不限次，随时可跳过
-     · 没权限 / 没麦克风 / 浏览器不支持录音：一律退到「点音节跟读」，照样能练
-   壳内由下方 v2 块覆盖成逐词 DtwRead；网页版走本块。 */
-const __SPEAK_SKIP = new Set(['mr','mrs','ms','miss','sir','today','tomorrow','yesterday','tonight','now','late',
-  'monday','tuesday','wednesday','thursday','friday','saturday','sunday','chinese','english','math','pe','weekend','birthday']);
-function __speakPool() {
-  if (poolMode === 'plan') return { pool: planWords(), label: '🎯 我的词单' };
-  if (poolMode === 'wrong') return { pool: wrongWords(), label: '📓 错题本' };
-  const t = themeById(curTheme);
-  return { pool: (t && t.words) || [], label: ((t && t.emoji) || '') + ' ' + ((t && t.name) || '') };
-}
-function startSpeak() {
-  const { pool, label } = __speakPool();
-  if (!pool || !pool.length) { toast('这个词单是空的，先选些词～'); return; }
-  const qs = shuffle(pool.filter(w => w && w.w && !__SPEAK_SKIP.has(String(w.w).toLowerCase()) && localAudioURL(w.w)))
-    .slice(0, 8).map(w => ({ word: w }));
-  if (!qs.length) { toast('这一组的词不太适合跟读，换一组试试～'); return; }
-  const S = window.SpeechDTW;
-  const supported = !!(S && typeof S.scoreRepeat === 'function' && navigator.mediaDevices &&
-    typeof navigator.mediaDevices.getUserMedia === 'function' && typeof MediaRecorder !== 'undefined' &&
-    (window.AudioContext || window.webkitAudioContext));
-  session = { kind: 'speak', qs, idx: 0, score: 0, label, supported, best: [], rec: false };
-  mode = 'speak';
-  renderSpeak();
-}
-function __speakClearUrl() { try { if (window.__spkUrl) { URL.revokeObjectURL(window.__spkUrl); window.__spkUrl = ''; } } catch (e) {} }
-function __speakStopRec() { try { if (window.SpeechDTW && SpeechDTW.stopRecord) SpeechDTW.stopRecord(); } catch (e) {} }
-
-function renderSpeak() {
-  const s = session;
-  if (!s || s.kind !== 'speak') return;
-  Flow.reset(); stopAllSpeech(); __speakClearUrl();
-  if (s.idx >= s.qs.length) return __speakEnd();
-  const q = s.qs[s.idx], w = q.word, idx0 = s.idx;
-  s.rec = false; s.best[idx0] = s.best[idx0] || 0;
-  const syls = splitSyllables(w.w);
-  const ipa = ipaOf(w.w);
-  $('#app').className = '';
-  $('#app').innerHTML = `
-    <div class="card bounce-in" id="speakCard" style="max-width:620px;margin:0 auto;text-align:center;padding:12px 14px 10px">
-      <div class="score-bar"><b>🎤 跟读 · ${esc(s.label)}</b><span id="spkBar">第 ${idx0 + 1} / ${s.qs.length} 个 · ⭐${s.score}</span></div>
-      <div style="font-size:44px;line-height:1.1;margin:2px 0 0">${wordIcon(w)}</div>
-      <div style="font-size:1.6rem;font-weight:900;color:var(--ink);letter-spacing:.02em;line-height:1.2" lang="en">${esc(w.w)}</div>
-      <div style="color:#3F4658;margin:0 0 4px;font-size:.9rem">${esc(w.zh)}${ipa ? ' · <span lang="en">' + ipa + '</span>' : ''}</div>
-      <div id="spkSyls" style="margin:4px 0 0">${syls.map(x => `<button class="btn ghost" style="min-height:0;padding:4px 11px;font-size:1.04rem" onclick="speakBlock('${jsq(x)}')">${x}</button>`).join(' ')}</div>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px">
-        <button class="btn coral big" style="min-height:40px;padding:6px 14px" onclick="speakWord('${jsq(w.w)}')">🔊 听标准音</button>
-        ${s.supported ? `<button class="btn orange big" style="min-height:40px;padding:6px 14px" id="spkMic" onclick="window.__spkStart()">🎤 开始跟读</button>` : ''}
-      </div>
-      <div id="spkMsg" style="color:#3F4658;font-size:.86rem;margin-top:5px;min-height:1.3em">${s.supported ? '先听标准音 → 点「开始跟读」→ 大声念出来，本机打分（不上传）' : '这个浏览器不支持录音，点上面的音节跟着念也一样～'}</div>
-      <div id="spkResult" class="explain" style="margin-top:4px;padding:6px 8px"></div>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px">
-        <button class="btn ghost" style="min-height:36px;padding:4px 12px" onclick="window.__spkNext()">跳过这个 ▶</button>
-        <button class="btn ghost" style="min-height:36px;padding:4px 12px" onclick="window.__spkQuit()">← 返回</button>
-      </div>
-      <p style="color:#3F4658;font-size:.7rem;margin:5px 0 0;opacity:.85">还原度 = 和标准音的相似程度（🎯 音准 60% + 📦 完整 25% + 🏃 流利 15%），只在本机计算，录音不上传、不保存。</p>
-    </div>`;
-  window.__spkNext = () => { __speakStopRec(); s.rec = false; s.idx++; renderSpeak(); };
-  window.__spkQuit = () => { __speakStopRec(); s.rec = false; __speakClearUrl(); renderBrowse(); };
-  window.__spkStop = () => { __speakStopRec(); };
-  window.__spkPlayMine = () => {
-    try { if (!window.__spkUrl) return; stopAllSpeech(); new Audio(window.__spkUrl).play().catch(() => {}); } catch (e) {}
-  };
-  window.__spkStart = async () => {
-    const msg = document.getElementById('spkMsg'), out = document.getElementById('spkResult'), btn = document.getElementById('spkMic');
-    if (!msg || !out || !window.SpeechDTW) return;
-    if (s.rec) { __speakStopRec(); return; }          /* 录音中再点 = 我说完了 */
-    if (btn && btn.disabled) return;
-    if (btn) btn.disabled = true;
-    out.innerHTML = '';
-    window.__spkUrl && __speakClearUrl();
-    msg.innerHTML = '🔎 正在打开麦克风…第一次会弹出权限提示，请点「允许」，允许后才开始录音';
-    const onStart = () => {
-      if (!document.getElementById('spkMsg') || session !== s || s.idx !== idx0) { __speakStopRec(); return; }
-      s.rec = true;
-      if (btn) { btn.disabled = false; btn.textContent = '✅ 我说完了'; }
-      msg.innerHTML = `🔴 正在录音…大声念 <b lang="en">${esc(w.w)}</b>（念完可以点「我说完了」）`;
-    };
-    const secs = Math.min(4, Math.max(2.6, 2.2 + String(w.w).length * 0.16));
-    let r;
-    try { r = await SpeechDTW.scoreRepeat({ refUrl: localAudioURL(w.w), seconds: secs, onStart }); }
-    catch (e) { r = { ok: false, detail: 'error' }; }
-    s.rec = false;
-    if (!document.getElementById('spkMsg') || session !== s || s.idx !== idx0) return;   /* 已换题/已退出 */
-    if (btn) { btn.disabled = false; btn.textContent = '🎤 再读一遍'; }
-    const v = SpeechDTW.verdict(r);
-    const bar = document.getElementById('spkBar');   /* 用 id：score-bar 里第一个 <span> 可能是被表情替换成的图标 */
-    if (r.ok) {
-      if (!s.best[idx0] || r.score > s.best[idx0]) {
-        const first = !s.best[idx0];
-        s.best[idx0] = r.score;
-        if (first) { s.score++; addStars(1); }
-      }
-      if (bar) bar.textContent = `第 ${idx0 + 1} / ${s.qs.length} 个 · ⭐${s.score}`;
-      sfx.correct();
-      try { if (typeof speechBurst === 'function') speechBurst(document.getElementById('speakCard')); } catch (e) {}
-      let mine = '';
-      try {
-        if (r.blob && window.URL && URL.createObjectURL) { window.__spkUrl = URL.createObjectURL(r.blob); mine = '<button class="btn ghost" onclick="window.__spkPlayMine()">▶ 听听我的录音</button>'; }
-      } catch (e) {}
-      msg.innerHTML = `<span style="font-size:1.05rem;color:#2E7D32;font-weight:800">${v.emoji} ${esc(v.text)}</span>`;
-      out.innerHTML = `
-        <div style="font-size:1.7rem;font-weight:900;line-height:1.15;color:${r.score >= 88 ? '#2E7D32' : r.score >= 72 ? '#2F6DB5' : '#B45309'}">${r.score}<small style="font-size:.9rem"> 分</small></div>
-        <div style="font-size:.8rem;color:#3F4658">🎯 音准 ${r.accuracy} · 📦 完整 ${r.complete} · 🏃 流利 ${r.fluent}${s.best[idx0] > r.score ? ' · 本词最好 ' + s.best[idx0] : ''}</div>
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:4px">${mine}
-          <button class="btn ghost" style="min-height:34px;padding:4px 12px" onclick="speakWord('${jsq(w.w)}')">🔊 再听标准音</button></div>
-        <div style="margin-top:5px"><button class="btn grape" style="min-height:36px;padding:4px 16px" onclick="window.__spkNext()">下一个 ▶</button></div>`;
-    } else {
-      msg.innerHTML = `<span style="color:#B45309;font-weight:700">${v.emoji} ${esc(v.text)}</span>`;
-      out.innerHTML = `<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:2px">
-        <button class="btn orange" onclick="window.__spkStart()">🔁 再试一次</button>
-        <button class="btn ghost" onclick="window.__spkNext()">跳过这个 ▶</button></div>`;
-    }
-  };
-}
-
-function __speakEnd() {
-  const s = session; if (!s) return;
-  const got = s.best.filter(x => typeof x === 'number' && x > 0);
-  const avg = got.length ? Math.round(got.reduce((a, b) => a + b, 0) / got.length) : 0;
-  addStars(1); sfx.win();
-  if (got.length === s.qs.length) { try { confetti(); } catch (e) {} }
-  $('#app').className = '';
-  $('#app').innerHTML = `
-    <div class="card bounce-in" style="max-width:520px;margin:0 auto;text-align:center;padding:30px 20px">
-      <div style="font-size:64px">${got.length ? (avg >= 85 ? '🏆' : avg >= 70 ? '🌟' : '💪') : '🌱'}</div>
-      <h2 style="justify-content:center">${got.length ? '跟读完成！平均还原度 ' + avg + ' 分' : '下次大声念出来试试～'}</h2>
-      <p style="font-size:.98rem;color:#3F4658">录了 ${got.length} / ${s.qs.length} 个词，获得 ⭐ ${s.score} 颗星（敢开口就值得表扬！）</p>
-      <p style="font-size:.82rem;color:#4A5162">「还原度」是和标准音的相似程度，不是考试成绩；多听几遍、跟着念会越来越像～</p>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px">
-        <button class="btn grape big" onclick="startSpeak()">🔁 再跟读一批</button>
-        <button class="btn ghost big" onclick="renderBrowse()">← 回主题</button>
-      </div>
-    </div>`;
-  $('#app').scrollIntoView && window.scrollTo && window.scrollTo(0, 0);
-}
-
-/* ★ 壳内跟读 v2：逐词离线 DTW 还原度评测（2026-11-22 App 适配）
-   维度口径对齐市面产品（讯飞系：音准 60% + 完整度 25% + 流利度 15%，90 分合格）。
-   浏览器 SpeechRecognition 在 WebView 不可用 → 改为「读单词 + 与标准音 DTW 对比」，
-   引擎在 speech.js 的 window.DtwRead（全本地计算，零联网）。
-   逐音节染色 = 驰声式错误定位；网页版不受影响。 */
-if (window.__isNativeShell) {
-  const __NR = new Set(['mr', 'mrs', 'ms', 'miss', 'sir', 'today', 'tomorrow', 'yesterday', 'tonight', 'now', 'late', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'chinese', 'english', 'math', 'pe', 'weekend', 'birthday']);
-  const __startSpeak0 = window.startSpeak;
-  window.startSpeak = function() {
-    let pool, label;
-    if (poolMode === 'plan') { pool = shuffle(planWords()).slice(0, 8); label = '🎯 我的词单'; }
-    else if (poolMode === 'wrong') { pool = shuffle(wrongWords()).slice(0, 8); label = '📓 错题本'; }
-    else { const t = themeById(curTheme); pool = t.words; label = t.emoji + ' ' + t.name; }
-    if (!pool.length) { toast('这个词单是空的，先选些词～'); return; }
-    const qs = shuffle(pool.filter(w => !__NR.has(String(w.w).toLowerCase()))).slice(0, 8).map(w => ({ word: w }));
-    if (!qs.length) { toast('这一组的词不太适合跟读，换一组试试～'); return; }
-    session = { kind: 'speak', qs, idx: 0, score: 0, label, supported: true, tries: 0, best: [], dtw: true };
-    mode = 'speak';
-    renderSpeakDtw();
-  };
-  window.__dtwEnd = function() {
-    const s = session;
-    const scores = (s.best || []).filter(Boolean);
-    const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
-    const t = themeById(curTheme);
-    $('#app').className = '';
-    $('#app').innerHTML = `
-      <div class="card bounce-in" style="max-width:560px;margin:0 auto;text-align:center;padding:32px 22px">
-        <div style="font-size:64px">${avg >= 90 ? '🏆' : avg >= 75 ? '🌟' : '💪'}</div>
-        <h2 style="justify-content:center">跟读平均还原度 ${avg} 分</h2>
-        <p style="color:#3F4658;font-size:.95rem">${avg >= 90 ? '读得很标准，保持这个感觉！' : avg >= 75 ? '不错！注意红颜色的音节，再冲 90 分～' : '多听几遍标准音，跟着音节慢慢说～'}</p>
-        <p style="color:#3F4658;font-size:.82rem">评分维度：🎯 音准 60% + 📦 完整度 25% + 🏃 流利度 15%（90 分合格）</p>
-        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px">
-          <button class="btn grape big" onclick="s.idx = 0; s.best = []; renderSpeakDtw()">🔄 再来一轮</button>
-          <button class="btn ghost big" onclick="renderBrowse()">← 回主题</button>
-        </div>
-      </div>`;
-    if (avg >= 90 && typeof confetti === 'function') confetti();
-  };
-  window.renderSpeakDtw = function() {
-    const s = session;
-    Flow.reset(); stopAllSpeech();
-    if (s.idx >= s.qs.length) return window.__dtwEnd();
-    const q = s.qs[s.idx], w = q.word;
-    const syls = splitSyllables(w.w);
-    $('#app').className = '';
-    $('#app').innerHTML = `
-      <div class="card bounce-in" style="max-width:560px;margin:0 auto;text-align:center;padding:26px 18px">
-        <div class="score-bar"><b>🎤 跟读 · ${esc(s.label)}</b><span>第 ${s.idx + 1} / ${s.qs.length} 词 · ⭐${s.score}</span></div>
-        <div style="font-size:56px;margin:6px 0 0">${wordIcon(w)}</div>
-        <div style="font-size:1.85rem;font-weight:900;color:var(--ink);letter-spacing:.02em" lang="en">${esc(w.w)}</div>
-        <div style="color:#3F4658;margin:2px 0">${esc(w.zh)}${ipaOf(w.w) ? ' · <span lang="en">' + ipaOf(w.w) + '</span>' : ''}</div>
-        <div id="dtwSyls" style="margin:10px 0 2px">${syls.map(x => `<button class="btn ghost" style="min-height:0;padding:7px 13px;font-size:1.12rem" onclick="speakBlock('${jsq(x)}')">${x}</button>`).join(' ')}</div>
-        <div id="dtwPanel" style="margin:12px 0 4px">
-          <button class="btn coral big" id="dtwBtn" onclick="window.__dtwStart()">🎤 开始跟读</button>
-          <div id="dtwMsg" style="color:#3F4658;font-size:.9rem;margin-top:8px">先听标准音 → 大声跟读 → 离线打分（90 分 = 标准 ✓）</div>
-        </div>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px">
-          <button class="btn coral" onclick="speakWord('${jsq(w.w)}')">🔊 听标准音</button>
-          <button class="btn ghost" onclick="window.__dtwNext()">下一个 ▶</button>
-          <button class="btn ghost" onclick="renderBrowse()">← 返回</button>
-        </div>
-        <p style="color:#3F4658;font-size:.76rem;margin-top:10px;opacity:.85">还原度评分：与标准音逐帧对比（🎯 音准 60% + 📦 完整 25% + 🏃 流利 15%），全程本机计算不上传</p>
-      </div>`;
-    setTimeout(() => speakWord(w.w), 350);
-    window.__dtwNext = () => { s.idx++; renderSpeakDtw(); };
-    window.__dtwStart = async () => {
-      const btn = document.getElementById('dtwBtn'), msg = document.getElementById('dtwMsg');
-      if (!btn || btn.disabled) return;
-      btn.disabled = true;
-      if (typeof DtwRead === 'undefined') { msg.textContent = '评分引擎未加载，先用下面的音节按钮练一练～'; btn.disabled = false; return; }
-      try {
-        msg.textContent = '🎤 正在录音…（3.5 秒，大声读 "' + w.w + '"）';
-        const res = await DtwRead.scoreWord(w.w, localAudioURL(w.w), syls.length);
-        if (!res.ok) {
-          msg.textContent = res.reason === 'mic' ? '需要麦克风权限：请在系统设置里允许，再回来重试'
-            : res.reason === 'quiet' ? '没听到声音——再大声一点读 "' + w.w + '"～'
-            : '没录好，再试一次～';
-          btn.disabled = false; return;
-        }
-        s.best[s.idx] = Math.max(s.best[s.idx] || 0, res.score);
-        if (res.score >= 75) { s.score += res.score >= 90 ? 2 : 1; addStars(res.score >= 90 ? 2 : 1); touchWord(w.w, true); } else { touchWord(w.w, false); }
-        const chips = document.querySelectorAll('#dtwSyls .btn');
-        res.syll.forEach((sc, i) => { const c = chips[i]; if (!c) return; c.style.background = sc >= 90 ? '#DFF3DF' : sc >= 75 ? '#FFF3D6' : '#FDE0DE'; c.style.borderColor = sc >= 90 ? '#4E9E59' : sc >= 75 ? '#E0A23C' : '#D9534F'; });
-        const v = res.verdict;
-        document.getElementById('dtwPanel').innerHTML = `
-          <div style="font-size:2.7rem;font-weight:900;color:${res.score >= 90 ? '#2E7D32' : res.score >= 75 ? '#2F6DB5' : '#C25A2B'}">${res.score}<small style="font-size:1.05rem"> 分</small></div>
-          <div style="font-size:1.05rem;color:#3F4658">${v.emoji} ${v.text}${s.best[s.idx] > res.score ? '（本词最好 ' + s.best[s.idx] + '）' : ''}</div>
-          <div style="display:flex;gap:12px;justify-content:center;margin-top:8px;font-size:.82rem;color:#3F4658">
-            <span>🎯 音准 ${res.dims.acc}</span><span>📦 完整 ${res.dims.comp}</span><span>🏃 流利 ${res.dims.flu}</span>
-          </div>
-          <button class="btn coral big" style="margin-top:12px" onclick="window.__dtwStart()">🔁 再读一遍（冲 90 分）</button>`;
-        btn.disabled = false;
-      } catch (e) {
-        msg.textContent = '没录好，再试一次～'; btn.disabled = false;
-      }
-    };
-  }
 }
 
 </script>
